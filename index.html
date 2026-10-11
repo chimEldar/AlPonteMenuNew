@@ -61,7 +61,7 @@
     }
 
     .start-layout { display: block; }
-      .locations-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 22px; }
+      .locations-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0 0 22px; }
       .location-card { padding: 16px; text-align: left; background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)); border: 1px solid rgba(242, 101, 34, 0.28); border-radius: 14px; }
       .location-card strong { display: block; margin-bottom: 7px; color: #fff; font-size: 14px; }
       .location-card span { display: block; color: var(--text-muted); font-size: 11px; line-height: 1.45; }
@@ -69,6 +69,12 @@
       .start-locations { display: grid; gap: 7px; margin: 0 auto 20px; max-width: 520px; text-align: left; }
       .start-location { padding: 9px 11px; border-left: 2px solid var(--accent-gold); background: rgba(255,255,255,0.045); color: var(--text-muted); font-size: 11px; }
       .start-location strong { color: #fff; }
+    .start-branch-list { display: grid; gap: 8px; margin: 14px auto 18px; max-width: 520px; }
+    .start-branch-btn { padding: 12px 14px; text-align: left; color: #fff; background: rgba(255,255,255,0.055); border: 1px solid rgba(242, 101, 34, 0.35); border-radius: 10px; cursor: pointer; }
+    .start-branch-btn:hover { background: rgba(242, 101, 34, 0.16); border-color: var(--accent-gold); }
+    .start-branch-btn strong, .start-branch-btn span { display: block; }
+    .start-branch-btn span { margin-top: 4px; color: var(--text-muted); font-size: 11px; }
+    .selected-branch-notice { margin: 8px 0 14px; color: #f5bd88; font-size: 12px; }
 
     .start-kicker { color: #ffd2a8; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
     .start-heading { max-width: 330px; margin-top: 7px; color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 30px; line-height: 1.05; }
@@ -260,8 +266,15 @@
           <div class="brand-tag">MENU · BAR · MOOD</div>
           <p class="start-intro">Выберите язык меню и откройте стол с любимыми блюдами, напитками и атмосферой Al'Ponte.</p>
           <div class="start-meta"><span>Кухня весь день</span><span>Бар и lounge</span><span>Алматы</span></div>
-          <p style="font-size: 13px; color: var(--text-muted);">Выберите язык / Select Language</p>
-          <div class="lang-grid">
+          <p id="branch-picker-label" style="display:none; font-size: 13px; color: var(--text-muted);"></p>
+          <div class="start-branch-list" id="branch-picker-list" style="display:none;">
+            <button class="start-branch-btn" type="button" onclick="chooseBranch('ozen')"><strong>Ozen Palace</strong><span>Al'Ponte · Кожамкулова, 213</span></button>
+            <button class="start-branch-btn" type="button" onclick="chooseBranch('golden')"><strong>Golden Palace</strong><span>Olivka Coffee · Байтурсынова, 54</span></button>
+            <button class="start-branch-btn" type="button" onclick="chooseBranch('east')"><strong>East Palace</strong><span>Al'Ponte · Сагадат Нурмагамбетова, 78</span></button>
+          </div>
+          <p class="selected-branch-notice" id="selected-branch-notice" style="display:none;"></p>
+          <p id="language-picker-label" style="font-size: 13px; color: var(--text-muted);">Выберите язык / Select Language</p>
+          <div class="lang-grid" id="language-grid">
         <button class="lang-btn" onclick="setLanguage('ru')">Русский (₸)</button>
         <button class="lang-btn" onclick="setLanguage('kk')">Қазақша (₸)</button>
         <button class="lang-btn" onclick="setLanguage('en')">English ($)</button>
@@ -308,12 +321,7 @@
 
       <div class="cart-list" id="cart-items-container"></div>
       
-      <select id="branch-select" class="cart-select">
-        <option value="" disabled selected id="opt-branch-placeholder">Выберите филиал...</option>
-        <option value="Ozen Palace — Al'Ponte Coffee (ул. Кожамкулова, 213)">Ozen Palace — Al'Ponte (ул. Кожамкулова, 213)</option>
-        <option value="Golden Palace — Olivka Coffee (ул. Байтурсынова, 54)">Golden Palace — Olivka Coffee (ул. Байтурсынова, 54)</option>
-        <option value="East Palace — Al'Ponte (ул. Сагадат Нурмагамбетова, 78)">East Palace — Al'Ponte (ул. Сагадат Нурмагамбетова, 78)</option>
-      </select>
+      <div class="cart-select" id="cart-branch-name" aria-live="polite"></div>
 
       <input type="text" id="cust-name" class="cart-input" placeholder="Ваше имя">
       <input type="text" id="cust-table" class="cart-input" placeholder="Номер столика или адрес">
@@ -351,10 +359,8 @@
       <div class="brand-tag">MENU</div>
     </div>
 
-    <div class="locations-panel" aria-label="Наши локации">
-      <div class="location-card"><strong>Ozen Palace</strong><span>Al'Ponte</span><em>Кожамкулова, 213</em></div>
-      <div class="location-card"><strong>Golden Palace</strong><span>Olivka Coffee</span><em>Байтурсынова, 54</em></div>
-      <div class="location-card"><strong>East Palace</strong><span>Al'Ponte</span><em>Сагадат Нурмагамбетова, 78</em></div>
+    <div class="locations-panel" aria-label="Выбранный филиал">
+      <div class="location-card" id="active-location"></div>
     </div>
 
     <div class="review-banner">
@@ -376,6 +382,7 @@
         <button class="tab-btn" id="tab-btn-bar" onclick="switchTab(this, 'bar')">BAR</button>
       </div>
 
+      <button class="change-lang-trigger" onclick="openBranchPicker()">📍 Сменить филиал</button>
       <button class="change-lang-trigger" onclick="openLangModal()">🌐 Language / Currency</button>
 
       <div class="search-box">
@@ -410,6 +417,17 @@
     try { firebase.initializeApp(firebaseConfig); } catch (e) {}
 
     var currentLang = 'ru';
+    var BRANCHES = {
+      ozen: { name: 'Ozen Palace', brand: "Al'Ponte", address: 'Кожамкулова, 213' },
+      golden: { name: 'Golden Palace', brand: 'Olivka Coffee', address: 'Байтурсынова, 54' },
+      east: { name: 'East Palace', brand: "Al'Ponte", address: 'Сагадат Нурмагамбетова, 78' }
+    };
+    var currentBranchId = '';
+    var menuLoadVersion = 0;
+    var BRANCH_PICKER_TEXT = {
+      ru: 'Выберите филиал', kk: 'Филиалды таңдаңыз', en: 'Choose a branch', tr: 'Şube seçin', uz: 'Filialni tanlang',
+      de: 'Filiale auswählen', fr: 'Choisissez une succursale', es: 'Elige una sucursal', zh: '请选择分店', ko: '지점을 선택하세요'
+    };
     var WHATSAPP_HELP = {
       ru: { label: 'Помощь в WhatsApp', message: 'Здравствуйте, мне нужна помощь по меню Al\'Ponte' },
       kk: { label: 'WhatsApp көмегі', message: 'Сәлеметсіз бе, маған Al\'Ponte мәзірі бойынша көмек керек' },
@@ -635,6 +653,7 @@
     var activeUpsell = null;
     var upsellShownForCart = false;
     var pendingUpsellRecommendation = null;
+    var DEFAULT_MENU_DATA = JSON.parse(JSON.stringify(FULL_MENU_DATA));
 
     var UPSELL_FOOD_DESCRIPTIONS = {
       ru: 'Добавить блюдо к заказу?', kk: 'Тапсырысқа тағам қосу керек пе?', en: 'Would you like to add a dish?',
@@ -719,11 +738,80 @@
     }
 
     function openLangModal() {
+      document.getElementById('branch-picker-label').style.display = 'none';
+      document.getElementById('branch-picker-list').style.display = 'none';
+      document.getElementById('language-picker-label').style.display = 'block';
+      document.getElementById('language-grid').style.display = 'grid';
       document.getElementById('lang-modal').style.display = 'flex';
+    }
+
+    function openBranchPicker() {
+      document.getElementById('branch-picker-label').innerText = getBranchPickerText();
+      document.getElementById('branch-picker-label').style.display = 'block';
+      document.getElementById('branch-picker-list').style.display = 'grid';
+      document.getElementById('language-picker-label').style.display = 'none';
+      document.getElementById('language-grid').style.display = 'none';
+      document.getElementById('selected-branch-notice').style.display = 'none';
+      document.getElementById('lang-modal').style.display = 'flex';
+    }
+
+    async function chooseBranch(branchId) {
+      var isChangingBranch = Boolean(currentBranchId) && branchId !== currentBranchId;
+      if (branchId === currentBranchId) {
+        document.getElementById('lang-modal').style.display = 'none';
+        return;
+      }
+      if (isChangingBranch && Object.keys(cart).length && !confirm('Смена филиала очистит текущую корзину. Продолжить?')) return;
+
+      currentBranchId = branchId;
+      if (isChangingBranch) {
+        cart = {};
+        currentTipPercent = 0;
+        pendingUpsellRecommendation = null;
+        upsellShownForCart = false;
+      }
+      menuReadyPromise = loadMenuFromFirebase(branchId);
+      await menuReadyPromise;
+      if (currentBranchId !== branchId) return;
+      updateActiveBranch();
+      document.getElementById('lang-modal').style.display = 'none';
+      await renderMenuForCurrentLanguage();
+    }
+
+    function getBranchPickerText() {
+      return BRANCH_PICKER_TEXT[currentLang] || BRANCH_PICKER_TEXT.en;
+    }
+
+    function getBranchLabel() {
+      var branch = BRANCHES[currentBranchId];
+      return branch ? branch.name + ' — ' + branch.brand + ' (' + branch.address + ')' : '';
+    }
+
+    function updateActiveBranch() {
+      var branch = BRANCHES[currentBranchId];
+      if (!branch) return;
+      var location = document.getElementById('active-location');
+      location.innerHTML = '<strong></strong><span></span><em></em>';
+      location.querySelector('strong').textContent = branch.name;
+      location.querySelector('span').textContent = branch.brand;
+      location.querySelector('em').textContent = branch.address;
+      document.getElementById('cart-branch-name').textContent = getBranchLabel();
     }
 
     async function setLanguage(lang) {
       currentLang = lang;
+      if (!currentBranchId) {
+        document.getElementById('language-picker-label').style.display = 'none';
+        document.getElementById('language-grid').style.display = 'none';
+        document.getElementById('branch-picker-label').innerText = getBranchPickerText();
+        document.getElementById('branch-picker-label').style.display = 'block';
+        document.getElementById('branch-picker-list').style.display = 'grid';
+        return;
+      }
+      await renderMenuForCurrentLanguage();
+    }
+
+    async function renderMenuForCurrentLanguage() {
       document.getElementById('lang-modal').style.display = 'none';
       document.getElementById('menu-page').style.display = 'block';
 
@@ -739,18 +827,51 @@
     // Подтягиваем меню из Firebase (обновленное через admin.html), если оно там есть.
     // Если Firebase недоступен или пуст, используется исходное меню FULL_MENU_DATA выше.
     var MENU_LANGS = ['ru', 'kk', 'en', 'tr', 'uz', 'de', 'fr', 'es', 'zh', 'ko'];
-    var menuReadyPromise = loadMenuFromFirebase();
+    var menuReadyPromise = Promise.resolve();
 
-    function loadMenuFromFirebase() {
+    function loadMenuFromFirebase(branchId) {
+      var requestVersion = ++menuLoadVersion;
       return new Promise(function(resolve) {
         try {
-          var timeoutId = setTimeout(resolve, 3000);
-          firebase.database().ref('menu').once('value').then(function(snap) {
-            clearTimeout(timeoutId);
-            if (snap.exists()) applyFirebaseMenu(snap.val());
+          var resolved = false;
+          var timeoutId = setTimeout(function() {
+            if (requestVersion === menuLoadVersion) FULL_MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+            resolved = true;
             resolve();
-          }).catch(function() { clearTimeout(timeoutId); resolve(); });
-        } catch (e) { resolve(); }
+          }, 3000);
+
+          function applyLatestMenu(data) {
+            if (requestVersion === menuLoadVersion) {
+              FULL_MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+              if (data) applyFirebaseMenu(data);
+              if (resolved && currentBranchId === branchId && document.getElementById('menu-page').style.display === 'block') {
+                renderMenuForCurrentLanguage();
+              }
+            }
+            if (!resolved) {
+              resolved = true;
+              clearTimeout(timeoutId);
+              resolve();
+            }
+          }
+
+          function loadSharedMenu() {
+            firebase.database().ref('menu').once('value').then(function(snap) {
+              applyLatestMenu(snap.exists() ? snap.val() : null);
+            }).catch(function() { applyLatestMenu(null); });
+          }
+
+          firebase.database().ref('menu/branches/' + branchId).once('value').then(function(branchSnap) {
+            if (branchSnap.exists()) {
+              applyLatestMenu(branchSnap.val());
+              return;
+            }
+            loadSharedMenu();
+          }).catch(loadSharedMenu);
+        } catch (e) {
+          if (requestVersion === menuLoadVersion) FULL_MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+          resolve();
+        }
       });
     }
 
@@ -806,7 +927,6 @@
       document.getElementById('upsell-item-price').innerText = formatCurrency(1800);
 
       document.getElementById('cart-title').innerText = t.cartTitle;
-      document.getElementById('opt-branch-placeholder').innerText = t.branchPlaceholder;
       document.getElementById('cust-name').placeholder = t.namePlaceholder;
       document.getElementById('cust-table').placeholder = t.tablePlaceholder;
       document.getElementById('lbl-tips').innerText = t.tipsLbl;
@@ -1066,7 +1186,7 @@
 
     function sendOrderToWA() {
       var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
-      var branch = document.getElementById('branch-select').value;
+      var branch = getBranchLabel();
       var name = document.getElementById('cust-name').value.trim() || 'Guest';
       var table = document.getElementById('cust-table').value.trim() || 'N/A';
       

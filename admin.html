@@ -65,6 +65,7 @@
   }
   .admin-header h1 { font-size: 18px; }
   .admin-header .user-email { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .branch-admin-select { padding: 9px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 12px; }
 
   .section-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
   .section-tab {
@@ -161,6 +162,11 @@
       <h1>Панель управления меню</h1>
       <span class="user-email" id="user-email"></span>
     </div>
+    <select id="admin-branch-select" class="branch-admin-select" aria-label="Филиал для редактирования">
+      <option value="ozen">Ozen Palace</option>
+      <option value="golden">Golden Palace</option>
+      <option value="east">East Palace</option>
+    </select>
     <button class="btn btn-ghost btn-sm" id="logout-btn">Выйти</button>
   </div>
 
@@ -344,6 +350,8 @@
 
   let state = null;
   let currentSection = 'food';
+  let currentBranchId = 'ozen';
+  let hasUnsavedChanges = false;
   let editingItemCtx = null; // { catId, itemId } or { catId } for new
   let editingCategoryId = null; // id or null for new
   const TRANSLATION_LANGS = ['kk', 'en', 'tr', 'uz', 'de', 'fr', 'es', 'zh', 'ko'];
@@ -368,6 +376,15 @@
     auth.signOut();
   });
 
+  document.getElementById('admin-branch-select').addEventListener('change', function() {
+    if (hasUnsavedChanges && !confirm('Есть несохраненные изменения. Переключить филиал без сохранения?')) {
+      this.value = currentBranchId;
+      return;
+    }
+    currentBranchId = this.value;
+    loadData();
+  });
+
   auth.onAuthStateChanged(function(user) {
     if (user) {
       document.getElementById('login-screen').style.display = 'none';
@@ -384,12 +401,21 @@
 
   // --- Data loading ---
   function loadData() {
-    db.ref('menu').once('value').then(function(snap) {
+    db.ref('menu/branches/' + currentBranchId).once('value').then(function(branchSnap) {
+      if (branchSnap.exists()) return branchSnap;
+      return db.ref('menuBranches/' + currentBranchId).once('value').then(function(oldBranchSnap) {
+        if (oldBranchSnap.exists()) return oldBranchSnap;
+        return db.ref('menu').once('value');
+      });
+    }).then(function(snap) {
+      hasUnsavedChanges = false;
       state = snap.exists() ? snap.val() : JSON.parse(JSON.stringify(SEED_DATA));
+      delete state.branches;
       if (!state.food) state.food = [];
       if (!state.bar) state.bar = [];
       render();
     }).catch(function() {
+      hasUnsavedChanges = false;
       state = JSON.parse(JSON.stringify(SEED_DATA));
       render();
     });
@@ -524,6 +550,7 @@
       cat.items = cat.items || [];
       cat.items.push({ id: uid(), name: name, price: price, image: image, translations: translations });
     }
+    hasUnsavedChanges = true;
     closeItemModal();
     render();
   }
@@ -531,6 +558,7 @@
     if (!confirm('Удалить это блюдо?')) return;
     const cat = state[currentSection].find(function(c) { return c.id === catId; });
     cat.items = cat.items.filter(function(i) { return i.id !== itemId; });
+    hasUnsavedChanges = true;
     render();
   }
 
@@ -555,12 +583,14 @@
     } else {
       state[currentSection].push({ id: uid(), name: name, items: [] });
     }
+    hasUnsavedChanges = true;
     closeCategoryModal();
     render();
   }
   function deleteCategory(catId) {
     if (!confirm('Удалить категорию вместе со всеми блюдами?')) return;
     state[currentSection] = state[currentSection].filter(function(c) { return c.id !== catId; });
+    hasUnsavedChanges = true;
     render();
   }
 
@@ -568,7 +598,8 @@
   function saveAll() {
     const statusEl = document.getElementById('save-status');
     statusEl.textContent = 'Сохранение...';
-    db.ref('menu').set(state).then(function() {
+    db.ref('menu/branches/' + currentBranchId).set(state).then(function() {
+      hasUnsavedChanges = false;
       statusEl.textContent = 'Сохранено ✓ (' + new Date().toLocaleTimeString() + ')';
     }).catch(function(err) {
       statusEl.textContent = 'Ошибка сохранения: ' + err.message;
