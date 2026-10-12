@@ -19,6 +19,7 @@
     --success: #2ecc8f;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  :focus-visible { outline: 3px solid #d8c8ff; outline-offset: 3px; }
   body {
     background: radial-gradient(circle at 50% 0%, #241740 0%, var(--bg) 70%);
     color: var(--text);
@@ -54,7 +55,7 @@
   .btn-block { width: 100%; padding: 12px; font-size: 14px; margin-top: 4px; }
   .btn-ghost { background: transparent; color: var(--purple-light); border: 1px solid var(--border); }
   .btn-danger { background: rgba(224,69,95,0.15); color: var(--danger); border: 1px solid rgba(224,69,95,0.4); }
-  .btn-sm { padding: 6px 10px; font-size: 12px; }
+  .btn-sm { min-height: 40px; padding: 6px 10px; font-size: 12px; }
   #login-error { color: var(--danger); font-size: 12px; margin-top: 10px; min-height: 14px; }
 
   /* --- Admin panel --- */
@@ -69,7 +70,7 @@
 
   .section-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
   .section-tab {
-    flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+    flex: 1; min-height: 44px; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--panel); color: var(--muted); font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer;
   }
   .section-tab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
@@ -85,7 +86,7 @@
   .cat-actions { display: flex; gap: 6px; }
   .icon-btn {
     background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
-    border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-size: 13px;
+    border-radius: 8px; width: 40px; height: 40px; cursor: pointer; font-size: 13px;
   }
   .icon-btn:hover { color: var(--text); border-color: var(--purple); }
 
@@ -156,7 +157,7 @@
   </div>
 </div>
 
-<div id="admin-panel" class="wrap">
+<div id="admin-panel" class="wrap" tabindex="-1">
   <div class="admin-header">
     <div>
       <h1>Панель управления меню</h1>
@@ -170,9 +171,9 @@
     <button class="btn btn-ghost btn-sm" id="logout-btn">Выйти</button>
   </div>
 
-  <div class="section-tabs">
-    <button class="section-tab active" id="tab-food" onclick="switchSection('food')">МЕНЮ</button>
-    <button class="section-tab" id="tab-bar" onclick="switchSection('bar')">БАР</button>
+  <div class="section-tabs" role="tablist" aria-label="Разделы меню">
+    <button class="section-tab active" id="tab-food" role="tab" aria-selected="true" onclick="switchSection('food')">МЕНЮ</button>
+    <button class="section-tab" id="tab-bar" role="tab" aria-selected="false" onclick="switchSection('bar')">БАР</button>
   </div>
 
   <div class="add-cat-row">
@@ -185,24 +186,25 @@
 <div id="save-bar" style="display:none;">
   <div style="width:100%; max-width:880px;">
     <button class="btn btn-primary" id="save-btn" onclick="saveAll()">Сохранить изменения</button>
-    <div id="save-status"></div>
+    <div id="save-status" role="status" aria-live="polite"></div>
+    <button class="btn btn-ghost btn-block" id="use-template-btn" style="display:none; margin-top:8px;" onclick="replaceWithTemplate()">Загрузить встроенную версию меню</button>
   </div>
 </div>
 
 <!-- Item modal -->
-<div class="overlay" id="item-modal">
-  <div class="modal-box">
+<div class="overlay" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="item-modal-title" aria-hidden="true">
+  <div class="modal-box" tabindex="-1">
     <h2 id="item-modal-title">Блюдо</h2>
     <div class="field">
-      <label>Название</label>
-      <input type="text" id="item-name" placeholder="Например: Цезарь с курицей">
+      <label for="item-name">Название</label>
+      <input type="text" id="item-name" placeholder="Например: Цезарь с курицей" required>
     </div>
     <div class="field">
-      <label>Цена (тенге)</label>
-      <input type="number" id="item-price" placeholder="2900">
+      <label for="item-price">Цена (тенге)</label>
+      <input type="number" id="item-price" placeholder="2900" min="0" step="1" required>
     </div>
     <div class="field">
-      <label>Ссылка на фото (URL)</label>
+      <label for="item-image">Ссылка на фото (URL)</label>
       <input type="text" id="item-image" placeholder="https://...">
     </div>
     <details class="translations">
@@ -227,12 +229,12 @@
 </div>
 
 <!-- Category modal -->
-<div class="overlay" id="category-modal">
-  <div class="modal-box">
+<div class="overlay" id="category-modal" role="dialog" aria-modal="true" aria-labelledby="category-modal-title" aria-hidden="true">
+  <div class="modal-box" tabindex="-1">
     <h2 id="category-modal-title">Категория</h2>
     <div class="field">
-      <label>Название категории</label>
-      <input type="text" id="category-name" placeholder="Например: Салаты и Супы">
+      <label for="category-name">Название категории</label>
+      <input type="text" id="category-name" placeholder="Например: Салаты и Супы" required>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeCategoryModal()">Отмена</button>
@@ -244,6 +246,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="branch-menus.js"></script>
+<script src="menu-translations.js"></script>
 <script>
   const firebaseConfig = {
     apiKey: "AIzaSyCWheQqATtvqSnPLISLObtOAeOr_gDDjxE",
@@ -352,6 +356,7 @@
   let currentSection = 'food';
   let currentBranchId = 'ozen';
   let hasUnsavedChanges = false;
+  let modalReturnFocus = null;
   let editingItemCtx = null; // { catId, itemId } or { catId } for new
   let editingCategoryId = null; // id or null for new
   const TRANSLATION_LANGS = ['kk', 'en', 'tr', 'uz', 'de', 'fr', 'es', 'zh', 'ko'];
@@ -369,6 +374,9 @@
     if (!email || !pass) { errBox.textContent = 'Введите email и пароль'; return; }
     auth.signInWithEmailAndPassword(email, pass).catch(function(err) {
       errBox.textContent = 'Ошибка входа: неверный email или пароль';
+    });
+    document.getElementById('login-pass').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') document.getElementById('login-btn').click();
     });
   });
 
@@ -401,23 +409,50 @@
 
   // --- Data loading ---
   function loadData() {
-    db.ref('menu/branches/' + currentBranchId).once('value').then(function(branchSnap) {
-      if (branchSnap.exists()) return branchSnap;
-      return db.ref('menuBranches/' + currentBranchId).once('value').then(function(oldBranchSnap) {
-        if (oldBranchSnap.exists()) return oldBranchSnap;
-        return db.ref('menu').once('value');
+    const branchId = currentBranchId;
+    document.getElementById('save-status').textContent = '';
+    document.getElementById('use-template-btn').style.display = 'none';
+    document.getElementById('save-btn').disabled = true;
+    document.getElementById('categories-container').textContent = 'Загрузка меню…';
+    state = null;
+    db.ref('menu/branches/' + branchId).once('value').then(function(branchSnap) {
+      if (branchSnap.exists()) return branchSnap.val();
+      return db.ref('menuBranches/' + branchId).once('value').then(function(oldBranchSnap) {
+        if (oldBranchSnap.exists()) return oldBranchSnap.val();
+        if (window.BRANCH_MENU_DATA[branchId]) return window.BRANCH_MENU_DATA[branchId];
+        return db.ref('menu').once('value').then(function(sharedSnap) {
+          return sharedSnap.exists() ? sharedSnap.val() : JSON.parse(JSON.stringify(SEED_DATA));
+        });
       });
-    }).then(function(snap) {
+    }).then(function(data) {
+      if (currentBranchId !== branchId) return;
+      const branchMenu = window.BRANCH_MENU_DATA[branchId];
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        data = branchMenu || SEED_DATA;
+        document.getElementById('save-status').textContent = 'В базе нет корректного меню; загружена встроенная версия.';
+      }
+      const hasVersionMismatch = branchMenu && data.menuVersion !== branchMenu.menuVersion;
       hasUnsavedChanges = false;
-      state = snap.exists() ? snap.val() : JSON.parse(JSON.stringify(SEED_DATA));
+      state = JSON.parse(JSON.stringify(data));
       delete state.branches;
       if (!state.food) state.food = [];
       if (!state.bar) state.bar = [];
+      document.getElementById('save-btn').disabled = false;
       render();
-    }).catch(function() {
+      if (hasVersionMismatch) {
+        if (!document.getElementById('save-status').textContent) {
+          document.getElementById('save-status').textContent = 'В базе сохранена другая версия. Она не заменена автоматически.';
+        }
+        document.getElementById('use-template-btn').style.display = 'block';
+      }
+    }).catch(function(err) {
+      if (currentBranchId !== branchId) return;
       hasUnsavedChanges = false;
-      state = JSON.parse(JSON.stringify(SEED_DATA));
+      const fallbackData = window.BRANCH_MENU_DATA[branchId] || SEED_DATA;
+      state = JSON.parse(JSON.stringify(fallbackData));
+      document.getElementById('save-btn').disabled = false;
       render();
+      document.getElementById('save-status').textContent = 'Ошибка загрузки меню: ' + err.message;
     });
   }
 
@@ -425,6 +460,8 @@
     currentSection = section;
     document.getElementById('tab-food').classList.toggle('active', section === 'food');
     document.getElementById('tab-bar').classList.toggle('active', section === 'bar');
+    document.getElementById('tab-food').setAttribute('aria-selected', section === 'food' ? 'true' : 'false');
+    document.getElementById('tab-bar').setAttribute('aria-selected', section === 'bar' ? 'true' : 'false');
     render();
   }
 
@@ -451,9 +488,11 @@
       actions.className = 'cat-actions';
       const editBtn = document.createElement('button');
       editBtn.className = 'icon-btn'; editBtn.textContent = '✎';
+      editBtn.type = 'button'; editBtn.setAttribute('aria-label', 'Редактировать категорию ' + cat.name);
       editBtn.onclick = function() { openCategoryModal(cat.id); };
       const delBtn = document.createElement('button');
       delBtn.className = 'icon-btn'; delBtn.textContent = '🗑';
+      delBtn.type = 'button'; delBtn.setAttribute('aria-label', 'Удалить категорию ' + cat.name);
       delBtn.onclick = function() { deleteCategory(cat.id); };
       actions.appendChild(editBtn);
       actions.appendChild(delBtn);
@@ -470,6 +509,7 @@
           thumb = document.createElement('img');
           thumb.className = 'item-thumb';
           thumb.src = item.image;
+          thumb.alt = '';
           thumb.onerror = function() { thumb.style.display = 'none'; };
         } else {
           thumb = document.createElement('div');
@@ -490,9 +530,11 @@
         rowActions.className = 'item-row-actions';
         const itemEditBtn = document.createElement('button');
         itemEditBtn.className = 'icon-btn'; itemEditBtn.textContent = '✎';
+        itemEditBtn.type = 'button'; itemEditBtn.setAttribute('aria-label', 'Редактировать блюдо ' + item.name);
         itemEditBtn.onclick = function() { openItemModal(cat.id, item.id); };
         const itemDelBtn = document.createElement('button');
         itemDelBtn.className = 'icon-btn'; itemDelBtn.textContent = '🗑';
+        itemDelBtn.type = 'button'; itemDelBtn.setAttribute('aria-label', 'Удалить блюдо ' + item.name);
         itemDelBtn.onclick = function() { deleteItem(cat.id, item.id); };
         rowActions.appendChild(itemEditBtn);
         rowActions.appendChild(itemDelBtn);
@@ -525,22 +567,30 @@
     TRANSLATION_LANGS.forEach(function(lang) {
       document.getElementById('item-name-' + lang).value = item && item.translations ? (item.translations[lang] || '') : '';
     });
-    document.getElementById('item-modal').classList.add('open');
+    const modal = document.getElementById('item-modal');
+    modalReturnFocus = document.activeElement;
+    modal.setAttribute('aria-hidden', 'false');
+    modal.classList.add('open');
+    document.getElementById('item-name').focus();
   }
   function closeItemModal() {
-    document.getElementById('item-modal').classList.remove('open');
+    const modal = document.getElementById('item-modal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
     editingItemCtx = null;
+    restoreModalFocus();
   }
   function submitItemModal() {
     const name = document.getElementById('item-name').value.trim();
-    const price = parseInt(document.getElementById('item-price').value, 10);
+    const priceValue = document.getElementById('item-price').value.trim();
+    const price = Number(priceValue);
     const image = document.getElementById('item-image').value.trim();
     const translations = {};
     TRANSLATION_LANGS.forEach(function(lang) {
       const translation = document.getElementById('item-name-' + lang).value.trim();
       if (translation) translations[lang] = translation;
     });
-    if (!name || isNaN(price)) { alert('Укажите название и цену'); return; }
+    if (!name || !priceValue || !Number.isInteger(price) || price < 0) { alert('Укажите название и целую цену не меньше нуля'); return; }
 
     const cat = state[currentSection].find(function(c) { return c.id === editingItemCtx.catId; });
     if (editingItemCtx.itemId) {
@@ -568,11 +618,18 @@
     const cat = catId ? state[currentSection].find(function(c) { return c.id === catId; }) : null;
     document.getElementById('category-modal-title').textContent = cat ? 'Редактировать категорию' : 'Новая категория';
     document.getElementById('category-name').value = cat ? cat.name : '';
-    document.getElementById('category-modal').classList.add('open');
+    const modal = document.getElementById('category-modal');
+    modalReturnFocus = document.activeElement;
+    modal.setAttribute('aria-hidden', 'false');
+    modal.classList.add('open');
+    document.getElementById('category-name').focus();
   }
   function closeCategoryModal() {
-    document.getElementById('category-modal').classList.remove('open');
+    const modal = document.getElementById('category-modal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
     editingCategoryId = null;
+    restoreModalFocus();
   }
   function submitCategoryModal() {
     const name = document.getElementById('category-name').value.trim();
@@ -594,14 +651,68 @@
     render();
   }
 
+  function restoreModalFocus() {
+    if (modalReturnFocus && document.contains(modalReturnFocus)) modalReturnFocus.focus();
+    else document.getElementById('admin-panel').focus();
+    modalReturnFocus = null;
+  }
+
+  function replaceWithTemplate() {
+    const template = window.BRANCH_MENU_DATA[currentBranchId];
+    if (!template || !confirm('Заменить сохранённое меню встроенной версией? Текущие данные останутся заменёнными только после нажатия «Сохранить изменения».')) return;
+    state = JSON.parse(JSON.stringify(template));
+    hasUnsavedChanges = true;
+    document.getElementById('use-template-btn').style.display = 'none';
+    document.getElementById('save-status').textContent = 'Проверьте меню и сохраните изменения.';
+    render();
+  }
+
+  document.addEventListener('keydown', function(event) {
+    const modal = document.querySelector('.overlay.open');
+    if (!modal) return;
+    if (event.key === 'Escape') {
+      if (modal.id === 'item-modal') closeItemModal();
+      else closeCategoryModal();
+    } else if (event.key === 'Tab') {
+      const focusable = modal.querySelectorAll('button:not([disabled]), input:not([disabled]), summary, [tabindex]:not([tabindex="-1"])');
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  window.addEventListener('beforeunload', function(event) {
+    if (!hasUnsavedChanges) return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
+
   // --- Save all ---
   function saveAll() {
+    if (!state) {
+      document.getElementById('save-status').textContent = 'Меню ещё не загружено.';
+      return;
+    }
+    const branchId = currentBranchId;
+    const payload = JSON.parse(JSON.stringify(state));
+    const payloadJson = JSON.stringify(payload);
     const statusEl = document.getElementById('save-status');
     statusEl.textContent = 'Сохранение...';
-    db.ref('menu/branches/' + currentBranchId).set(state).then(function() {
-      hasUnsavedChanges = false;
-      statusEl.textContent = 'Сохранено ✓ (' + new Date().toLocaleTimeString() + ')';
+    db.ref('menu/branches/' + branchId).set(payload).then(function() {
+      if (currentBranchId !== branchId) return;
+      hasUnsavedChanges = JSON.stringify(state) !== payloadJson;
+      statusEl.textContent = hasUnsavedChanges
+        ? 'Снимок сохранён; после него появились новые изменения — сохраните ещё раз.'
+        : 'Сохранено ✓ (' + new Date().toLocaleTimeString() + ')';
     }).catch(function(err) {
+      if (currentBranchId !== branchId) return;
       statusEl.textContent = 'Ошибка сохранения: ' + err.message;
     });
   }

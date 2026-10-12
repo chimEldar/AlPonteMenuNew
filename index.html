@@ -16,6 +16,8 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    :focus-visible { outline: 3px solid #ffd2a8; outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     body {
       background-color: var(--bg-color);
@@ -109,7 +111,7 @@
       text-align: left; font-size: 12px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .review-banner-btn {
-      background: var(--accent-gold); color: #fff; border: none; padding: 8px 14px;
+      background: var(--accent-gold); color: #fff; border: none; min-height: 44px; padding: 8px 14px;
       border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block;
     }
     .review-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
@@ -125,19 +127,22 @@
 
     .top-controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 22px; }
     .tabs { display: flex; gap: 8px; }
-    .tab-btn { background: transparent; border: none; font-size: 15px; font-weight: bold; cursor: pointer; color: var(--text-muted); padding: 8px 16px; border-radius: 10px; }
+    .tab-btn { min-height: 44px; background: transparent; border: none; font-size: 15px; font-weight: bold; cursor: pointer; color: var(--text-muted); padding: 8px 16px; border-radius: 10px; }
     .tab-btn.active { color: #fff; background: var(--accent-color); }
 
     .change-lang-trigger {
       background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(224, 30, 132, 0.4);
-      color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 12px; cursor: pointer;
+      color: #fff; min-height: 44px; padding: 8px 14px; border-radius: 12px; font-size: 12px; cursor: pointer;
     }
 
     .search-box { flex-grow: 1; max-width: 260px; }
     .search-box input { width: 100%; padding: 9px 16px; border-radius: 20px; border: 1px solid rgba(224, 30, 132, 0.4); background: rgba(0,0,0,0.5); color: #fff; font-size: 13px; outline: none; }
+    .currency-note, .menu-status { margin: -8px 0 16px; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+    .menu-status { color: #f5bd88; }
+    .cart-currency-note { margin: 0 0 14px; color: var(--text-muted); font-size: 11px; line-height: 1.45; }
     .category-nav { display: flex; gap: 8px; overflow-x: auto; padding: 0 2px 14px; margin-bottom: 2px; scrollbar-width: thin; }
     .category-nav:empty { display: none; }
-    .category-nav-btn { flex: 0 0 auto; padding: 8px 13px; color: var(--text-muted); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; cursor: pointer; font-size: 11px; transition: color 0.2s, background 0.2s, border-color 0.2s; }
+    .category-nav-btn { flex: 0 0 auto; min-height: 44px; padding: 8px 13px; color: var(--text-muted); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; cursor: pointer; font-size: 11px; transition: color 0.2s, background 0.2s, border-color 0.2s; }
     .category-nav-btn:hover, .category-nav-btn.active { color: #fff; background: rgba(224, 30, 132, 0.25); border-color: rgba(224, 30, 132, 0.7); }
 
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
@@ -164,19 +169,19 @@
     .name-main { font-weight: 600; color: #fff; font-size: 13px; }
     .item-price { font-weight: bold; color: var(--accent-color); font-size: 13px; white-space: nowrap; margin-right: 6px; }
 
-    .add-cart-btn { background: var(--accent-color); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .add-cart-btn { background: var(--accent-color); color: #fff; border: none; min-width: 44px; min-height: 44px; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
 
     .cart-bar {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: var(--accent-color); color: #fff; padding: 12px 24px;
       border-radius: 30px; font-weight: bold; cursor: pointer; z-index: 1000;
-      box-shadow: 0 5px 20px rgba(224, 30, 132, 0.6); display: none;
+      box-shadow: 0 5px 20px rgba(224, 30, 132, 0.6); display: none; border: none; font-size: 14px;
     }
 
     .cart-list { text-align: left; margin-bottom: 15px; }
     .cart-item-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
     .cart-item-qty { display: flex; gap: 6px; align-items: center; }
-    .qty-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 22px; height: 22px; border-radius: 50%; font-weight: bold; cursor: pointer; }
+    .qty-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 44px; height: 44px; border-radius: 50%; font-weight: bold; cursor: pointer; }
 
     .cart-input, .cart-select { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.7); color: #fff; font-size: 12px; outline: none; }
     .cart-select option { background: #140e1c; color: #fff; }
@@ -184,7 +189,7 @@
     .tips-box { text-align: left; margin-bottom: 15px; }
     .tips-title { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
     .tips-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .tip-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+    .tip-btn { min-height: 44px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px; border-radius: 6px; font-size: 11px; cursor: pointer; }
     .tip-btn.active { background: var(--accent-gold); border-color: var(--accent-gold); font-weight: bold; }
 
     .summary-box { text-align: left; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; font-size: 12px; margin-bottom: 15px; }
@@ -249,7 +254,7 @@
 <body>
 
   <!-- ВЫБОР ЯЗЫКА И ВАЛЮТЫ -->
-  <div id="lang-modal">
+  <div id="lang-modal" role="dialog" aria-modal="true" aria-labelledby="language-picker-label" aria-hidden="false">
     <div class="start-card">
       <div class="start-layout">
         <div class="start-visual">
@@ -292,7 +297,7 @@
   </div>
 
   <!-- UPSELL МОДАЛКА -->
-  <div id="upsell-modal">
+  <div id="upsell-modal" role="dialog" aria-modal="true" aria-labelledby="upsell-title" aria-hidden="true">
     <div class="start-card" style="border-color: var(--accent-gold);">
       <h3 style="color: var(--accent-gold); margin-bottom: 8px;" id="upsell-title">Отличный выбор!</h3>
       <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;" id="upsell-desc">Желаете добавить освежающий напиток к вашему блюду?</p>
@@ -310,7 +315,7 @@
   </div>
 
   <!-- КОРЗИНА -->
-  <div id="cart-modal">
+  <div id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
     <div class="start-card">
       <h3 style="margin-bottom: 15px;" id="cart-title">Ваш заказ</h3>
       
@@ -323,8 +328,10 @@
       
       <div class="cart-select" id="cart-branch-name" aria-live="polite"></div>
 
+      <label class="sr-only" id="lbl-cust-name" for="cust-name">Ваше имя</label>
       <input type="text" id="cust-name" class="cart-input" placeholder="Ваше имя">
-      <input type="text" id="cust-table" class="cart-input" placeholder="Номер столика или адрес">
+      <label class="sr-only" id="lbl-cust-table" for="cust-table">Номер столика или адрес</label>
+      <input type="text" id="cust-table" class="cart-input" placeholder="Номер столика или адрес" required aria-required="true">
 
       <div class="tips-box">
         <div class="tips-title" id="lbl-tips">Чаевые официанту:</div>
@@ -345,6 +352,8 @@
       <div style="font-size: 16px; font-weight: bold; margin-bottom: 15px; color: var(--accent-gold);" id="cart-total-text">
         К оплате: 0
       </div>
+      <p class="cart-currency-note" id="order-handoff-note"></p>
+      <p class="cart-currency-note" id="cart-currency-note"></p>
 
       <button class="send-wa-btn" id="btn-send-wa" onclick="sendOrderToWA()">Отправить в WhatsApp</button>
       <button style="background: transparent; border: none; color: var(--text-muted); margin-top: 12px; font-size: 12px; cursor: pointer;" onclick="toggleCartModal(false)" id="btn-close-cart">Закрыть</button>
@@ -352,7 +361,7 @@
   </div>
 
   <!-- ОСНОВНОЕ МЕНЮ -->
-  <div class="menu-page" id="menu-page">
+  <div class="menu-page" id="menu-page" tabindex="-1">
     
     <div style="text-align: center; margin-bottom: 15px;">
       <div class="brand-logo">AL'PONTE</div>
@@ -362,6 +371,7 @@
     <div class="locations-panel" aria-label="Выбранный филиал">
       <div class="location-card" id="active-location"></div>
     </div>
+    <p class="menu-status" id="menu-status" role="status" aria-live="polite"></p>
 
     <div class="review-banner">
       <div>
@@ -377,18 +387,19 @@
     </div>
 
     <div class="top-controls">
-      <div class="tabs">
-        <button class="tab-btn active" id="tab-btn-food" onclick="switchTab(this, 'food')">MENU</button>
-        <button class="tab-btn" id="tab-btn-bar" onclick="switchTab(this, 'bar')">BAR</button>
+        <div class="tabs" role="tablist" aria-label="Menu sections">
+          <button class="tab-btn active" id="tab-btn-food" role="tab" aria-selected="true" aria-controls="tab-food" onclick="switchTab(this, 'food')">MENU</button>
+          <button class="tab-btn" id="tab-btn-bar" role="tab" aria-selected="false" aria-controls="tab-bar" onclick="switchTab(this, 'bar')">BAR</button>
       </div>
 
       <button class="change-lang-trigger" onclick="openBranchPicker()">📍 Сменить филиал</button>
       <button class="change-lang-trigger" onclick="openLangModal()">🌐 Language / Currency</button>
 
       <div class="search-box">
-        <input type="text" id="menu-search" placeholder="Поиск..." oninput="filterMenu()">
+        <input type="text" id="menu-search" placeholder="Поиск..." aria-label="Поиск по меню" oninput="filterMenu()">
       </div>
     </div>
+    <p class="currency-note" id="currency-note" hidden></p>
 
     <div class="category-nav" id="category-nav"></div>
 
@@ -397,12 +408,14 @@
 
   </div>
 
-  <div class="cart-bar" id="cart-bar" onclick="toggleCartModal(true)">
+  <button class="cart-bar" id="cart-bar" type="button" onclick="toggleCartModal(true)" aria-haspopup="dialog">
     <span id="lbl-cart-bar-title">Заказ</span>: <span id="cart-btn-qty">0</span> | <span id="cart-btn-total">0</span>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="branch-menus.js"></script>
+  <script src="menu-translations.js"></script>
   <script>
     var firebaseConfig = {
       apiKey: "AIzaSyCWheQqATtvqSnPLISLObtOAeOr_gDDjxE",
@@ -414,7 +427,11 @@
       appId: "1:676028228130:web:bfa903f8dcaa228487207b",
       measurementId: "G-DVEKT6M1YN"
     };
-    try { firebase.initializeApp(firebaseConfig); } catch (e) {}
+    try {
+      if (window.firebase && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    } catch (e) {
+      console.error('Firebase initialization failed; the saved menu will be used.', e);
+    }
 
     var currentLang = 'ru';
     var BRANCHES = {
@@ -734,25 +751,93 @@
         ? Math.round(converted).toLocaleString()
         : converted.toFixed(2);
 
-      return conf.pos === 'before' ? (conf.symbol + ' ' + formatted) : (formatted + ' ' + conf.symbol);
+      var value = conf.pos === 'before' ? (conf.symbol + ' ' + formatted) : (formatted + ' ' + conf.symbol);
+      return conf.rate === 1 ? value : '≈ ' + value;
     }
+
+    var CURRENCY_NOTES = {
+      ru: 'Иностранная валюта — ориентировочный пересчёт. Итоговую сумму ресторан подтвердит в тенге (₸).',
+      kk: 'Шетел валютасындағы баға — шамамен есеп. Соңғы соманы мейрамхана теңгемен (₸) растайды.',
+      en: 'Prices in foreign currencies are estimates. The restaurant will confirm the final amount in Kazakhstani tenge (₸).',
+      tr: 'Yabancı para birimindeki fiyatlar tahminidir. Kesin tutar restoran tarafından Kazak tengesi (₸) olarak onaylanır.',
+      uz: 'Chet el valyutasidagi narxlar taxminiy. Yakuniy summani restoran Qozog‘iston tengesida (₸) tasdiqlaydi.',
+      de: 'Preise in Fremdwährungen sind Richtwerte. Der endgültige Betrag wird vom Restaurant in kasachischen Tenge (₸) bestätigt.',
+      fr: 'Les prix en devises étrangères sont indicatifs. Le montant final sera confirmé par le restaurant en tenges kazakhs (₸).',
+      es: 'Los precios en moneda extranjera son orientativos. El restaurante confirmará el importe final en tenge kazajo (₸).',
+      zh: '外币价格仅供参考。餐厅将以哈萨克斯坦坚戈（₸）确认最终金额。',
+      ko: '외화 가격은 참고용입니다. 최종 금액은 레스토랑에서 카자흐스탄 텡게(₸)로 확인해 드립니다.'
+    };
+    var ORDER_HANDOFF_NOTES = {
+      ru: 'После нажатия откроется WhatsApp. Проверьте и отправьте сообщение; заказ принят только после подтверждения ресторана.',
+      kk: 'Басқаннан кейін WhatsApp ашылады. Хабарламаны тексеріп, жіберіңіз; тапсырыс мейрамхана растағаннан кейін ғана қабылданады.',
+      en: 'WhatsApp will open after you continue. Review and send the message; your order is accepted only after the restaurant confirms it.',
+      tr: 'Devam ettiğinizde WhatsApp açılır. Mesajı kontrol edip gönderin; siparişiniz ancak restoran onayladıktan sonra kabul edilir.',
+      uz: 'Davom etgandan so‘ng WhatsApp ochiladi. Xabarni tekshirib yuboring; buyurtma faqat restoran tasdiqlagandan keyin qabul qilinadi.',
+      de: 'WhatsApp wird geöffnet. Prüfen und senden Sie die Nachricht; Ihre Bestellung gilt erst nach Bestätigung durch das Restaurant als angenommen.',
+      fr: 'WhatsApp va s’ouvrir. Vérifiez et envoyez le message ; la commande ne sera acceptée qu’après confirmation du restaurant.',
+      es: 'Se abrirá WhatsApp. Revisa y envía el mensaje; el restaurante aceptará el pedido solo después de confirmarlo.',
+      zh: '继续后将打开 WhatsApp。请检查并发送消息；餐厅确认后订单才算受理。',
+      ko: '계속하면 WhatsApp이 열립니다. 메시지를 확인하고 전송해 주세요. 주문은 레스토랑의 확인 후 접수됩니다.'
+    };
+    var TABLE_REQUIRED_MESSAGES = {
+      ru: 'Укажите номер столика или адрес.',
+      kk: 'Үстел нөмірін немесе мекенжайды көрсетіңіз.',
+      en: 'Enter your table number or address.',
+      tr: 'Masa numaranızı veya adresinizi girin.',
+      uz: 'Stol raqami yoki manzilni kiriting.',
+      de: 'Geben Sie Ihre Tischnummer oder Adresse ein.',
+      fr: 'Indiquez votre numéro de table ou votre adresse.',
+      es: 'Introduce el número de mesa o la dirección.',
+      zh: '请输入桌号或地址。',
+      ko: '테이블 번호 또는 주소를 입력해 주세요.'
+    };
+    var MENU_STATUS_MESSAGES = {
+      loading: {
+        ru: 'Показываем меню и проверяем наличие обновлений…', kk: 'Мәзір көрсетіліп, жаңартулар тексерілуде…',
+        en: 'Showing the menu and checking for updates…', tr: 'Menü gösteriliyor ve güncellemeler kontrol ediliyor…',
+        uz: 'Menyu ko‘rsatilmoqda va yangilanishlar tekshirilmoqda…', de: 'Menü wird angezeigt; Updates werden geprüft…',
+        fr: 'Menu affiché ; vérification des mises à jour…', es: 'Menú visible; comprobando actualizaciones…',
+        zh: '正在显示菜单并检查更新…', ko: '메뉴를 표시하고 업데이트를 확인하는 중…'
+      },
+      offline: {
+        ru: 'Не удалось проверить обновления. Показана сохранённая версия меню; цены перед заказом уточнит ресторан.',
+        kk: 'Жаңартуларды тексеру мүмкін болмады. Сақталған мәзір көрсетілді; тапсырыс алдында бағаларды мейрамхана нақтылайды.',
+        en: 'Updates could not be checked. The saved menu is shown; the restaurant will confirm prices before ordering.',
+        tr: 'Güncellemeler kontrol edilemedi. Kayıtlı menü gösteriliyor; fiyatları restoran sipariş öncesinde doğrular.',
+        uz: 'Yangilanishlarni tekshirib bo‘lmadi. Saqlangan menyu ko‘rsatilmoqda; buyurtmadan oldin narxlarni restoran tasdiqlaydi.',
+        de: 'Updates konnten nicht geprüft werden. Das gespeicherte Menü wird angezeigt; Preise bestätigt das Restaurant vor der Bestellung.',
+        fr: 'Mise à jour impossible. Le menu enregistré est affiché ; le restaurant confirmera les prix avant la commande.',
+        es: 'No se pudieron comprobar las actualizaciones. Se muestra el menú guardado; el restaurante confirmará los precios antes del pedido.',
+        zh: '无法检查更新。当前显示已保存的菜单；下单前餐厅会确认价格。',
+        ko: '업데이트를 확인할 수 없습니다. 저장된 메뉴를 표시하며, 주문 전에 레스토랑에서 가격을 확인합니다.'
+      }
+    };
 
     function openLangModal() {
       document.getElementById('branch-picker-label').style.display = 'none';
       document.getElementById('branch-picker-list').style.display = 'none';
       document.getElementById('language-picker-label').style.display = 'block';
       document.getElementById('language-grid').style.display = 'grid';
-      document.getElementById('lang-modal').style.display = 'flex';
+      var modal = document.getElementById('lang-modal');
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+      modal.setAttribute('aria-labelledby', 'language-picker-label');
+      focusModal(modal);
     }
 
     function openBranchPicker() {
       document.getElementById('branch-picker-label').innerText = getBranchPickerText();
       document.getElementById('branch-picker-label').style.display = 'block';
       document.getElementById('branch-picker-list').style.display = 'grid';
+      document.getElementById('lang-modal').setAttribute('aria-labelledby', 'branch-picker-label');
       document.getElementById('language-picker-label').style.display = 'none';
       document.getElementById('language-grid').style.display = 'none';
       document.getElementById('selected-branch-notice').style.display = 'none';
-      document.getElementById('lang-modal').style.display = 'flex';
+      var modal = document.getElementById('lang-modal');
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+      modal.setAttribute('aria-labelledby', 'branch-picker-label');
+      focusModal(modal);
     }
 
     async function chooseBranch(branchId) {
@@ -770,12 +855,14 @@
         pendingUpsellRecommendation = null;
         upsellShownForCart = false;
       }
-      menuReadyPromise = loadMenuFromFirebase(branchId);
-      await menuReadyPromise;
-      if (currentBranchId !== branchId) return;
+      FULL_MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+      if (window.BRANCH_MENU_DATA[branchId]) applyFirebaseMenu(window.BRANCH_MENU_DATA[branchId]);
+      setMenuStatus('loading');
+      loadMenuFromFirebase(branchId);
       updateActiveBranch();
-      document.getElementById('lang-modal').style.display = 'none';
-      await renderMenuForCurrentLanguage();
+      hideLanguageModal();
+      renderMenuForCurrentLanguage();
+      document.getElementById('menu-page').focus();
     }
 
     function getBranchPickerText() {
@@ -806,16 +893,16 @@
         document.getElementById('branch-picker-label').innerText = getBranchPickerText();
         document.getElementById('branch-picker-label').style.display = 'block';
         document.getElementById('branch-picker-list').style.display = 'grid';
+        focusModal(document.getElementById('lang-modal'));
         return;
       }
       await renderMenuForCurrentLanguage();
     }
 
-    async function renderMenuForCurrentLanguage() {
-      document.getElementById('lang-modal').style.display = 'none';
+    function renderMenuForCurrentLanguage() {
+      hideLanguageModal();
+      restoreModalFocus();
       document.getElementById('menu-page').style.display = 'block';
-
-      await menuReadyPromise;
 
       applyTranslations();
       buildMenuGrid('food-grid', FULL_MENU_DATA.food, true);
@@ -824,10 +911,35 @@
       renderCart();
     }
 
-    // Подтягиваем меню из Firebase (обновленное через admin.html), если оно там есть.
-    // Если Firebase недоступен или пуст, используется исходное меню FULL_MENU_DATA выше.
+    // A saved branch menu is authoritative; bundled branch data is the offline fallback.
     var MENU_LANGS = ['ru', 'kk', 'en', 'tr', 'uz', 'de', 'fr', 'es', 'zh', 'ko'];
-    var menuReadyPromise = Promise.resolve();
+    var menuLoadStatus = '';
+    var modalReturnFocus = null;
+
+    function setMenuStatus(status) {
+      menuLoadStatus = status;
+      var statusElement = document.getElementById('menu-status');
+      var message = status && MENU_STATUS_MESSAGES[status];
+      statusElement.textContent = message ? (message[currentLang] || message.en) : '';
+      statusElement.hidden = !statusElement.textContent;
+    }
+
+    function focusModal(modal, returnTarget) {
+      modalReturnFocus = returnTarget || document.activeElement;
+      var focusable = modal.querySelector('button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (focusable) focusable.focus();
+    }
+
+    function hideLanguageModal() {
+      document.getElementById('lang-modal').style.display = 'none';
+      document.getElementById('lang-modal').setAttribute('aria-hidden', 'true');
+    }
+
+    function restoreModalFocus(fallback) {
+      if (modalReturnFocus && document.contains(modalReturnFocus) && modalReturnFocus.getClientRects().length) modalReturnFocus.focus();
+      else if (fallback && fallback.getClientRects().length) fallback.focus();
+      modalReturnFocus = null;
+    }
 
     function loadMenuFromFirebase(branchId) {
       var requestVersion = ++menuLoadVersion;
@@ -835,7 +947,9 @@
         try {
           var resolved = false;
           var timeoutId = setTimeout(function() {
-            if (requestVersion === menuLoadVersion) FULL_MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+            if (requestVersion === menuLoadVersion) {
+              setMenuStatus('offline');
+            }
             resolved = true;
             resolve();
           }, 3000);
@@ -843,8 +957,17 @@
           function applyLatestMenu(data) {
             if (requestVersion === menuLoadVersion) {
               FULL_MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
-              if (data) applyFirebaseMenu(data);
-              if (resolved && currentBranchId === branchId && document.getElementById('menu-page').style.display === 'block') {
+              var branchMenu = window.BRANCH_MENU_DATA[branchId];
+              if (data) {
+                applyFirebaseMenu(data);
+                setMenuStatus('');
+              } else if (branchMenu) {
+                applyFirebaseMenu(branchMenu);
+                setMenuStatus('offline');
+              } else {
+                setMenuStatus('offline');
+              }
+              if (currentBranchId === branchId && document.getElementById('menu-page').style.display === 'block') {
                 renderMenuForCurrentLanguage();
               }
             }
@@ -866,10 +989,17 @@
               applyLatestMenu(branchSnap.val());
               return;
             }
+            if (window.BRANCH_MENU_DATA[branchId]) {
+              applyLatestMenu(null);
+              return;
+            }
             loadSharedMenu();
-          }).catch(loadSharedMenu);
+          }).catch(function() {
+            if (window.BRANCH_MENU_DATA[branchId]) applyLatestMenu(null);
+            else loadSharedMenu();
+          });
         } catch (e) {
-          if (requestVersion === menuLoadVersion) FULL_MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+          if (requestVersion === menuLoadVersion) setMenuStatus('offline');
           resolve();
         }
       });
@@ -887,7 +1017,7 @@
             return defaultCat.id === cat.id || normalizeMenuName(defaultCat.titles.ru) === normalizeMenuName(cat.name);
           });
           var titles = defaultCategory ? defaultCategory.titles : {};
-          if (!defaultCategory) MENU_LANGS.forEach(function(l) { titles[l] = cat.name; });
+          if (!defaultCategory) MENU_LANGS.forEach(function(l) { titles[l] = (cat.titles && cat.titles[l]) || cat.name; });
           var items = (cat.items || []).map(function(it) {
             var defaultItem = defaultCategory && defaultCategory.items.find(function(defaultIt) {
               return defaultIt.id === it.id || normalizeMenuName(defaultIt.ru) === normalizeMenuName(it.name);
@@ -911,6 +1041,7 @@
       var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
 
       document.getElementById('menu-search').placeholder = t.search;
+      document.getElementById('menu-search').setAttribute('aria-label', t.search);
       document.getElementById('banner-title').innerText = t.bannerTitle;
       document.getElementById('banner-text').innerText = t.bannerText;
       document.getElementById('banner-btn').innerText = t.bannerBtn;
@@ -925,6 +1056,18 @@
       document.getElementById('upsell-cancel-btn').innerText = t.upsellCancel;
       document.getElementById('upsell-item-name').innerText = t.upsellName;
       document.getElementById('upsell-item-price').innerText = formatCurrency(1800);
+      var currencyNote = CURRENCY_NOTES[currentLang] || CURRENCY_NOTES.en;
+      var showCurrencyNote = currentLang !== 'ru' && currentLang !== 'kk';
+      document.getElementById('currency-note').textContent = showCurrencyNote ? currencyNote : '';
+      document.getElementById('currency-note').hidden = !showCurrencyNote;
+      document.getElementById('cart-currency-note').textContent = showCurrencyNote ? currencyNote : '';
+      document.getElementById('order-handoff-note').textContent = ORDER_HANDOFF_NOTES[currentLang] || ORDER_HANDOFF_NOTES.en;
+      document.getElementById('cust-table').setAttribute('aria-label', t.tablePlaceholder);
+      document.getElementById('cust-table').placeholder = t.tablePlaceholder;
+      document.getElementById('lbl-cust-table').textContent = t.tablePlaceholder;
+      document.getElementById('lbl-cust-name').textContent = t.namePlaceholder;
+      document.getElementById('cust-name').setAttribute('aria-label', t.namePlaceholder);
+      setMenuStatus(menuLoadStatus);
 
       document.getElementById('cart-title').innerText = t.cartTitle;
       document.getElementById('cust-name').placeholder = t.namePlaceholder;
@@ -978,7 +1121,7 @@
           var addButton = document.createElement('button');
           addButton.className = 'add-cart-btn';
           addButton.textContent = '+';
-          addButton.setAttribute('aria-label', 'Добавить ' + displayName + ' в корзину');
+          addButton.setAttribute('aria-label', (currentLang === 'ru' ? 'Добавить ' : currentLang === 'kk' ? 'Қосу: ' : 'Add ') + displayName);
           addButton.addEventListener('click', function() {
             addToCart(displayName, item.price, isFoodTab, getSmartRecommendation(item, isFoodTab), item.ru || item.en, item);
           });
@@ -1061,7 +1204,10 @@
 
     function closeUpsell() {
       activeUpsell = null;
-      document.getElementById('upsell-modal').style.display = 'none';
+      var modal = document.getElementById('upsell-modal');
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+      restoreModalFocus();
     }
 
     function showPendingUpsell() {
@@ -1075,7 +1221,10 @@
       document.getElementById('upsell-desc').innerText = recommendation.isDrink
         ? (t.upsellDesc || 'Добавить напиток к заказу?')
         : (UPSELL_FOOD_DESCRIPTIONS[currentLang] || UPSELL_FOOD_DESCRIPTIONS.en);
-      document.getElementById('upsell-modal').style.display = 'flex';
+      var modal = document.getElementById('upsell-modal');
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+      focusModal(modal, document.getElementById('btn-close-cart'));
     }
 
     function changeQty(cartKey, delta) {
@@ -1180,15 +1329,22 @@
     }
 
     function toggleCartModal(show) {
-      if (show) showPendingUpsell();
-      document.getElementById('cart-modal').style.display = show ? 'flex' : 'none';
+      var modal = document.getElementById('cart-modal');
+      var returnTarget = document.activeElement;
+      modal.style.display = show ? 'flex' : 'none';
+      modal.setAttribute('aria-hidden', show ? 'false' : 'true');
+      if (show) {
+        focusModal(modal, returnTarget);
+        showPendingUpsell();
+      } else {
+        restoreModalFocus(document.getElementById('menu-page'));
+      }
     }
 
     function sendOrderToWA() {
       var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
       var branch = getBranchLabel();
       var name = document.getElementById('cust-name').value.trim() || 'Guest';
-      var table = document.getElementById('cust-table').value.trim() || 'N/A';
       
       if (Object.keys(cart).length === 0) {
         alert(t.emptyCart);
@@ -1200,12 +1356,21 @@
         return;
       }
 
+      var tableInput = document.getElementById('cust-table');
+      var table = tableInput.value.trim();
+      if (!table) {
+        alert(TABLE_REQUIRED_MESSAGES[currentLang] || TABLE_REQUIRED_MESSAGES.en);
+        tableInput.focus();
+        return;
+      }
+
       var rawTotal = 0;
       var text = t.waHeader + "\n";
       text += t.waBranch + ": " + branch + "\n";
       text += t.waName + ": " + name + "\n";
       text += t.waTable + ": " + table + "\n\n";
       text += t.waOrder + ":\n";
+      if (currentLang !== 'ru' && currentLang !== 'kk') text += (CURRENCY_NOTES[currentLang] || CURRENCY_NOTES.en) + "\n";
 
       for (var cartKey in cart) {
         var cartItem = cart[cartKey];
@@ -1257,6 +1422,8 @@
       var tabBtns = document.querySelectorAll('.tab-btn');
       for (var i = 0; i < tabBtns.length; i++) tabBtns[i].classList.remove('active');
       btn.classList.add('active');
+      document.getElementById('tab-btn-food').setAttribute('aria-selected', tabName === 'food' ? 'true' : 'false');
+      document.getElementById('tab-btn-bar').setAttribute('aria-selected', tabName === 'bar' ? 'true' : 'false');
       document.getElementById('tab-food').style.display = tabName === 'food' ? 'block' : 'none';
       document.getElementById('tab-bar').style.display = tabName === 'bar' ? 'block' : 'none';
       renderCategoryNav(tabName === 'food' ? FULL_MENU_DATA.food : FULL_MENU_DATA.bar, tabName === 'food');
@@ -1270,6 +1437,42 @@
         menuItems[i].style.display = text.indexOf(query) !== -1 ? 'flex' : 'none';
       }
     }
+
+    document.addEventListener('keydown', function(event) {
+      var upsell = document.getElementById('upsell-modal');
+      var cartModal = document.getElementById('cart-modal');
+      var languageModal = document.getElementById('lang-modal');
+      var activeModal = window.getComputedStyle(upsell).display !== 'none' ? upsell
+        : (window.getComputedStyle(cartModal).display !== 'none' ? cartModal
+          : (window.getComputedStyle(languageModal).display !== 'none' ? languageModal : null));
+      if (!activeModal) return;
+
+      if (event.key === 'Escape') {
+        if (activeModal === upsell) closeUpsell();
+        else if (activeModal === cartModal) toggleCartModal(false);
+        else if (currentBranchId) {
+          hideLanguageModal();
+          restoreModalFocus(document.getElementById('menu-page'));
+        }
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        var focusable = activeModal.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])');
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    document.querySelector('#lang-modal .lang-btn').focus();
 
   </script>
 </body>
