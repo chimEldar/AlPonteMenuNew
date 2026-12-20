@@ -2,7 +2,7 @@
 <html lang="ru" data-branch="">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Al'Ponte — Menu & Lounge</title>
   <meta name="description" content="Меню ресторана Al'Ponte в Алматы: кухня весь день, бар и lounge. Выберите филиал и язык, оформите заказ через WhatsApp.">
   <meta name="theme-color" content="#e01e84">
@@ -10,6 +10,7 @@
   <meta property="og:description" content="Меню, бар и настроение Al'Ponte. Алматы: Ozen Palace, Golden Palace, East Palace.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0a10'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='bold' fill='%23e01e84' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -35,12 +36,12 @@
     }
 
     html[data-branch="ozen"] {
-      --accent: #e01e84;
-      --accent-2: #f26522;
-      --on-accent: #ffffff;
-      --glow1: rgba(224, 30, 132, 0.34);
-      --glow2: rgba(242, 101, 34, 0.24);
-      --accent-soft: rgba(224, 30, 132, 0.14);
+      --accent: #2dd4bf;
+      --accent-2: #818cf8;
+      --on-accent: #04201d;
+      --glow1: rgba(45, 212, 191, 0.28);
+      --glow2: rgba(129, 140, 248, 0.24);
+      --accent-soft: rgba(45, 212, 191, 0.13);
     }
     html[data-branch="golden"] {
       --accent: #f6a72c;
@@ -51,12 +52,12 @@
       --accent-soft: rgba(246, 167, 44, 0.13);
     }
     html[data-branch="east"] {
-      --accent: #2dd4bf;
-      --accent-2: #818cf8;
-      --on-accent: #04201d;
-      --glow1: rgba(45, 212, 191, 0.28);
-      --glow2: rgba(129, 140, 248, 0.24);
-      --accent-soft: rgba(45, 212, 191, 0.13);
+      --accent: #e01e84;
+      --accent-2: #f26522;
+      --on-accent: #ffffff;
+      --glow1: rgba(224, 30, 132, 0.34);
+      --glow2: rgba(242, 101, 34, 0.24);
+      --accent-soft: rgba(224, 30, 132, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-body); }
@@ -70,7 +71,7 @@
       color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 16px 10px 96px;
+      padding: 16px 10px calc(110px + env(safe-area-inset-bottom, 0px));
       min-height: 100vh;
       position: relative;
       line-height: 1.45;
@@ -207,7 +208,7 @@
       line-height: 1.08;
     }
 
-    .start-locations { display: grid; gap: 6px; margin-top: 16px; max-width: 420px; width: 100%; }
+    .start-locations { display: none; gap: 6px; margin-top: 16px; max-width: 420px; width: 100%; }
     .start-location {
       padding: 8px 10px;
       border-left: 2px solid var(--accent);
@@ -684,9 +685,8 @@
     /* ---------- Cart bar ---------- */
     .cart-bar {
       position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      left: 12px;
       background: var(--panel);
       color: var(--text);
       padding: 15px 26px;
@@ -920,6 +920,99 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    /* ---------- Start stages (language first) ---------- */
+    .stage { animation: rise 0.35s ease both; }
+    .stage[hidden] { display: none; }
+    .stage-hint { margin-top: 12px; font-size: 11px; color: var(--muted); text-align: left; line-height: 1.5; }
+    .stage-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .stage-back:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    @media (max-width: 979px) {
+      #lang-modal[data-stage="lang"] .start-visual { min-height: 138px; }
+      #lang-modal[data-stage="branch"] .start-visual { min-height: 150px; }
+      #lang-modal[data-stage="lang"] .start-heading { font-size: clamp(21px, 6vw, 27px); }
+      #lang-modal[data-stage="branch"] .start-intro { margin-bottom: 12px; }
+    }
+
+    /* ---------- Reorder banner ---------- */
+    .reorder-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: linear-gradient(120deg, var(--accent-soft), rgba(255, 255, 255, 0.03));
+      border: 1px dashed rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+    .reorder-banner[hidden] { display: none; }
+    .reorder-text { color: var(--text); font-weight: 600; }
+    .reorder-btn {
+      background: var(--grad);
+      color: var(--on-accent);
+      border: none;
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .reorder-btn:hover { transform: translateY(-1px); }
+
+    /* ---------- Route button ---------- */
+    .route-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--grad);
+      color: var(--on-accent);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .route-btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
+
+    /* ---------- Guests ---------- */
+    .guests-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .guest-btn {
+      min-height: 42px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .guest-btn.active { background: var(--grad); border-color: transparent; color: var(--on-accent); font-weight: 800; }
+
+    .chip-icon { min-width: 44px; justify-content: center; padding-left: 12px; padding-right: 12px; }
+
     /* ---------- Animations ---------- */
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -957,6 +1050,7 @@
         border-right: 1px solid rgba(255, 255, 255, 0.09);
       }
       #lang-modal .start-heading { max-width: 460px; font-size: clamp(38px, 3.4vw, 52px); }
+      .start-locations { display: grid; }
       #lang-modal .start-panel { display: flex; flex-direction: column; justify-content: center; padding: 44px 46px; overflow-y: auto; max-height: 92vh; text-align: left; }
       #lang-modal .brand-block { text-align: left; }
       #lang-modal .brand-logo { font-size: 38px; }
@@ -984,7 +1078,7 @@
 <body>
 
   <!-- СТАРТ: ВЫБОР ФИЛИАЛА И ЯЗЫКА -->
-  <div id="lang-modal" role="dialog" aria-modal="true" aria-labelledby="branch-picker-label" aria-hidden="false">
+  <div id="lang-modal" role="dialog" aria-modal="true" aria-labelledby="language-picker-label" data-stage="lang" aria-hidden="false">
     <div class="start-card">
       <div class="start-layout">
         <div class="start-visual">
@@ -1011,40 +1105,46 @@
             <div class="brand-logo">AL'PONTE</div>
             <div class="brand-tag">MENU · BAR · MOOD</div>
           </div>
-          <p class="start-intro">Выберите локацию и язык — откроется меню с блюдами, напитками и атмосферой Al'Ponte.</p>
-          <div class="start-meta"><span>Кухня весь день</span><span>Бар и lounge</span><span>Алматы</span></div>
 
-          <p class="picker-label" id="branch-picker-label">Выберите филиал</p>
-          <div class="start-branch-list" id="branch-picker-list">
-            <button class="start-branch-btn" type="button" data-branch-id="ozen" onclick="chooseBranch('ozen')">
-              <span class="branch-emblem" aria-hidden="true">OP</span>
-              <span class="branch-text"><strong>Ozen Palace</strong><span>Al'Ponte · Кожамкулова, 213</span></span>
-              <span class="branch-arrow" aria-hidden="true">→</span>
-            </button>
-            <button class="start-branch-btn" type="button" data-branch-id="golden" onclick="chooseBranch('golden')">
-              <span class="branch-emblem" aria-hidden="true">GP</span>
-              <span class="branch-text"><strong>Golden Palace</strong><span>Olivka Coffee · Байтурсынова, 54</span></span>
-              <span class="branch-arrow" aria-hidden="true">→</span>
-            </button>
-            <button class="start-branch-btn" type="button" data-branch-id="east" onclick="chooseBranch('east')">
-              <span class="branch-emblem" aria-hidden="true">EP</span>
-              <span class="branch-text"><strong>East Palace</strong><span>Al'Ponte · Сагадат Нурмагамбетова, 78</span></span>
-              <span class="branch-arrow" aria-hidden="true">→</span>
-            </button>
+          <div class="stage stage-lang" id="stage-lang">
+            <p class="picker-label" id="language-picker-label">Выберите язык / Select Language</p>
+            <div class="lang-grid" id="language-grid">
+              <button class="lang-btn" type="button" data-lang="ru" onclick="setLanguage('ru')">Русский <em>₸</em></button>
+              <button class="lang-btn" type="button" data-lang="kk" onclick="setLanguage('kk')">Қазақша <em>₸</em></button>
+              <button class="lang-btn" type="button" data-lang="en" onclick="setLanguage('en')">English <em>$</em></button>
+              <button class="lang-btn" type="button" data-lang="tr" onclick="setLanguage('tr')">Türkçe <em>₺</em></button>
+              <button class="lang-btn" type="button" data-lang="uz" onclick="setLanguage('uz')">Oʻzbekcha <em>so'm</em></button>
+              <button class="lang-btn" type="button" data-lang="de" onclick="setLanguage('de')">Deutsch <em>€</em></button>
+              <button class="lang-btn" type="button" data-lang="fr" onclick="setLanguage('fr')">Français <em>€</em></button>
+              <button class="lang-btn" type="button" data-lang="es" onclick="setLanguage('es')">Español <em>€</em></button>
+              <button class="lang-btn" type="button" data-lang="zh" onclick="setLanguage('zh')">中文 <em>¥</em></button>
+              <button class="lang-btn" type="button" data-lang="ko" onclick="setLanguage('ko')">한국어 <em>₩</em></button>
+            </div>
+            <p class="stage-hint">Язык и валюту всегда можно поменять кнопкой 🌐 в меню.</p>
           </div>
 
-          <p class="picker-label" id="language-picker-label">Выберите язык / Select Language</p>
-          <div class="lang-grid" id="language-grid">
-            <button class="lang-btn" type="button" data-lang="ru" onclick="setLanguage('ru')">Русский <em>₸</em></button>
-            <button class="lang-btn" type="button" data-lang="kk" onclick="setLanguage('kk')">Қазақша <em>₸</em></button>
-            <button class="lang-btn" type="button" data-lang="en" onclick="setLanguage('en')">English <em>$</em></button>
-            <button class="lang-btn" type="button" data-lang="tr" onclick="setLanguage('tr')">Türkçe <em>₺</em></button>
-            <button class="lang-btn" type="button" data-lang="uz" onclick="setLanguage('uz')">Oʻzbekcha <em>so'm</em></button>
-            <button class="lang-btn" type="button" data-lang="de" onclick="setLanguage('de')">Deutsch <em>€</em></button>
-            <button class="lang-btn" type="button" data-lang="fr" onclick="setLanguage('fr')">Français <em>€</em></button>
-            <button class="lang-btn" type="button" data-lang="es" onclick="setLanguage('es')">Español <em>€</em></button>
-            <button class="lang-btn" type="button" data-lang="zh" onclick="setLanguage('zh')">中文 <em>¥</em></button>
-            <button class="lang-btn" type="button" data-lang="ko" onclick="setLanguage('ko')">한국어 <em>₩</em></button>
+          <div class="stage stage-branch" id="stage-branch" hidden>
+            <button class="stage-back" type="button" onclick="showLangStage()">← Язык / Language</button>
+            <p class="picker-label" id="branch-picker-label">Выберите филиал</p>
+            <div class="start-branch-list" id="branch-picker-list">
+              <button class="start-branch-btn" type="button" data-branch-id="ozen" onclick="chooseBranch('ozen')">
+                <span class="branch-emblem" aria-hidden="true">OP</span>
+                <span class="branch-text"><strong>Ozen Palace</strong><span>Al'Ponte · Кожамкулова, 213</span></span>
+                <span class="branch-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="start-branch-btn" type="button" data-branch-id="golden" onclick="chooseBranch('golden')">
+                <span class="branch-emblem" aria-hidden="true">GP</span>
+                <span class="branch-text"><strong>Golden Palace</strong><span>Olivka Coffee · Байтурсынова, 54</span></span>
+                <span class="branch-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="start-branch-btn" type="button" data-branch-id="east" onclick="chooseBranch('east')">
+                <span class="branch-emblem" aria-hidden="true">EP</span>
+                <span class="branch-text"><strong>East Palace</strong><span>Al'Ponte · Сагадат Нурмагамбетова, 78</span></span>
+                <span class="branch-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="start-intro">Кухня весь день, бар и lounge — выберите свою локацию в Алматы.</p>
+            <div class="start-meta"><span>Кухня весь день</span><span>Бар и lounge</span><span>Алматы</span></div>
           </div>
         </div>
       </div>
@@ -1087,6 +1187,17 @@
       <input type="text" id="cust-table" class="cart-input" placeholder="Номер столика или адрес" required aria-required="true">
 
       <div class="tips-box">
+        <div class="tips-title" id="lbl-guests">Сколько вас?</div>
+        <div class="guests-grid" id="guests-grid">
+          <button class="guest-btn" type="button" data-guests="1" onclick="setGuests(1, this)">1</button>
+          <button class="guest-btn" type="button" data-guests="2" onclick="setGuests(2, this)">2</button>
+          <button class="guest-btn" type="button" data-guests="3" onclick="setGuests(3, this)">3</button>
+          <button class="guest-btn" type="button" data-guests="4" onclick="setGuests(4, this)">4</button>
+          <button class="guest-btn" type="button" data-guests="5" onclick="setGuests(5, this)">5+</button>
+        </div>
+      </div>
+
+      <div class="tips-box">
         <div class="tips-title" id="lbl-tips">Чаевые официанту:</div>
         <div class="tips-grid">
           <button class="tip-btn active" type="button" data-percent="0" onclick="setTip(0, this)">0%</button>
@@ -1122,6 +1233,7 @@
       <div class="header-actions">
         <button class="chip-btn" type="button" onclick="openBranchPicker()"><span aria-hidden="true">📍</span> Сменить филиал</button>
         <button class="chip-btn" type="button" onclick="openLangModal()"><span aria-hidden="true">🌐</span> Language / Currency</button>
+        <button class="chip-btn chip-icon" id="share-btn" type="button" onclick="shareMenu()" aria-label="Поделиться меню"><span aria-hidden="true">↗</span></button>
       </div>
     </header>
 
@@ -1129,6 +1241,11 @@
       <div class="location-card" id="active-location"></div>
     </div>
     <p class="menu-status" id="menu-status" role="status" aria-live="polite"></p>
+
+    <div class="reorder-banner" id="reorder-banner" hidden>
+      <span class="reorder-text" id="reorder-text"></span>
+      <button class="reorder-btn" id="reorder-btn" type="button" onclick="repeatLastOrder()">Повторить</button>
+    </div>
 
     <div class="review-banner">
       <div class="review-text">
@@ -1213,9 +1330,9 @@
 
     var currentLang = 'ru';
     var BRANCHES = {
-      ozen: { name: 'Ozen Palace', brand: "Al'Ponte", address: 'Кожамкулова, 213' },
-      golden: { name: 'Golden Palace', brand: 'Olivka Coffee', address: 'Байтурсынова, 54' },
-      east: { name: 'East Palace', brand: "Al'Ponte", address: 'Сагадат Нурмагамбетова, 78' }
+      ozen: { name: 'Ozen Palace', brand: "Al'Ponte", address: 'Кожамкулова, 213', mapQuery: 'Кожамкулова 213 Алматы' },
+      golden: { name: 'Golden Palace', brand: 'Olivka Coffee', address: 'Байтурсынова, 54', mapQuery: 'Байтурсынова 54 Алматы' },
+      east: { name: 'East Palace', brand: "Al'Ponte", address: 'Сагадат Нурмагамбетова, 78', mapQuery: 'Сагадат Нурмагамбетова 78 Алматы' }
     };
     var currentBranchId = '';
     var langConfirmed = false;
@@ -1258,7 +1375,7 @@
         cartTitle: "Ваш заказ", branchPlaceholder: "Выберите филиал...", namePlaceholder: "Ваше имя", tablePlaceholder: "Номер столика или адрес", tipsLbl: "Чаевые официанту:",
         sumDishes: "Блюда:", sumService: "Обслуживание (10%):", sumTips: "Чаевые:", toPay: "К оплате:", btnWa: "Отправить в WhatsApp", btnClose: "Закрыть", cartBar: "Заказ",
         progGoal: "Закажите еще на {diff} — уберем 10% за обслуживание!", progFree: "🎁 Бесплатное обслуживание у вас за крупный заказ!",
-        serviceFreeLabel: "0 (Скидка 100%)", emptyCart: "Корзина пуста!", selectBranch: "Пожалуйста, выберите филиал!", waHeader: "Здравствуйте! Новый заказ (Al'Ponte):", waBranch: "Филиал", waName: "Имя", waTable: "Столик/адрес", waOrder: "Заказ", noResults: "Ничего не найдено"
+        serviceFreeLabel: "0 (Скидка 100%)", emptyCart: "Корзина пуста!", selectBranch: "Пожалуйста, выберите филиал!", waHeader: "Здравствуйте! Новый заказ (Al'Ponte):", waBranch: "Филиал", waName: "Имя", waTable: "Столик/адрес", waOrder: "Заказ", noResults: "Ничего не найдено", lblGuests: "Сколько вас?", reorderBtn: "Повторить", reorderText: "Ваш заказ от {date} · {count} поз.", reorderDone: "Заказ восстановлен ✓", shareLabel: "Поделиться меню", linkCopied: "Ссылка скопирована", waGuests: "Гости"
       },
       kk: {
         search: "Издеу...", bannerTitle: "Біздің орын ұнады ма?", bannerText: "Пікіріңізге қуанышты боламыз!", bannerBtn: "2GIS",
@@ -1274,7 +1391,7 @@
         cartTitle: "Your Order", branchPlaceholder: "Select a branch...", namePlaceholder: "Your name", tablePlaceholder: "Table number or address", tipsLbl: "Tip for waiter:",
         sumDishes: "Dishes:", sumService: "Service fee (10%):", sumTips: "Tip:", toPay: "Total:", btnWa: "Send via WhatsApp", btnClose: "Close", cartBar: "Cart",
         progGoal: "Add {diff} more to get FREE 10% service charge!", progFree: "🎁 FREE service charge unlocked for large order!",
-        serviceFreeLabel: "0 (100% OFF)", emptyCart: "Cart is empty!", selectBranch: "Please select a branch!", waHeader: "Hello! New order (Al'Ponte):", waBranch: "Branch", waName: "Name", waTable: "Table/Address", waOrder: "Order", noResults: "Nothing found"
+        serviceFreeLabel: "0 (100% OFF)", emptyCart: "Cart is empty!", selectBranch: "Please select a branch!", waHeader: "Hello! New order (Al'Ponte):", waBranch: "Branch", waName: "Name", waTable: "Table/Address", waOrder: "Order", noResults: "Nothing found", lblGuests: "How many of you?", reorderBtn: "Repeat order", reorderText: "Your order from {date} · {count} items", reorderDone: "Order restored ✓", shareLabel: "Share menu", linkCopied: "Link copied", waGuests: "Guests"
       },
       tr: {
         search: "Ara...", bannerTitle: "Bizi beğendiniz mi?", bannerText: "Yorumunuz bizi mutlu eder!", bannerBtn: "2GIS",
@@ -1447,6 +1564,7 @@
     var cart = {};
     var FREE_SERVICE_THRESHOLD = 15000;
     var currentTipPercent = 0;
+    var currentGuests = 0;
     var activeUpsell = null;
     var upsellShownForCart = false;
     var pendingUpsellRecommendation = null;
@@ -1593,20 +1711,35 @@
       }
     };
 
-    function showStartModal() {
+    function setStartStage(stage) {
+      var modal = document.getElementById('lang-modal');
+      modal.setAttribute('data-stage', stage);
+      document.getElementById('stage-lang').hidden = stage !== 'lang';
+      document.getElementById('stage-branch').hidden = stage !== 'branch';
+      if (stage === 'branch') document.getElementById('branch-picker-label').innerText = getBranchPickerText();
+    }
+
+    function showStartModal(stage) {
       markLangChip();
       markBranchChip();
-      document.getElementById('branch-picker-label').innerText = getBranchPickerText();
+      var target = stage || 'lang';
+      setStartStage(target);
       var modal = document.getElementById('lang-modal');
       modal.style.display = 'flex';
       modal.setAttribute('aria-hidden', 'false');
-      modal.setAttribute('aria-labelledby', 'branch-picker-label');
+      modal.setAttribute('aria-labelledby', target === 'branch' ? 'branch-picker-label' : 'language-picker-label');
       focusModal(modal);
     }
 
-    function openLangModal() { showStartModal(); }
+    function openLangModal() { showStartModal('lang'); }
 
-    function openBranchPicker() { showStartModal(); }
+    function openBranchPicker() { showStartModal('branch'); }
+
+    function showLangStage() {
+      setStartStage('lang');
+      var first = document.querySelector('#language-grid .lang-btn');
+      if (first) first.focus();
+    }
 
     function markLangChip() {
       var chips = document.querySelectorAll('#language-grid .lang-btn');
@@ -1623,6 +1756,7 @@
     }
 
     function emphasizeLanguageStep() {
+      setStartStage('lang');
       var label = document.getElementById('language-picker-label');
       var grid = document.getElementById('language-grid');
       if (label) label.classList.add('prompt');
@@ -1633,7 +1767,7 @@
       }
     }
 
-    var BRANCH_THEME_COLORS = { ozen: '#e01e84', golden: '#f6a72c', east: '#2dd4bf' };
+    var BRANCH_THEME_COLORS = { ozen: '#2dd4bf', golden: '#f6a72c', east: '#e01e84' };
 
     function applyBranchTheme(branchId) {
       document.documentElement.setAttribute('data-branch', branchId || '');
@@ -1652,7 +1786,7 @@
     function persistCart() {
       try {
         if (!currentBranchId) return;
-        localStorage.setItem('ap_cart_' + currentBranchId, JSON.stringify({ ts: Date.now(), cart: cart, tip: currentTipPercent }));
+        localStorage.setItem('ap_cart_' + currentBranchId, JSON.stringify({ ts: Date.now(), cart: cart, tip: currentTipPercent, guests: currentGuests }));
       } catch (e) {}
     }
 
@@ -1667,10 +1801,12 @@
         }
         cart = (saved.cart && typeof saved.cart === 'object') ? saved.cart : {};
         currentTipPercent = Number(saved.tip) || 0;
+        currentGuests = Number(saved.guests) || 0;
         var tipButtons = document.querySelectorAll('.tip-btn');
         for (var i = 0; i < tipButtons.length; i++) {
           tipButtons[i].classList.toggle('active', Number(tipButtons[i].getAttribute('data-percent')) === currentTipPercent);
         }
+        markGuestButtons();
       } catch (e) { cart = {}; }
     }
 
@@ -1802,14 +1938,29 @@
       return branch ? branch.name + ' — ' + branch.brand + ' (' + branch.address + ')' : '';
     }
 
+    var ROUTE_LABELS = { ru: 'Маршрут', kk: 'Маршрут', en: 'Route' };
+
     function updateActiveBranch() {
       var branch = BRANCHES[currentBranchId];
       if (!branch) return;
       var location = document.getElementById('active-location');
-      location.innerHTML = '<strong></strong><span></span><em></em>';
-      location.querySelector('strong').textContent = branch.name;
-      location.querySelector('span').textContent = branch.brand;
-      location.querySelector('em').textContent = branch.address;
+      location.innerHTML = '';
+      var nameEl = document.createElement('strong');
+      nameEl.textContent = branch.name;
+      var brandEl = document.createElement('span');
+      brandEl.textContent = branch.brand;
+      var addressEl = document.createElement('em');
+      addressEl.textContent = branch.address;
+      var route = document.createElement('a');
+      route.className = 'route-btn';
+      route.target = '_blank';
+      route.rel = 'noopener noreferrer';
+      route.href = 'https://2gis.kz/almaty/search/' + encodeURIComponent(branch.mapQuery || branch.address);
+      route.textContent = ROUTE_LABELS[currentLang] || ROUTE_LABELS.en;
+      location.appendChild(nameEl);
+      location.appendChild(brandEl);
+      location.appendChild(addressEl);
+      location.appendChild(route);
       document.getElementById('cart-branch-name').textContent = getBranchLabel();
     }
 
@@ -1823,7 +1974,12 @@
       var promptGrid = document.getElementById('language-grid');
       if (promptLabel) promptLabel.classList.remove('prompt');
       if (promptGrid) promptGrid.classList.remove('prompt');
-      if (!currentBranchId) return;
+      if (!currentBranchId) {
+        setStartStage('branch');
+        var firstBranch = document.querySelector('#branch-picker-list .start-branch-btn');
+        if (firstBranch) firstBranch.focus();
+        return;
+      }
       await renderMenuForCurrentLanguage();
     }
 
@@ -2009,6 +2165,11 @@
       document.getElementById('btn-send-wa').innerText = t.btnWa;
       document.getElementById('btn-close-cart').innerText = t.btnClose;
       document.getElementById('lbl-cart-bar-title').innerText = t.cartBar;
+      document.getElementById('lbl-guests').innerText = t.lblGuests || UI_TRANSLATIONS.en.lblGuests;
+      document.getElementById('reorder-btn').innerText = t.reorderBtn || UI_TRANSLATIONS.en.reorderBtn;
+      var shareBtn = document.getElementById('share-btn');
+      if (shareBtn) shareBtn.setAttribute('aria-label', t.shareLabel || UI_TRANSLATIONS.en.shareLabel);
+      updateReorderBanner();
     }
 
     function buildMenuGrid(containerId, categories, isFoodTab) {
@@ -2304,6 +2465,7 @@
         toggleCartModal(false);
       }
       persistCart();
+      updateReorderBanner();
     }
 
     function toggleCartModal(show) {
@@ -2346,8 +2508,9 @@
       var text = t.waHeader + "\n";
       text += t.waBranch + ": " + branch + "\n";
       text += t.waName + ": " + name + "\n";
-      text += t.waTable + ": " + table + "\n\n";
-      text += t.waOrder + ":\n";
+      text += t.waTable + ": " + table + "\n";
+      if (currentGuests) text += t.waGuests + ": " + currentGuests + "\n";
+      text += "\n" + t.waOrder + ":\n";
       if (currentLang !== 'ru' && currentLang !== 'kk') text += (CURRENCY_NOTES[currentLang] || CURRENCY_NOTES.en) + "\n";
 
       for (var cartKey in cart) {
@@ -2374,8 +2537,9 @@
       text += UI_TRANSLATIONS.ru.waHeader + "\n";
       text += UI_TRANSLATIONS.ru.waBranch + ": " + branch + "\n";
       text += UI_TRANSLATIONS.ru.waName + ": " + name + "\n";
-      text += UI_TRANSLATIONS.ru.waTable + ": " + table + "\n\n";
-      text += UI_TRANSLATIONS.ru.waOrder + ":\n";
+      text += UI_TRANSLATIONS.ru.waTable + ": " + table + "\n";
+      if (currentGuests) text += UI_TRANSLATIONS.ru.waGuests + ": " + currentGuests + "\n";
+      text += "\n" + UI_TRANSLATIONS.ru.waOrder + ":\n";
 
       for (var russianCartKey in cart) {
         var russianCartItem = cart[russianCartKey];
@@ -2391,9 +2555,95 @@
       }
       text += "\n\n" + UI_TRANSLATIONS.ru.toPay + " " + formatCurrencyForLanguage(finalTotal, 'ru');
 
+      try {
+        localStorage.setItem('ap_lastorder_' + currentBranchId, JSON.stringify({ ts: Date.now(), cart: JSON.parse(JSON.stringify(cart)), tip: currentTipPercent, guests: currentGuests }));
+        localStorage.setItem('ap_table', table);
+      } catch (e) {}
+
       var phone = "77018929830";
       var waUrl = "https://api.whatsapp.com/send?phone=" + phone + "&text=" + encodeURIComponent(text);
       window.location.href = waUrl;
+    }
+
+    function setGuests(count, btn) {
+      currentGuests = count;
+      markGuestButtons();
+      persistCart();
+    }
+
+    function markGuestButtons() {
+      var buttons = document.querySelectorAll('.guest-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.toggle('active', Number(buttons[i].getAttribute('data-guests')) === currentGuests);
+      }
+    }
+
+    function getLastOrder() {
+      try {
+        var raw = localStorage.getItem('ap_lastorder_' + currentBranchId);
+        if (!raw) return null;
+        var saved = JSON.parse(raw);
+        if (!saved || !saved.ts || (Date.now() - saved.ts) > 30 * 24 * 60 * 60 * 1000) {
+          localStorage.removeItem('ap_lastorder_' + currentBranchId);
+          return null;
+        }
+        if (!saved.cart || !Object.keys(saved.cart).length) return null;
+        return saved;
+      } catch (e) { return null; }
+    }
+
+    function formatOrderDate(ts) {
+      var d = new Date(ts);
+      var day = ('0' + d.getDate()).slice(-2);
+      var month = ('0' + (d.getMonth() + 1)).slice(-2);
+      return day + '.' + month;
+    }
+
+    function updateReorderBanner() {
+      var banner = document.getElementById('reorder-banner');
+      if (!banner) return;
+      var last = currentBranchId ? getLastOrder() : null;
+      var totalQty = 0;
+      for (var k in cart) totalQty += cart[k].qty;
+      if (!last || totalQty > 0) { banner.hidden = true; return; }
+      var count = 0;
+      for (var k2 in last.cart) count += last.cart[k2].qty;
+      var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
+      var template = t.reorderText || UI_TRANSLATIONS.en.reorderText;
+      document.getElementById('reorder-text').textContent = template.replace('{date}', formatOrderDate(last.ts)).replace('{count}', count);
+      banner.hidden = false;
+    }
+
+    function repeatLastOrder() {
+      var last = getLastOrder();
+      if (!last) return;
+      cart = JSON.parse(JSON.stringify(last.cart));
+      currentTipPercent = Number(last.tip) || 0;
+      currentGuests = Number(last.guests) || 0;
+      markGuestButtons();
+      var tipButtons = document.querySelectorAll('.tip-btn');
+      for (var i = 0; i < tipButtons.length; i++) {
+        tipButtons[i].classList.toggle('active', Number(tipButtons[i].getAttribute('data-percent')) === currentTipPercent);
+      }
+      renderCart();
+      var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
+      showToast(t.reorderDone || UI_TRANSLATIONS.en.reorderDone);
+    }
+
+    function shareMenu() {
+      var shareData = { title: "Al'Ponte — Menu & Lounge", text: "Меню Al'Ponte, Алматы", url: window.location.href };
+      if (navigator.share) {
+        navigator.share(shareData).catch(function() {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
+          showToast(t.linkCopied || UI_TRANSLATIONS.en.linkCopied);
+        }).catch(function() {});
+        return;
+      }
+      showToast(window.location.href, 4000);
     }
 
     function switchTab(btn, tabName) {
@@ -2506,6 +2756,11 @@
 
       markLangChip();
 
+      try {
+        var savedTable = localStorage.getItem('ap_table');
+        if (savedTable) document.getElementById('cust-table').value = savedTable;
+      } catch (e) {}
+
       var branchId = '';
       if (urlBranch && BRANCHES[urlBranch]) branchId = urlBranch;
       else if (savedBranch && BRANCHES[savedBranch]) branchId = savedBranch;
@@ -2515,12 +2770,21 @@
         return;
       }
 
-      document.getElementById('branch-picker-label').innerText = getBranchPickerText();
-      var modal = document.getElementById('lang-modal');
-      modal.style.display = 'flex';
-      modal.setAttribute('aria-hidden', 'false');
-      var firstBranch = document.querySelector('#branch-picker-list .start-branch-btn');
-      if (firstBranch) firstBranch.focus();
+      if (langConfirmed) {
+        setStartStage('branch');
+        var modal = document.getElementById('lang-modal');
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+        var firstBranch = document.querySelector('#branch-picker-list .start-branch-btn');
+        if (firstBranch) firstBranch.focus();
+      } else {
+        setStartStage('lang');
+        var modalLang = document.getElementById('lang-modal');
+        modalLang.style.display = 'flex';
+        modalLang.setAttribute('aria-hidden', 'false');
+        var firstLang = document.querySelector('#language-grid .lang-btn');
+        if (firstLang) firstLang.focus();
+      }
     })();
 
   </script>
