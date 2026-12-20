@@ -706,15 +706,6 @@
       animation: rise 0.3s both;
       white-space: nowrap;
     }
-    .cart-bar-progress {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: var(--grad);
-      transition: width 0.35s;
-    }
     .cart-bar #cart-btn-qty { color: var(--accent); }
     .cart-bar #cart-btn-total { color: var(--accent); font-variant-numeric: tabular-nums; }
 
@@ -727,18 +718,6 @@
       color: var(--text);
       margin-bottom: 14px;
     }
-
-    .discount-progress-box {
-      background: rgba(255, 255, 255, 0.05);
-      padding: 12px 14px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-      text-align: left;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .discount-progress-box > div:first-child { font-size: 12px; color: var(--muted); line-height: 1.45; }
-    .progress-bar-bg { background: rgba(255, 255, 255, 0.1); height: 8px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .progress-bar-fill { background: var(--grad); height: 100%; width: 0%; transition: width 0.3s; border-radius: 999px; }
 
     .cart-list { margin-bottom: 14px; }
     .cart-item-row {
@@ -1013,6 +992,17 @@
 
     .chip-icon { min-width: 44px; justify-content: center; padding-left: 12px; padding-right: 12px; }
 
+    /* ---------- Random dish highlight ---------- */
+    .menu-item.item-highlight {
+      border-radius: 12px;
+      animation: itemGlow 2.2s ease;
+    }
+    @keyframes itemGlow {
+      0% { background: var(--accent-soft); box-shadow: 0 0 0 0 var(--glow1); }
+      50% { background: var(--accent-soft); box-shadow: 0 0 0 8px transparent; }
+      100% { background: transparent; box-shadow: none; }
+    }
+
     /* ---------- Animations ---------- */
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -1120,11 +1110,11 @@
               <button class="lang-btn" type="button" data-lang="zh" onclick="setLanguage('zh')">中文 <em>¥</em></button>
               <button class="lang-btn" type="button" data-lang="ko" onclick="setLanguage('ko')">한국어 <em>₩</em></button>
             </div>
-            <p class="stage-hint">Язык и валюту всегда можно поменять кнопкой 🌐 в меню.</p>
+            <p class="stage-hint" id="hint-lang">Язык и валюту всегда можно поменять кнопкой 🌐 в меню.</p>
           </div>
 
           <div class="stage stage-branch" id="stage-branch" hidden>
-            <button class="stage-back" type="button" onclick="showLangStage()">← Язык / Language</button>
+            <button class="stage-back" id="stage-back" type="button" onclick="showLangStage()">← Язык / Language</button>
             <p class="picker-label" id="branch-picker-label">Выберите филиал</p>
             <div class="start-branch-list" id="branch-picker-list">
               <button class="start-branch-btn" type="button" data-branch-id="ozen" onclick="chooseBranch('ozen')">
@@ -1143,7 +1133,7 @@
                 <span class="branch-arrow" aria-hidden="true">→</span>
               </button>
             </div>
-            <p class="start-intro">Кухня весь день, бар и lounge — выберите свою локацию в Алматы.</p>
+            <p class="start-intro" id="start-intro">Кухня весь день, бар и lounge — выберите свою локацию в Алматы.</p>
             <div class="start-meta"><span>Кухня весь день</span><span>Бар и lounge</span><span>Алматы</span></div>
           </div>
         </div>
@@ -1171,11 +1161,6 @@
   <div id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
     <div class="start-card cart-card">
       <h3 id="cart-title">Ваш заказ</h3>
-
-      <div class="discount-progress-box">
-        <div id="progress-text">...</div>
-        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
-      </div>
 
       <div class="cart-list" id="cart-items-container"></div>
 
@@ -1231,7 +1216,7 @@
         <div class="brand-tag">MENU · BAR · MOOD</div>
       </div>
       <div class="header-actions">
-        <button class="chip-btn" type="button" onclick="openBranchPicker()"><span aria-hidden="true">📍</span> Сменить филиал</button>
+        <button class="chip-btn" type="button" onclick="openBranchPicker()"><span aria-hidden="true">📍</span> <span id="chip-branch">Сменить филиал</span></button>
         <button class="chip-btn" type="button" onclick="openLangModal()"><span aria-hidden="true">🌐</span> Language / Currency</button>
         <button class="chip-btn chip-icon" id="share-btn" type="button" onclick="shareMenu()" aria-label="Поделиться меню"><span aria-hidden="true">↗</span></button>
       </div>
@@ -1266,6 +1251,8 @@
         <button class="tab-btn" id="tab-btn-bar" role="tab" type="button" aria-selected="false" aria-controls="tab-bar" onclick="switchTab(this, 'bar')">BAR</button>
       </div>
 
+      <button class="chip-btn" type="button" onclick="pickRandomDish()"><span id="random-btn">🎲 Что заказать?</span></button>
+
       <div class="search-wrap">
         <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
@@ -1293,14 +1280,13 @@
       <div class="foot-contacts">
         <a href="tel:+77018929830">+7 701 892 98 30</a>
         <a href="https://wa.me/77018929830" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <span>Кухня весь день · Бар и lounge</span>
+        <span id="foot-hours">Кухня весь день · Бар и lounge</span>
       </div>
-      <div class="foot-note">Цены указаны в тенге. В других валютах — ориентировочный пересчёт, итоговую сумму подтвердит ресторан.</div>
+      <div class="foot-note" id="foot-note">Цены указаны в тенге. В других валютах — ориентировочный пересчёт, итоговую сумму подтвердит ресторан.</div>
     </footer>
   </div>
 
   <button class="cart-bar" id="cart-bar" type="button" onclick="toggleCartModal(true)" aria-haspopup="dialog">
-    <span class="cart-bar-progress" id="cart-bar-progress" aria-hidden="true"></span>
     <span id="lbl-cart-bar-title">Заказ</span>: <span id="cart-btn-qty">0</span> · <span id="cart-btn-total">0</span>
   </button>
 
@@ -1451,6 +1437,19 @@
       }
     };
 
+    var STATIC_UI = {
+      ru: { heading: "Вечер начинается с хорошего вкуса", intro: "Кухня весь день, бар и lounge — выберите свою локацию в Алматы.", hintLang: "Язык и валюту всегда можно поменять кнопкой 🌐 в меню.", changeBranch: "Сменить филиал", meta1: "Кухня весь день", meta2: "Бар и lounge", footNote: "Цены указаны в тенге. В других валютах — ориентировочный пересчёт, итоговую сумму подтвердит ресторан.", backLang: "← Язык", langLabel: "Выберите язык / Select Language", randomBtn: "Что заказать?", ratesNote: "курс от {date}" },
+      kk: { heading: "Кешер жақсы дәммен басталады", intro: "Тамақ күні бойы, бар және lounge — Алматыдағы өз орныңызды таңдаңыз.", hintLang: "Тіл мен валютаны 🌐 түймесі арқылы кез келген уақытта ауыстыруға болады.", changeBranch: "Филиалды ауыстыру", meta1: "Тамақ күні бойы", meta2: "Бар және lounge", footNote: "Бағалар тенгемен көрсетілген. Басқа валюталарда — шамамен есеп, соңғы соманы мейрамхана растайды.", backLang: "← Тіл", langLabel: "Тілді таңдаңыз", randomBtn: "Не тапсырыс беру керек?", ratesNote: "курс {date}" },
+      en: { heading: "The evening starts with a good taste", intro: "Kitchen all day, bar & lounge — choose your spot in Almaty.", hintLang: "You can change language & currency anytime with the 🌐 button.", changeBranch: "Change branch", meta1: "Kitchen all day", meta2: "Bar & lounge", footNote: "Prices are shown in tenge. Other currencies are approximate estimates — the restaurant confirms the final amount.", backLang: "← Language", langLabel: "Select language", randomBtn: "What should I order?", ratesNote: "rates as of {date}" },
+      tr: { heading: "Akşam iyi bir lezzetle başlar", intro: "Gün boyu mutfak, bar & lounge — Almaty'deki yerinizi seçin.", hintLang: "Dil ve para birimini 🌐 düğmesinden istediğiniz zaman değiştirebilirsiniz.", changeBranch: "Şube değiştir", meta1: "Gün boyu mutfak", meta2: "Bar & lounge", footNote: "Fiyatlar tengede gösterilmiştir. Diğer para birimleri yaklaşık tahmindir; kesin tutarı restoran onaylar.", backLang: "← Dil", langLabel: "Dil seçin", randomBtn: "Ne sipariş etmeli?", ratesNote: "kur {date}" },
+      uz: { heading: "Kechasi yaxshi taomdan boshlanadi", intro: "Butun kun oshxona, bar va lounge — Almatyda o'z joyingizni tanlang.", hintLang: "Til va valyutani 🌐 tugmasi orqali istalgan vaqtda o'zgartirishingiz mumkin.", changeBranch: "Filialni almashtirish", meta1: "Butun kun oshxona", meta2: "Bar va lounge", footNote: "Narxlar tengeda ko'rsatilgan. Boshqa valyutalarda — taxminiy hisob, yakuniy summani restoran tasdiqlaydi.", backLang: "← Til", langLabel: "Tilni tanlang", randomBtn: "Nima buyurtma beray?", ratesNote: "kurs {date}" },
+      de: { heading: "Der Abend beginnt mit gutem Geschmack", intro: "Küche den ganzen Tag, Bar & Lounge — wählen Sie Ihren Ort in Almaty.", hintLang: "Sprache & Währung jederzeit über die 🌐-Taste ändern.", changeBranch: "Filiale wechseln", meta1: "Küche den ganzen Tag", meta2: "Bar & Lounge", footNote: "Preise in Tenge. Andere Währungen sind Richtwerte — der endgültige Betrag wird vom Restaurant bestätigt.", backLang: "← Sprache", langLabel: "Sprache wählen", randomBtn: "Was soll ich bestellen?", ratesNote: "Kurs vom {date}" },
+      fr: { heading: "La soirée commence par un bon goût", intro: "Cuisine toute la journée, bar & lounge — choisissez votre adresse à Almaty.", hintLang: "Changez la langue et la devise à tout moment avec le bouton 🌐.", changeBranch: "Changer de succursale", meta1: "Cuisine toute la journée", meta2: "Bar & lounge", footNote: "Prix en tenges. Les autres devises sont des estimations — le restaurant confirme le montant final.", backLang: "← Langue", langLabel: "Choisir la langue", randomBtn: "Quoi commander ?", ratesNote: "taux du {date}" },
+      es: { heading: "La tarde comienza con un buen sabor", intro: "Cocina todo el día, bar y lounge — elige tu lugar en Almaty.", hintLang: "Puedes cambiar el idioma y la moneda en cualquier momento con el botón 🌐.", changeBranch: "Cambiar sucursal", meta1: "Cocina todo el día", meta2: "Bar y lounge", footNote: "Precios en tenges. Otras monedas son estimaciones; el restaurante confirma el importe final.", backLang: "← Idioma", langLabel: "Elegir idioma", randomBtn: "¿Qué pido?", ratesNote: "tipo del {date}" },
+      zh: { heading: "夜晚从美好的味道开始", intro: "全天厨房、酒吧与 Lounge — 请选择你在阿拉木图的地点。", hintLang: "随时可通过 🌐 按钮更改语言和货币。", changeBranch: "切换分店", meta1: "全天厨房", meta2: "酒吧与 Lounge", footNote: "价格以坚戈计价。其他货币为估算值，最终金额由餐厅确认。", backLang: "← 语言", langLabel: "请选择语言", randomBtn: "点什么好？", ratesNote: "{date} 汇率" },
+      ko: { heading: "저녁은 좋은 맛에서 시작됩니다", intro: "하루 종일 주방, 바 & 라운지 — 알마티에서 당신의 공간을 선택하세요.", hintLang: "🌐 버튼으로 언제든 언어와 화폐를 변경할 수 있습니다.", changeBranch: "지점 변경", meta1: "하루 종일 주방", meta2: "바 & 라운지", footNote: "가격은 텡게 기준입니다. 다른 통화는 참고용이며 최종 금액은 레스토랑이 확인합니다.", backLang: "← 언어", langLabel: "언어 선택", randomBtn: "뭘 시킬까요?", ratesNote: "{date} 환율" }
+    };
+
     var FULL_MENU_DATA = {
       food: [
         {
@@ -1562,7 +1561,6 @@
     };
 
     var cart = {};
-    var FREE_SERVICE_THRESHOLD = 15000;
     var currentTipPercent = 0;
     var currentGuests = 0;
     var activeUpsell = null;
@@ -1837,6 +1835,79 @@
       input.focus();
     }
 
+    function getStaticTexts() {
+      return STATIC_UI[currentLang] || STATIC_UI.en;
+    }
+
+    function applyStaticTexts() {
+      var s = getStaticTexts();
+      function txt(key) { return s[key] || STATIC_UI.en[key]; }
+      function set(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
+      set('start-title', txt('heading'));
+      set('start-intro', txt('intro'));
+      set('hint-lang', txt('hintLang'));
+      set('stage-back', txt('backLang'));
+      set('chip-branch', txt('changeBranch'));
+      set('language-picker-label', txt('langLabel'));
+      set('random-btn', txt('randomBtn'));
+      set('foot-note', txt('footNote'));
+      var metas = document.querySelectorAll('.start-meta span');
+      if (metas.length >= 2) {
+        metas[0].textContent = txt('meta1');
+        metas[1].textContent = txt('meta2');
+      }
+      var hours = document.getElementById('foot-hours');
+      if (hours) hours.textContent = txt('meta1') + ' · ' + txt('meta2');
+      var note = document.getElementById('currency-note');
+      if (note && !note.hidden) {
+        var ratesTs = null;
+        try {
+          var stored = JSON.parse(localStorage.getItem('ap_rates') || 'null');
+          if (stored && stored.ts) ratesTs = stored.ts;
+        } catch (e) {}
+        var base = CURRENCY_NOTES[currentLang] || CURRENCY_NOTES.en;
+        note.textContent = ratesTs
+          ? base + ' · ' + txt('ratesNote').replace('{date}', formatOrderDate(ratesTs))
+          : base;
+      }
+    }
+
+    var RATE_MAP = { en: 'usd', tr: 'try', uz: 'uzs', de: 'eur', fr: 'eur', es: 'eur', zh: 'cny', ko: 'krw' };
+    var RATES_URL = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/kzt.json';
+
+    function applyRates(rates) {
+      var changed = false;
+      for (var lang in RATE_MAP) {
+        var value = rates[RATE_MAP[lang]];
+        if (CURRENCIES[lang] && typeof value === 'number' && value > 0 && Math.abs(CURRENCIES[lang].rate - value) > 1e-9) {
+          CURRENCIES[lang].rate = value;
+          changed = true;
+        }
+      }
+      return changed;
+    }
+
+    async function refreshCurrencyRates() {
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem('ap_rates') || 'null'); } catch (e) {}
+      if (cached && cached.rates && (Date.now() - cached.ts) < 24 * 60 * 60 * 1000) {
+        applyRates(cached.rates);
+        return;
+      }
+      try {
+        var resp = await fetch(RATES_URL);
+        var data = await resp.json();
+        var rates = data && data.kzt;
+        if (rates && rates.usd) {
+          var changed = applyRates(rates);
+          try { localStorage.setItem('ap_rates', JSON.stringify({ ts: Date.now(), rates: rates })); } catch (e) {}
+          if (changed && document.getElementById('menu-page').style.display === 'block') renderMenuForCurrentLanguage();
+          return;
+        }
+      } catch (e) {}
+      if (cached && cached.rates) applyRates(cached.rates);
+    }
+
     var CATEGORY_ICONS = {
       sunrise: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3v2.5M5.3 7.8l1.7 1.7M18.7 7.8l-1.7 1.7M3 14.5h18M6.5 18.5h11"/><path d="M6.5 14.5a5.5 5.5 0 0 1 11 0"/></svg>',
       salad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5h16a8 8 0 0 1-16 0z"/><path d="M3 18.5h18"/><path d="M12 11.5c0-3 1.8-5.2 4.8-5.5C16.8 8.9 15 11.5 12 11.5z"/><path d="M12 11.5c-.3-2.2-1.8-3.8-4.2-4.2.2 2.4 1.9 4 4.2 4.2z"/></svg>',
@@ -1969,6 +2040,7 @@
       langConfirmed = true;
       persistState();
       markLangChip();
+      applyStaticTexts();
       updateUrl();
       var promptLabel = document.getElementById('language-picker-label');
       var promptGrid = document.getElementById('language-grid');
@@ -2170,6 +2242,7 @@
       var shareBtn = document.getElementById('share-btn');
       if (shareBtn) shareBtn.setAttribute('aria-label', t.shareLabel || UI_TRANSLATIONS.en.shareLabel);
       updateReorderBanner();
+      applyStaticTexts();
     }
 
     function buildMenuGrid(containerId, categories, isFoodTab) {
@@ -2361,7 +2434,7 @@
       var modal = document.getElementById('upsell-modal');
       modal.style.display = 'flex';
       modal.setAttribute('aria-hidden', 'false');
-      focusModal(modal, document.getElementById('btn-close-cart'));
+      focusModal(modal, document.getElementById('menu-page'));
     }
 
     function changeQty(cartKey, delta) {
@@ -2424,26 +2497,12 @@
         container.appendChild(row);
       }
 
-      var isServiceFree = rawTotal >= FREE_SERVICE_THRESHOLD;
-      var serviceAmount = isServiceFree ? 0 : rawTotal * 0.10;
+      var serviceAmount = rawTotal * 0.10;
       var tipAmount = rawTotal * (currentTipPercent / 100);
       var finalTotal = rawTotal + serviceAmount + tipAmount;
 
-      var percent = Math.min((rawTotal / FREE_SERVICE_THRESHOLD) * 100, 100);
-      document.getElementById('progress-bar').style.width = percent + '%';
-      
-      var pText = document.getElementById('progress-text');
-      if (isServiceFree) {
-        pText.innerText = t.progFree;
-        pText.style.color = "var(--success-green)";
-      } else {
-        var diff = FREE_SERVICE_THRESHOLD - rawTotal;
-        pText.innerText = t.progGoal.replace('{diff}', formatCurrency(diff));
-        pText.style.color = "var(--text-muted)";
-      }
-
       document.getElementById('sum-items').innerText = formatCurrency(rawTotal);
-      document.getElementById('sum-service').innerText = isServiceFree ? t.serviceFreeLabel : formatCurrency(serviceAmount);
+      document.getElementById('sum-service').innerText = formatCurrency(serviceAmount);
       
       var tipsRow = document.getElementById('row-tips');
       if (currentTipPercent > 0) {
@@ -2459,7 +2518,6 @@
         document.getElementById('cart-btn-qty').innerText = totalQty;
         document.getElementById('cart-btn-total').innerText = formatCurrency(finalTotal);
         document.getElementById('cart-total-text').innerText = t.toPay + ' ' + formatCurrency(finalTotal);
-        document.getElementById('cart-bar-progress').style.width = percent + '%';
       } else {
         cartBar.style.display = 'none';
         toggleCartModal(false);
@@ -2475,9 +2533,9 @@
       modal.setAttribute('aria-hidden', show ? 'false' : 'true');
       if (show) {
         focusModal(modal, returnTarget);
-        showPendingUpsell();
       } else {
         restoreModalFocus(document.getElementById('menu-page'));
+        showPendingUpsell();
       }
     }
 
@@ -2521,13 +2579,12 @@
         text += "- " + itemName + " x" + cartItem.qty + " — " + formatCurrency(sum) + "\n";
       }
 
-      var isServiceFree = rawTotal >= FREE_SERVICE_THRESHOLD;
-      var serviceAmount = isServiceFree ? 0 : rawTotal * 0.10;
+      var serviceAmount = rawTotal * 0.10;
       var tipAmount = rawTotal * (currentTipPercent / 100);
       var finalTotal = rawTotal + serviceAmount + tipAmount;
 
       text += "\n" + t.sumDishes + " " + formatCurrency(rawTotal);
-      text += "\n" + t.sumService + " " + (isServiceFree ? t.serviceFreeLabel : formatCurrency(serviceAmount));
+      text += "\n" + t.sumService + " " + formatCurrency(serviceAmount);
       if (currentTipPercent > 0) {
         text += "\n" + t.sumTips + " (" + currentTipPercent + "%): " + formatCurrency(tipAmount);
       }
@@ -2549,7 +2606,7 @@
       }
 
       text += "\n" + UI_TRANSLATIONS.ru.sumDishes + " " + formatCurrencyForLanguage(rawTotal, 'ru');
-      text += "\n" + UI_TRANSLATIONS.ru.sumService + " " + (isServiceFree ? UI_TRANSLATIONS.ru.serviceFreeLabel : formatCurrencyForLanguage(serviceAmount, 'ru'));
+      text += "\n" + UI_TRANSLATIONS.ru.sumService + " " + formatCurrencyForLanguage(serviceAmount, 'ru');
       if (currentTipPercent > 0) {
         text += "\n" + UI_TRANSLATIONS.ru.sumTips + " (" + currentTipPercent + "%): " + formatCurrencyForLanguage(tipAmount, 'ru');
       }
@@ -2646,6 +2703,37 @@
       showToast(window.location.href, 4000);
     }
 
+    function pickRandomDish() {
+      var searchInput = document.getElementById('menu-search');
+      if (searchInput && searchInput.value) {
+        searchInput.value = '';
+        filterMenu();
+      }
+      var scope = currentTab === 'bar' ? document.getElementById('bar-grid') : document.getElementById('food-grid');
+      var candidates = [];
+      if (scope) {
+        candidates = Array.prototype.filter.call(scope.querySelectorAll('.menu-item'), function(el) {
+          var tab = el.closest ? el.closest('.tab-content') : null;
+          return el.style.display !== 'none' && (!tab || tab.style.display !== 'none');
+        });
+      }
+      if (!candidates.length) {
+        showToast((UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru).noResults);
+        return;
+      }
+      var pick = candidates[Math.floor(Math.random() * candidates.length)];
+      pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      pick.classList.remove('item-highlight');
+      void pick.offsetWidth;
+      pick.classList.add('item-highlight');
+      setTimeout(function() { pick.classList.remove('item-highlight'); }, 2300);
+      var name = pick.querySelector('.name-main');
+      var price = pick.querySelector('.item-price');
+      if (name) {
+        showToast('🎲 ' + name.textContent.trim() + (price ? ' — ' + price.textContent.trim() : ''));
+      }
+    }
+
     function switchTab(btn, tabName) {
       currentTab = tabName;
       var tabBtns = document.querySelectorAll('.tab-btn');
@@ -2735,7 +2823,7 @@
       }
     });
 
-    (function initSite() {
+    (async function initSite() {
       var params = new URLSearchParams(window.location.search);
       var savedLang = null;
       var savedBranch = null;
@@ -2754,6 +2842,14 @@
         currentLang = savedLang;
       }
 
+      try {
+        await Promise.race([
+          refreshCurrencyRates(),
+          new Promise(function(resolve) { setTimeout(resolve, 2500); })
+        ]);
+      } catch (e) {}
+
+      applyStaticTexts();
       markLangChip();
 
       try {
