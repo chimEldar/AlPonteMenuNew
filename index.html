@@ -1,265 +1,1089 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-branch="">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Al'Ponte — Menu & Lounge</title>
+  <meta name="description" content="Меню ресторана Al'Ponte в Алматы: кухня весь день, бар и lounge. Выберите филиал и язык, оформите заказ через WhatsApp.">
+  <meta name="theme-color" content="#e01e84">
+  <meta property="og:title" content="Al'Ponte — Menu & Lounge">
+  <meta property="og:description" content="Меню, бар и настроение Al'Ponte. Алматы: Ozen Palace, Golden Palace, East Palace.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0a10'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='bold' fill='%23e01e84' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #0d0a12;
-      --card-bg: rgba(20, 14, 28, 0.92);
-      --accent-color: #e01e84;
-      --accent-gold: #f26522;
-      --text-main: #f0f0f0;
-      --text-muted: #b8a6c4;
-      --success-green: #25D366;
+      --accent: #e01e84;
+      --accent-2: #f26522;
+      --on-accent: #ffffff;
+      --glow1: rgba(224, 30, 132, 0.32);
+      --glow2: rgba(242, 101, 34, 0.22);
+      --accent-soft: rgba(224, 30, 132, 0.14);
+      --grad: linear-gradient(120deg, var(--accent), var(--accent-2));
+      --ok: #25D366;
+      --bg: #0c0a10;
+      --panel: rgba(20, 15, 28, 0.94);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f2eef7;
+      --muted: #b6a9c6;
+      --radius: 20px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html[data-branch="ozen"] {
+      --accent: #2dd4bf;
+      --accent-2: #818cf8;
+      --on-accent: #04201d;
+      --glow1: rgba(45, 212, 191, 0.28);
+      --glow2: rgba(129, 140, 248, 0.24);
+      --accent-soft: rgba(45, 212, 191, 0.13);
+    }
+    html[data-branch="golden"] {
+      --accent: #f6a72c;
+      --accent-2: #e85d04;
+      --on-accent: #241303;
+      --glow1: rgba(246, 167, 44, 0.30);
+      --glow2: rgba(232, 93, 4, 0.22);
+      --accent-soft: rgba(246, 167, 44, 0.13);
+    }
+    html[data-branch="east"] {
+      --accent: #e01e84;
+      --accent-2: #f26522;
+      --on-accent: #ffffff;
+      --glow1: rgba(224, 30, 132, 0.34);
+      --glow2: rgba(242, 101, 34, 0.24);
+      --accent-soft: rgba(224, 30, 132, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-body); }
     :focus-visible { outline: 3px solid #ffd2a8; outline-offset: 3px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
+      background-color: var(--bg);
+      color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 20px 10px 80px 10px;
+      padding: 16px 10px calc(110px + env(safe-area-inset-bottom, 0px));
       min-height: 100vh;
       position: relative;
+      line-height: 1.45;
     }
 
     body::before {
-      content: ""; position: fixed; inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(42, 8, 51, 0.85) 0%, rgba(13, 10, 18, 0.92) 80%);
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% -10%, var(--glow1) 0%, transparent 55%),
+        radial-gradient(circle at 90% 80%, var(--glow2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 0%, rgba(30, 18, 42, 0.9) 0%, var(--bg) 75%);
       z-index: 0;
     }
 
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* ---------- Modals ---------- */
     #lang-modal, #cart-modal, #upsell-modal {
-      position: fixed; inset: 0;
-      background: rgba(10, 7, 15, 0.95);
-      display: flex; justify-content: center; align-items: center;
-      z-index: 2000; padding: 20px;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 6, 12, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 18px;
+      overflow-y: auto;
     }
 
     #cart-modal, #upsell-modal { display: none; }
 
     .start-card {
-      position: relative; z-index: 2;
-      background: var(--card-bg);
-      padding: 0 20px 25px; border-radius: 24px;
-      text-align: center; max-width: 480px; width: 100%;
-      border: 1px solid rgba(224, 30, 132, 0.5);
-      max-height: 90vh; overflow-y: auto;
+      position: relative;
+      z-index: 2;
+      background: var(--panel);
+      padding: 0;
+      border-radius: 26px;
+      text-align: center;
+      max-width: 540px;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both;
     }
 
-    .start-visual {
-      min-height: 190px; margin: 0 -20px 24px; padding: 24px 20px;
-      display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
-      text-align: left; border-radius: 24px 24px 0 0; overflow: hidden;
-      background: linear-gradient(180deg, rgba(13, 10, 18, 0.05), rgba(13, 10, 18, 0.9)),
-        url('image/WhatsApp%20Image%202026-09-08%20at%2016.43.39%20%281%29.jpeg') center/cover;
-      border-bottom: 1px solid rgba(242, 101, 34, 0.45);
-    }
-
+    .start-panel { padding: 24px 22px 28px; }
     .start-layout { display: block; }
-      .locations-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0 0 22px; }
-      .location-card { padding: 16px; text-align: left; background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)); border: 1px solid rgba(242, 101, 34, 0.28); border-radius: 14px; }
-      .location-card strong { display: block; margin-bottom: 7px; color: #fff; font-size: 14px; }
-      .location-card span { display: block; color: var(--text-muted); font-size: 11px; line-height: 1.45; }
-      .location-card em { display: block; margin-top: 9px; color: #f5bd88; font-size: 10px; font-style: normal; letter-spacing: 0.5px; }
-      .start-locations { display: grid; gap: 7px; margin: 0 auto 20px; max-width: 520px; text-align: left; }
-      .start-location { padding: 9px 11px; border-left: 2px solid var(--accent-gold); background: rgba(255,255,255,0.045); color: var(--text-muted); font-size: 11px; }
-      .start-location strong { color: #fff; }
-    .start-branch-list { display: grid; gap: 8px; margin: 14px auto 18px; max-width: 520px; }
-    .start-branch-btn { padding: 12px 14px; text-align: left; color: #fff; background: rgba(255,255,255,0.055); border: 1px solid rgba(242, 101, 34, 0.35); border-radius: 10px; cursor: pointer; }
-    .start-branch-btn:hover { background: rgba(242, 101, 34, 0.16); border-color: var(--accent-gold); }
-    .start-branch-btn strong, .start-branch-btn span { display: block; }
-    .start-branch-btn span { margin-top: 4px; color: var(--text-muted); font-size: 11px; }
-    .selected-branch-notice { margin: 8px 0 14px; color: #f5bd88; font-size: 12px; }
 
-    .start-kicker { color: #ffd2a8; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
-    .start-heading { max-width: 330px; margin-top: 7px; color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 30px; line-height: 1.05; }
-    .start-intro { margin: 0 auto 18px; max-width: 340px; color: var(--text-muted); font-size: 13px; line-height: 1.5; }
-    .start-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 auto 20px; }
-    .start-meta span { padding: 7px 10px; color: #f4d7c0; background: rgba(242, 101, 34, 0.1); border: 1px solid rgba(242, 101, 34, 0.25); border-radius: 999px; font-size: 10px; }
-
-    .brand-logo { font-size: 32px; font-weight: 900; letter-spacing: 4px; color: #fff; text-shadow: 0 0 15px var(--accent-color); }
-    .brand-tag { font-size: 11px; color: var(--accent-gold); letter-spacing: 3px; margin-bottom: 18px; }
-
-    .lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
-    .lang-btn {
-      padding: 12px; background: rgba(224, 30, 132, 0.15);
-      border: 1px solid var(--accent-color); color: #fff;
-      border-radius: 12px; cursor: pointer; font-size: 13px; font-weight: 600;
-      transition: background 0.2s;
+    /* ---------- Start visual (no photos, pure CSS/SVG art) ---------- */
+    .start-visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 225px;
+      margin: 0;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      text-align: left;
+      border-radius: 26px 26px 0 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background:
+        radial-gradient(110% 85% at 12% 0%, var(--glow1), transparent 55%),
+        radial-gradient(95% 75% at 95% 8%, var(--glow2), transparent 62%),
+        linear-gradient(180deg, #1a1226 0%, #0d0a12 100%);
     }
-    .lang-btn:hover { background: var(--accent-color); }
 
+    .start-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(10, 8, 14, 0.82) 100%);
+      pointer-events: none;
+    }
+
+    .art-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .art-monogram {
+      position: absolute;
+      top: 6px;
+      right: 18px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(84px, 24vw, 150px);
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.07);
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.26);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .start-kicker, .start-heading, .start-locations { position: relative; z-index: 1; }
+
+    .start-kicker {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+    }
+
+    .start-heading {
+      max-width: 340px;
+      margin-top: 8px;
+      color: #fff;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(26px, 7vw, 34px);
+      line-height: 1.08;
+    }
+
+    .start-locations { display: none; gap: 6px; margin-top: 16px; max-width: 420px; width: 100%; }
+    .start-location {
+      padding: 8px 10px;
+      border-left: 2px solid var(--accent);
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--muted);
+      font-size: 11px;
+      border-radius: 0 8px 8px 0;
+    }
+    .start-location strong { color: #fff; font-weight: 700; }
+
+    /* ---------- Start panel ---------- */
+    .brand-block { text-align: center; }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: #fff;
+      text-shadow: 0 0 26px var(--glow1);
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 4px;
+      font-weight: 700;
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .start-intro {
+      margin: 0 auto 14px;
+      max-width: 400px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .start-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin: 0 auto 18px; }
+    .start-meta span {
+      padding: 6px 10px;
+      color: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .picker-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 0 10px;
+      text-align: left;
+      transition: color 0.2s;
+    }
+    .picker-label.prompt { color: var(--accent); }
+
+    .start-branch-list { display: grid; gap: 9px; text-align: left; }
+    .start-branch-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 13px;
+      text-align: left;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s, transform 0.18s;
+    }
+    .start-branch-btn:hover, .start-branch-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .branch-emblem {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      transition: background 0.18s, color 0.18s;
+    }
+    .start-branch-btn:hover .branch-emblem,
+    .start-branch-btn.selected .branch-emblem {
+      background: var(--grad);
+      color: var(--on-accent);
+      border-color: transparent;
+    }
+
+    .branch-text { min-width: 0; }
+    .branch-text strong { display: block; font-size: 14px; font-weight: 800; }
+    .branch-text span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .branch-arrow { margin-left: auto; color: var(--muted); font-size: 16px; transition: color 0.18s, transform 0.18s; }
+    .start-branch-btn:hover .branch-arrow, .start-branch-btn.selected .branch-arrow { color: var(--accent); transform: translateX(3px); }
+
+    .selected-branch-notice { margin: 8px 0 4px; color: var(--accent); font-size: 12px; font-weight: 600; }
+
+    /* ---------- Language chips ---------- */
+    .lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .lang-grid.prompt { animation: softPulse 1.6s ease-in-out 2; border-radius: 14px; }
+
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--text);
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .lang-btn em { font-style: normal; font-size: 11px; font-weight: 800; color: var(--muted); }
+    .lang-btn:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-1px); }
+    .lang-btn.active { background: var(--grad); border-color: transparent; color: var(--on-accent); }
+    .lang-btn.active em { color: inherit; opacity: 0.85; }
+
+    /* ---------- Menu page ---------- */
     .menu-page {
-      position: relative; z-index: 2;
-      background: var(--card-bg);
-      width: 100%; max-width: 950px; padding: 20px;
-      border-radius: 24px; border: 1px solid rgba(224, 30, 132, 0.25);
+      position: relative;
+      z-index: 2;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 1120px;
+      padding: 20px 15px 26px;
+      border-radius: 28px;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .menu-header .brand-block { text-align: left; }
+    .menu-header .brand-logo { font-size: 26px; letter-spacing: 5px; }
+    .menu-header .brand-tag { margin-bottom: 0; }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .chip-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .locations-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0 0 12px; }
+    .location-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      padding: 13px 16px;
+      text-align: left;
+      background: linear-gradient(120deg, var(--accent-soft), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+    }
+    .location-card strong { color: #fff; font-size: 15px; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.4px; }
+    .location-card span { color: var(--muted); font-size: 12px; }
+    .location-card em { margin-left: auto; color: var(--accent); font-style: normal; font-size: 12px; font-weight: 800; }
+
+    .menu-status { margin: -2px 0 12px; color: var(--accent); font-size: 12px; line-height: 1.5; font-weight: 600; }
+    .menu-status:empty { display: none; }
+
+    /* ---------- Review banner ---------- */
+    .review-banner {
+      background: linear-gradient(120deg, var(--accent-soft), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      text-align: left;
+      font-size: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .review-text strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .review-text span { color: var(--muted); }
+    .review-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+    .review-banner-btn {
+      background: var(--grad);
+      color: var(--on-accent);
+      border: none;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .review-banner-btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
+    .review-links .review-banner-btn:nth-child(2) { background: #4285f4; color: #fff; }
+    .review-links .review-banner-btn:nth-child(3) { background: #f5c400; color: #171717; }
+    .review-links .whatsapp-help-btn { background: var(--ok); color: #fff; }
+
+    /* ---------- Tabs / search ---------- */
+    .top-controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .tab-btn {
+      min-height: 40px;
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 8px 22px;
+      border-radius: 999px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .tab-btn.active { color: var(--on-accent); background: var(--grad); }
+
+    .search-wrap { position: relative; flex: 1 1 220px; max-width: 340px; margin-left: auto; }
+    .search-wrap input {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
       display: none;
     }
+    .search-wrap.has-text .search-clear { display: block; }
+    .search-clear:hover { color: #fff; background: var(--accent); }
 
-    .review-banner {
-      background: linear-gradient(135deg, rgba(242, 101, 34, 0.15), rgba(224, 30, 132, 0.15));
-      border: 1px solid rgba(242, 101, 34, 0.4);
-      border-radius: 16px; padding: 12px 16px; margin-bottom: 20px;
-      text-align: left; font-size: 12px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    .currency-note, .cart-currency-note { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .cart-currency-note { margin: 0 0 12px; }
+
+    /* ---------- Category nav (sticky) ---------- */
+    .category-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 2px 12px;
+      margin: 4px -2px 10px;
+      background: rgba(16, 12, 22, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      scrollbar-width: thin;
     }
-    .review-banner-btn {
-      background: var(--accent-gold); color: #fff; border: none; min-height: 44px; padding: 8px 14px;
-      border-radius: 8px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block;
-    }
-    .review-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
-    .review-links .review-banner-btn:nth-child(2) { background: #4285f4; }
-    .review-links .review-banner-btn:nth-child(3) { background: #f5c400; color: #161616; }
-    .review-links .whatsapp-help-btn { background: var(--success-green); }
-
-    .discount-progress-box {
-      background: rgba(255,255,255,0.05); padding: 12px; border-radius: 12px; margin-bottom: 15px; text-align: left;
-    }
-    .progress-bar-bg { background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 6px; }
-    .progress-bar-fill { background: linear-gradient(90deg, var(--accent-gold), var(--success-green)); height: 100%; width: 0%; transition: width 0.3s; }
-
-    .top-controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-    .tabs { display: flex; gap: 8px; }
-    .tab-btn { min-height: 44px; background: transparent; border: none; font-size: 15px; font-weight: bold; cursor: pointer; color: var(--text-muted); padding: 8px 16px; border-radius: 10px; }
-    .tab-btn.active { color: #fff; background: var(--accent-color); }
-
-    .change-lang-trigger {
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(224, 30, 132, 0.4);
-      color: #fff; min-height: 44px; padding: 8px 14px; border-radius: 12px; font-size: 12px; cursor: pointer;
-    }
-
-    .search-box { flex-grow: 1; max-width: 260px; }
-    .search-box input { width: 100%; padding: 9px 16px; border-radius: 20px; border: 1px solid rgba(224, 30, 132, 0.4); background: rgba(0,0,0,0.5); color: #fff; font-size: 13px; outline: none; }
-    .currency-note, .menu-status { margin: -8px 0 16px; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
-    .menu-status { color: #f5bd88; }
-    .cart-currency-note { margin: 0 0 14px; color: var(--text-muted); font-size: 11px; line-height: 1.45; }
-    .category-nav { display: flex; gap: 8px; overflow-x: auto; padding: 0 2px 14px; margin-bottom: 2px; scrollbar-width: thin; }
     .category-nav:empty { display: none; }
-    .category-nav-btn { flex: 0 0 auto; min-height: 44px; padding: 8px 13px; color: var(--text-muted); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; cursor: pointer; font-size: 11px; transition: color 0.2s, background 0.2s, border-color 0.2s; }
-    .category-nav-btn:hover, .category-nav-btn.active { color: #fff; background: rgba(224, 30, 132, 0.25); border-color: rgba(224, 30, 132, 0.7); }
+    .category-nav-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 14px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: color 0.18s, background 0.18s, border-color 0.18s;
+    }
+    .category-nav-btn:hover, .category-nav-btn.active { color: #fff; background: var(--accent-soft); border-color: var(--accent); }
+    .nav-count {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      padding: 2px 7px;
+    }
+    .category-nav-btn.active .nav-count { color: var(--accent); background: rgba(255, 255, 255, 0.14); }
 
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .category { position: relative; overflow: hidden; background: rgba(0, 0, 0, 0.3); padding: 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); border-top: 3px solid var(--accent-gold); }
-    .category::before { content: ""; position: absolute; top: 0; left: 18px; right: 18px; height: 1px; background: rgba(255,255,255,0.14); }
-    .category-title { font-size: 15px; text-align: center; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; color: var(--accent-gold); }
-    .food-category:nth-child(2) { border-top-color: #d65a91; }
-    .food-category:nth-child(2) .category-title { color: #f08cb6; }
-    .food-category:nth-child(3) { border-top-color: #e7b85c; }
-    .food-category:nth-child(3) .category-title { color: #f5ce78; }
-    .food-category:nth-child(4) { border-top-color: #c86b42; }
-    .food-category:nth-child(4) .category-title { color: #ed9b70; }
-    .bar-category { border-top-color: #3ba89c; }
-    .bar-category .category-title { color: #72d3c7; }
-    .bar-category:nth-child(2) { border-top-color: #6d9bd8; }
-    .bar-category:nth-child(2) .category-title { color: #9ec3f4; }
-    .featured-category { background: linear-gradient(145deg, rgba(242, 101, 34, 0.18), rgba(224, 30, 132, 0.08) 55%, rgba(0,0,0,0.3)); border-color: rgba(242, 101, 34, 0.42); border-top-color: var(--accent-gold); }
-    .featured-category .category-title { grid-column: 1 / -1; }
-
-    .menu-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding: 4px 6px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); transition: background 0.2s, transform 0.2s; }
-    .menu-item:hover { background: rgba(255,255,255,0.05); transform: translateX(3px); }
-    .item-thumb { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
-    .item-names { flex-grow: 1; }
-    .name-main { font-weight: 600; color: #fff; font-size: 13px; }
-    .item-price { font-weight: bold; color: var(--accent-color); font-size: 13px; white-space: nowrap; margin-right: 6px; }
-
-    .add-cart-btn { background: var(--accent-color); color: #fff; border: none; min-width: 44px; min-height: 44px; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
-
-    .cart-bar {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--accent-color); color: #fff; padding: 12px 24px;
-      border-radius: 30px; font-weight: bold; cursor: pointer; z-index: 1000;
-      box-shadow: 0 5px 20px rgba(224, 30, 132, 0.6); display: none; border: none; font-size: 14px;
+    /* ---------- Menu grid ---------- */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 16px;
+      align-items: start;
     }
 
-    .cart-list { text-align: left; margin-bottom: 15px; }
-    .cart-item-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; }
-    .cart-item-qty { display: flex; gap: 6px; align-items: center; }
-    .qty-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 44px; height: 44px; border-radius: 50%; font-weight: bold; cursor: pointer; }
+    .category {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.038), rgba(255, 255, 255, 0.012));
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
 
-    .cart-input, .cart-select { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.7); color: #fff; font-size: 12px; outline: none; }
-    .cart-select option { background: #140e1c; color: #fff; }
+    .category-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .cat-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .cat-icon svg { width: 20px; height: 20px; }
+    .category-title {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--text);
+    }
+    .category-count {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
 
-    .tips-box { text-align: left; margin-bottom: 15px; }
-    .tips-title { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-    .tips-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .tip-btn { min-height: 44px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-    .tip-btn.active { background: var(--accent-gold); border-color: var(--accent-gold); font-weight: bold; }
+    .featured-category {
+      background: linear-gradient(140deg, var(--accent-soft), rgba(255, 255, 255, 0.02) 55%);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .featured-category .cat-icon { background: var(--grad); color: var(--on-accent); border-color: transparent; }
 
-    .summary-box { text-align: left; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; font-size: 12px; margin-bottom: 15px; }
-    .summary-row { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--text-muted); }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 2px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      transition: background 0.18s;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover { background: rgba(255, 255, 255, 0.035); border-radius: 10px; }
 
-    .send-wa-btn { background: var(--success-green); color: #fff; border: none; padding: 12px; width: 100%; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-top: 5px; }
+    .item-thumb { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+    .item-names { flex: 0 1 auto; min-width: 0; }
+    .name-main { font-weight: 600; color: var(--text); font-size: 13.5px; line-height: 1.35; }
+    .item-dots {
+      flex: 1 1 auto;
+      min-width: 16px;
+      align-self: flex-end;
+      margin-bottom: 6px;
+      border-bottom: 1.5px dotted rgba(255, 255, 255, 0.2);
+    }
+    .item-price {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 13.5px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
 
-    @media (min-width: 900px) {
-      body { padding: 48px 40px 110px; background: #09070d; }
-      body::before { background: radial-gradient(circle at 50% -10%, rgba(91, 19, 67, 0.7), rgba(9, 7, 13, 0.97) 62%); }
+    .add-cart-btn {
+      flex-shrink: 0;
+      background: var(--grad);
+      color: var(--on-accent);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .add-cart-btn:hover { transform: scale(1.07); filter: brightness(1.08); }
+    .add-cart-btn:active { transform: scale(0.94); }
 
-      .menu-page { max-width: 1280px; padding: 40px; border-radius: 28px; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
-      .menu-page > div:first-child { margin-bottom: 24px !important; }
-      .menu-page .brand-logo { font-size: 42px; }
-      .menu-page .brand-tag { font-size: 12px; }
+    /* ---------- No results ---------- */
+    .no-results { text-align: center; padding: 46px 16px; color: var(--muted); font-size: 14px; }
+    .no-results svg { width: 46px; height: 46px; color: var(--accent); opacity: 0.75; margin-bottom: 10px; }
+    .no-results[hidden] { display: none; }
 
-      .review-banner { padding: 18px 22px; font-size: 13px; box-shadow: inset 0 1px rgba(255,255,255,0.06); }
-      .locations-panel { gap: 18px; }
-      .review-banner-btn { padding: 10px 16px; font-size: 12px; }
+    /* ---------- Footer ---------- */
+    .menu-footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      display: grid;
+      gap: 9px;
+    }
+    .foot-brand { font-family: var(--font-display); letter-spacing: 5px; color: #fff; font-size: 14px; font-weight: 700; }
+    .foot-contacts { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; align-items: center; }
+    .foot-contacts a { color: var(--text); font-weight: 800; text-decoration: none; }
+    .foot-contacts a:hover { color: var(--accent); }
+    .foot-note { font-size: 11px; opacity: 0.75; max-width: 560px; margin: 0 auto; }
 
-      .top-controls { flex-wrap: nowrap; gap: 18px; margin-bottom: 28px; }
-      .tabs { flex-shrink: 0; }
-      .tab-btn { padding: 10px 20px; }
-      .change-lang-trigger { flex-shrink: 0; }
-      .search-box { max-width: 360px; margin-left: auto; }
-      .category-nav { padding-bottom: 18px; margin-bottom: 6px; }
-      .category-nav-btn { padding: 9px 16px; font-size: 12px; }
+    /* ---------- Cart bar ---------- */
+    .cart-bar {
+      position: fixed;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      left: 12px;
+      background: var(--panel);
+      color: var(--text);
+      padding: 15px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5), 0 0 28px var(--glow1);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: rise 0.3s both;
+      white-space: nowrap;
+    }
+    .cart-bar #cart-btn-qty { color: var(--accent); }
+    .cart-bar #cart-btn-total { color: var(--accent); font-variant-numeric: tabular-nums; }
 
-      .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-      .category { padding: 24px; background: rgba(10, 8, 15, 0.58); border-color: rgba(255,255,255,0.09); box-shadow: 0 12px 30px rgba(0,0,0,0.16); }
-      .featured-category { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
-      .category-title { font-size: 16px; margin-bottom: 20px; }
+    /* ---------- Cart modal ---------- */
+    .cart-card { max-width: 560px; padding: 24px 22px 26px; text-align: left; }
+    .cart-card h3, .upsell-card h3 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .cart-list { margin-bottom: 14px; }
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .cart-item-row > span:first-child { min-width: 0; line-height: 1.4; }
+    .cart-item-qty { display: flex; gap: 7px; align-items: center; flex-shrink: 0; }
+    .cart-item-qty > span { min-width: 18px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .qty-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .qty-btn:hover { background: var(--accent); border-color: transparent; }
+
+    .cart-select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 3px solid var(--accent);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .cart-input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.38);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .cart-input:focus { border-color: var(--accent); }
+    .cart-input::placeholder { color: rgba(182, 169, 198, 0.7); }
+
+    .tips-box { margin-bottom: 14px; }
+    .tips-title { font-size: 12px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+    .tips-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .tip-btn {
+      min-height: 42px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      padding: 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .tip-btn.active { background: var(--grad); border-color: transparent; color: var(--on-accent); font-weight: 800; }
+
+    .summary-box {
+      text-align: left;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .summary-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; color: var(--muted); }
+    .summary-row:last-child { margin-bottom: 0; }
+    .summary-row span:last-child { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .cart-total {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .send-wa-btn {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      width: 100%;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: filter 0.15s, transform 0.15s;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28);
+    }
+    .send-wa-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .send-wa-btn:active { transform: translateY(0); }
+
+    .link-btn {
+      display: block;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .link-btn:hover { color: var(--text); }
+
+    /* ---------- Upsell ---------- */
+    .upsell-card { max-width: 460px; padding: 26px 24px; border-top: 3px solid var(--accent); }
+    .upsell-card h3 { color: var(--accent); margin-bottom: 6px; }
+    .upsell-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 15px; }
+    .upsell-offer {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .upsell-offer-text { text-align: left; }
+    .upsell-offer-text strong { display: block; font-size: 14px; font-weight: 800; }
+    .upsell-offer-text span { display: block; margin-top: 4px; color: var(--accent); font-size: 13px; font-weight: 800; }
+    .upsell-add {
+      background: var(--grad);
+      color: var(--on-accent);
+      border: none;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s;
+    }
+    .upsell-add:hover { transform: translateY(-1px); }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translate(-50%, 14px);
+      background: #1c1526;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 13px 20px;
+      border-radius: 15px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s, transform 0.26s;
+      z-index: 3000;
+      max-width: min(90vw, 440px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- Start stages (language first) ---------- */
+    .stage { animation: rise 0.35s ease both; }
+    .stage[hidden] { display: none; }
+    .stage-hint { margin-top: 12px; font-size: 11px; color: var(--muted); text-align: left; line-height: 1.5; }
+    .stage-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .stage-back:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    @media (max-width: 979px) {
+      #lang-modal[data-stage="lang"] .start-visual { min-height: 138px; }
+      #lang-modal[data-stage="branch"] .start-visual { min-height: 150px; }
+      #lang-modal[data-stage="lang"] .start-heading { font-size: clamp(21px, 6vw, 27px); }
+      #lang-modal[data-stage="branch"] .start-intro { margin-bottom: 12px; }
+    }
+
+    /* ---------- Reorder banner ---------- */
+    .reorder-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: linear-gradient(120deg, var(--accent-soft), rgba(255, 255, 255, 0.03));
+      border: 1px dashed rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+    .reorder-banner[hidden] { display: none; }
+    .reorder-text { color: var(--text); font-weight: 600; }
+    .reorder-btn {
+      background: var(--grad);
+      color: var(--on-accent);
+      border: none;
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .reorder-btn:hover { transform: translateY(-1px); }
+
+    /* ---------- Route button ---------- */
+    .route-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--grad);
+      color: var(--on-accent);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .route-btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
+
+    /* ---------- Guests ---------- */
+    .guests-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .guest-btn {
+      min-height: 42px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .guest-btn.active { background: var(--grad); border-color: transparent; color: var(--on-accent); font-weight: 800; }
+
+    .chip-icon { min-width: 44px; justify-content: center; padding-left: 12px; padding-right: 12px; }
+
+    /* ---------- Random dish highlight ---------- */
+    .menu-item.item-highlight {
+      border-radius: 12px;
+      animation: itemGlow 2.2s ease;
+    }
+    @keyframes itemGlow {
+      0% { background: var(--accent-soft); box-shadow: 0 0 0 0 var(--glow1); }
+      50% { background: var(--accent-soft); box-shadow: 0 0 0 8px transparent; }
+      100% { background: transparent; box-shadow: none; }
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 var(--glow1); }
+      50% { box-shadow: 0 0 0 6px transparent; }
+    }
+
+    /* ---------- Desktop ---------- */
+    @media (min-width: 760px) {
+      body { padding: 34px 28px 110px; }
+      .menu-page { padding: 34px 34px 42px; }
+      .menu-header .brand-logo { font-size: 32px; letter-spacing: 6px; }
+      .review-banner { padding: 16px 20px; }
+      .top-controls { flex-wrap: nowrap; }
+      .menu-grid { grid-template-columns: repeat(auto-fill, minmax(325px, 1fr)); gap: 20px; }
+      .category { padding: 20px; }
       .name-main, .item-price { font-size: 14px; }
-      .menu-item { min-height: 42px; }
+    }
+
+    @media (min-width: 980px) {
+      body { padding: 44px 40px 120px; }
+      .menu-page { padding: 44px 46px 50px; }
 
       #lang-modal { padding: 40px; }
-      #lang-modal .start-card { max-width: 1120px; padding: 0; overflow: hidden; }
-      #lang-modal .start-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(420px, 0.9fr); min-height: 620px; }
-      #lang-modal .start-visual { min-height: 620px; height: 100%; margin: 0; padding: 48px; border-radius: 0; border-bottom: none; border-right: 1px solid rgba(242, 101, 34, 0.45); }
-      #lang-modal .start-heading { max-width: 520px; font-size: 52px; }
-      #lang-modal .start-panel { display: flex; flex-direction: column; justify-content: center; padding: 44px 48px; }
-      #lang-modal .brand-logo { font-size: 42px; }
-      #lang-modal .start-intro { max-width: 520px; font-size: 14px; }
-      #lang-modal .lang-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      #lang-modal .lang-btn { min-height: 54px; padding: 10px 8px; }
+      #lang-modal .start-card { max-width: 1060px; overflow: hidden; }
+      #lang-modal .start-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(400px, 0.95fr); min-height: 620px; }
+      #lang-modal .start-visual {
+        min-height: 620px;
+        height: 100%;
+        margin: 0;
+        padding: 46px;
+        border-radius: 26px 0 0 26px;
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      #lang-modal .start-heading { max-width: 460px; font-size: clamp(38px, 3.4vw, 52px); }
+      .start-locations { display: grid; }
+      #lang-modal .start-panel { display: flex; flex-direction: column; justify-content: center; padding: 44px 46px; overflow-y: auto; max-height: 92vh; text-align: left; }
+      #lang-modal .brand-block { text-align: left; }
+      #lang-modal .brand-logo { font-size: 38px; }
+      #lang-modal .brand-tag { margin-bottom: 18px; }
+      #lang-modal .start-intro { margin-left: 0; }
+      #lang-modal .start-meta { justify-content: flex-start; margin-left: 0; }
 
-      #cart-modal, #upsell-modal { padding: 40px; }
       #cart-modal .start-card, #upsell-modal .start-card { max-width: 560px; }
+      .menu-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
     }
 
-    @media (min-width: 1200px) {
-      .menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .featured-category { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 420px) {
+      .lang-grid { grid-template-columns: 1fr; }
+      .review-links { justify-content: flex-start; }
+      .location-card em { margin-left: 0; }
     }
 
-    @media (max-width: 700px) {
-      .locations-panel { grid-template-columns: 1fr; }
-      .featured-category { display: block; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
     }
+
   </style>
 </head>
 <body>
 
-  <!-- ВЫБОР ЯЗЫКА И ВАЛЮТЫ -->
-  <div id="lang-modal" role="dialog" aria-modal="true" aria-labelledby="language-picker-label" aria-hidden="false">
+  <!-- СТАРТ: ВЫБОР ФИЛИАЛА И ЯЗЫКА -->
+  <div id="lang-modal" role="dialog" aria-modal="true" aria-labelledby="language-picker-label" data-stage="lang" aria-hidden="false">
     <div class="start-card">
       <div class="start-layout">
         <div class="start-visual">
-          <div class="start-kicker">Restaurant & lounge</div>
-          <div class="start-heading">Вечер начинается с хорошего вкуса</div>
+          <svg class="art-lines" viewBox="0 0 400 280" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+            <g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1">
+              <circle cx="330" cy="64" r="46"/>
+              <circle cx="330" cy="64" r="78"/>
+              <circle cx="330" cy="64" r="114"/>
+              <path d="M-10 218 Q 200 150 410 226"/>
+              <path d="M-10 246 Q 200 182 410 252" stroke-dasharray="3 7"/>
+            </g>
+          </svg>
+          <div class="art-monogram" aria-hidden="true">AP</div>
+          <div class="start-kicker">Restaurant &amp; lounge · Almaty</div>
+          <h1 class="start-heading" id="start-title">Вечер начинается с хорошего вкуса</h1>
           <div class="start-locations">
             <div class="start-location"><strong>Ozen Palace</strong> · Кожамкулова, 213</div>
             <div class="start-location"><strong>Golden Palace</strong> · Olivka Coffee · Байтурсынова, 54</div>
@@ -267,29 +1091,50 @@
           </div>
         </div>
         <div class="start-panel">
-          <div class="brand-logo">AL'PONTE</div>
-          <div class="brand-tag">MENU · BAR · MOOD</div>
-          <p class="start-intro">Выберите язык меню и откройте стол с любимыми блюдами, напитками и атмосферой Al'Ponte.</p>
-          <div class="start-meta"><span>Кухня весь день</span><span>Бар и lounge</span><span>Алматы</span></div>
-          <p id="branch-picker-label" style="display:none; font-size: 13px; color: var(--text-muted);"></p>
-          <div class="start-branch-list" id="branch-picker-list" style="display:none;">
-            <button class="start-branch-btn" type="button" onclick="chooseBranch('ozen')"><strong>Ozen Palace</strong><span>Al'Ponte · Кожамкулова, 213</span></button>
-            <button class="start-branch-btn" type="button" onclick="chooseBranch('golden')"><strong>Golden Palace</strong><span>Olivka Coffee · Байтурсынова, 54</span></button>
-            <button class="start-branch-btn" type="button" onclick="chooseBranch('east')"><strong>East Palace</strong><span>Al'Ponte · Сагадат Нурмагамбетова, 78</span></button>
+          <div class="brand-block">
+            <div class="brand-logo">AL'PONTE</div>
+            <div class="brand-tag">MENU · BAR · MOOD</div>
           </div>
-          <p class="selected-branch-notice" id="selected-branch-notice" style="display:none;"></p>
-          <p id="language-picker-label" style="font-size: 13px; color: var(--text-muted);">Выберите язык / Select Language</p>
-          <div class="lang-grid" id="language-grid">
-        <button class="lang-btn" onclick="setLanguage('ru')">Русский (₸)</button>
-        <button class="lang-btn" onclick="setLanguage('kk')">Қазақша (₸)</button>
-        <button class="lang-btn" onclick="setLanguage('en')">English ($)</button>
-        <button class="lang-btn" onclick="setLanguage('tr')">Türkçe (₺)</button>
-        <button class="lang-btn" onclick="setLanguage('uz')">Oʻzbekcha (so'm)</button>
-        <button class="lang-btn" onclick="setLanguage('de')">Deutsch (€)</button>
-        <button class="lang-btn" onclick="setLanguage('fr')">Français (€)</button>
-        <button class="lang-btn" onclick="setLanguage('es')">Español (€)</button>
-        <button class="lang-btn" onclick="setLanguage('zh')">中文 (¥)</button>
-        <button class="lang-btn" onclick="setLanguage('ko')">한국어 (₩)</button>
+
+          <div class="stage stage-lang" id="stage-lang">
+            <p class="picker-label" id="language-picker-label">Выберите язык / Select Language</p>
+            <div class="lang-grid" id="language-grid">
+              <button class="lang-btn" type="button" data-lang="ru" onclick="setLanguage('ru')">Русский <em>₸</em></button>
+              <button class="lang-btn" type="button" data-lang="kk" onclick="setLanguage('kk')">Қазақша <em>₸</em></button>
+              <button class="lang-btn" type="button" data-lang="en" onclick="setLanguage('en')">English <em>$</em></button>
+              <button class="lang-btn" type="button" data-lang="tr" onclick="setLanguage('tr')">Türkçe <em>₺</em></button>
+              <button class="lang-btn" type="button" data-lang="uz" onclick="setLanguage('uz')">Oʻzbekcha <em>so'm</em></button>
+              <button class="lang-btn" type="button" data-lang="de" onclick="setLanguage('de')">Deutsch <em>€</em></button>
+              <button class="lang-btn" type="button" data-lang="fr" onclick="setLanguage('fr')">Français <em>€</em></button>
+              <button class="lang-btn" type="button" data-lang="es" onclick="setLanguage('es')">Español <em>€</em></button>
+              <button class="lang-btn" type="button" data-lang="zh" onclick="setLanguage('zh')">中文 <em>¥</em></button>
+              <button class="lang-btn" type="button" data-lang="ko" onclick="setLanguage('ko')">한국어 <em>₩</em></button>
+            </div>
+            <p class="stage-hint" id="hint-lang">Язык и валюту всегда можно поменять кнопкой 🌐 в меню.</p>
+          </div>
+
+          <div class="stage stage-branch" id="stage-branch" hidden>
+            <button class="stage-back" id="stage-back" type="button" onclick="showLangStage()">← Язык / Language</button>
+            <p class="picker-label" id="branch-picker-label">Выберите филиал</p>
+            <div class="start-branch-list" id="branch-picker-list">
+              <button class="start-branch-btn" type="button" data-branch-id="ozen" onclick="chooseBranch('ozen')">
+                <span class="branch-emblem" aria-hidden="true">OP</span>
+                <span class="branch-text"><strong>Ozen Palace</strong><span>Al'Ponte · Кожамкулова, 213</span></span>
+                <span class="branch-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="start-branch-btn" type="button" data-branch-id="golden" onclick="chooseBranch('golden')">
+                <span class="branch-emblem" aria-hidden="true">GP</span>
+                <span class="branch-text"><strong>Golden Palace</strong><span>Olivka Coffee · Байтурсынова, 54</span></span>
+                <span class="branch-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="start-branch-btn" type="button" data-branch-id="east" onclick="chooseBranch('east')">
+                <span class="branch-emblem" aria-hidden="true">EP</span>
+                <span class="branch-text"><strong>East Palace</strong><span>Al'Ponte · Сагадат Нурмагамбетова, 78</span></span>
+                <span class="branch-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="start-intro" id="start-intro">Кухня весь день, бар и lounge — выберите свою локацию в Алматы.</p>
+            <div class="start-meta"><span>Кухня весь день</span><span>Бар и lounge</span><span>Алматы</span></div>
           </div>
         </div>
       </div>
@@ -298,34 +1143,27 @@
 
   <!-- UPSELL МОДАЛКА -->
   <div id="upsell-modal" role="dialog" aria-modal="true" aria-labelledby="upsell-title" aria-hidden="true">
-    <div class="start-card" style="border-color: var(--accent-gold);">
-      <h3 style="color: var(--accent-gold); margin-bottom: 8px;" id="upsell-title">Отличный выбор!</h3>
-      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;" id="upsell-desc">Желаете добавить освежающий напиток к вашему блюду?</p>
-      
-      <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
-        <div style="text-align: left;">
-          <div style="font-weight: bold; font-size: 13px;" id="upsell-item-name">Фирменный Лимонад</div>
-          <div style="color: var(--accent-color); font-size: 12px;" id="upsell-item-price">1 800 ₸</div>
+    <div class="start-card upsell-card">
+      <h3 id="upsell-title">Отличный выбор!</h3>
+      <p class="upsell-desc" id="upsell-desc">Желаете добавить освежающий напиток к вашему блюду?</p>
+      <div class="upsell-offer">
+        <div class="upsell-offer-text">
+          <strong id="upsell-item-name">Фирменный Лимонад</strong>
+          <span id="upsell-item-price">1 800 ₸</span>
         </div>
-        <button class="add-cart-btn" id="upsell-add-btn" onclick="addUpsellItem()">Добавить</button>
+        <button class="upsell-add" id="upsell-add-btn" type="button" onclick="addUpsellItem()">Добавить</button>
       </div>
-
-      <button style="background: transparent; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer;" onclick="closeUpsell()" id="upsell-cancel-btn">Нет, спасибо</button>
+      <button class="link-btn" type="button" onclick="closeUpsell()" id="upsell-cancel-btn">Нет, спасибо</button>
     </div>
   </div>
 
   <!-- КОРЗИНА -->
   <div id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
-    <div class="start-card">
-      <h3 style="margin-bottom: 15px;" id="cart-title">Ваш заказ</h3>
-      
-      <div class="discount-progress-box">
-        <div style="font-size: 11px; color: var(--text-muted);" id="progress-text">...</div>
-        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
-      </div>
+    <div class="start-card cart-card">
+      <h3 id="cart-title">Ваш заказ</h3>
 
       <div class="cart-list" id="cart-items-container"></div>
-      
+
       <div class="cart-select" id="cart-branch-name" aria-live="polite"></div>
 
       <label class="sr-only" id="lbl-cust-name" for="cust-name">Ваше имя</label>
@@ -334,12 +1172,23 @@
       <input type="text" id="cust-table" class="cart-input" placeholder="Номер столика или адрес" required aria-required="true">
 
       <div class="tips-box">
+        <div class="tips-title" id="lbl-guests">Сколько вас?</div>
+        <div class="guests-grid" id="guests-grid">
+          <button class="guest-btn" type="button" data-guests="1" onclick="setGuests(1, this)">1</button>
+          <button class="guest-btn" type="button" data-guests="2" onclick="setGuests(2, this)">2</button>
+          <button class="guest-btn" type="button" data-guests="3" onclick="setGuests(3, this)">3</button>
+          <button class="guest-btn" type="button" data-guests="4" onclick="setGuests(4, this)">4</button>
+          <button class="guest-btn" type="button" data-guests="5" onclick="setGuests(5, this)">5+</button>
+        </div>
+      </div>
+
+      <div class="tips-box">
         <div class="tips-title" id="lbl-tips">Чаевые официанту:</div>
         <div class="tips-grid">
-          <button class="tip-btn active" onclick="setTip(0, this)">0%</button>
-          <button class="tip-btn" onclick="setTip(5, this)">5%</button>
-          <button class="tip-btn" onclick="setTip(10, this)">10%</button>
-          <button class="tip-btn" onclick="setTip(15, this)">15%</button>
+          <button class="tip-btn active" type="button" data-percent="0" onclick="setTip(0, this)">0%</button>
+          <button class="tip-btn" type="button" data-percent="5" onclick="setTip(5, this)">5%</button>
+          <button class="tip-btn" type="button" data-percent="10" onclick="setTip(10, this)">10%</button>
+          <button class="tip-btn" type="button" data-percent="15" onclick="setTip(15, this)">15%</button>
         </div>
       </div>
 
@@ -349,54 +1198,67 @@
         <div class="summary-row" id="row-tips" style="display: none;"><span id="lbl-sum-tips">Чаевые:</span><span id="sum-tips">0</span></div>
       </div>
 
-      <div style="font-size: 16px; font-weight: bold; margin-bottom: 15px; color: var(--accent-gold);" id="cart-total-text">
-        К оплате: 0
-      </div>
+      <div class="cart-total" id="cart-total-text">К оплате: 0</div>
       <p class="cart-currency-note" id="order-handoff-note"></p>
       <p class="cart-currency-note" id="cart-currency-note"></p>
 
-      <button class="send-wa-btn" id="btn-send-wa" onclick="sendOrderToWA()">Отправить в WhatsApp</button>
-      <button style="background: transparent; border: none; color: var(--text-muted); margin-top: 12px; font-size: 12px; cursor: pointer;" onclick="toggleCartModal(false)" id="btn-close-cart">Закрыть</button>
+      <button class="send-wa-btn" id="btn-send-wa" type="button" onclick="sendOrderToWA()">Отправить в WhatsApp</button>
+      <button class="link-btn" type="button" onclick="toggleCartModal(false)" id="btn-close-cart">Закрыть</button>
     </div>
   </div>
 
   <!-- ОСНОВНОЕ МЕНЮ -->
   <div class="menu-page" id="menu-page" tabindex="-1">
-    
-    <div style="text-align: center; margin-bottom: 15px;">
-      <div class="brand-logo">AL'PONTE</div>
-      <div class="brand-tag">MENU</div>
-    </div>
+
+    <header class="menu-header">
+      <div class="brand-block">
+        <div class="brand-logo">AL'PONTE</div>
+        <div class="brand-tag">MENU · BAR · MOOD</div>
+      </div>
+      <div class="header-actions">
+        <button class="chip-btn" type="button" onclick="openBranchPicker()"><span aria-hidden="true">📍</span> <span id="chip-branch">Сменить филиал</span></button>
+        <button class="chip-btn" type="button" onclick="openLangModal()"><span aria-hidden="true">🌐</span> Language / Currency</button>
+        <button class="chip-btn chip-icon" id="share-btn" type="button" onclick="shareMenu()" aria-label="Поделиться меню"><span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
 
     <div class="locations-panel" aria-label="Выбранный филиал">
       <div class="location-card" id="active-location"></div>
     </div>
     <p class="menu-status" id="menu-status" role="status" aria-live="polite"></p>
 
+    <div class="reorder-banner" id="reorder-banner" hidden>
+      <span class="reorder-text" id="reorder-text"></span>
+      <button class="reorder-btn" id="reorder-btn" type="button" onclick="repeatLastOrder()">Повторить</button>
+    </div>
+
     <div class="review-banner">
-      <div>
-        <strong id="banner-title">Понравилось у нас?</strong><br>
+      <div class="review-text">
+        <strong id="banner-title">Понравилось у нас?</strong>
         <span id="banner-text">Будем благодарны за ваш отзыв!</span>
       </div>
-        <div class="review-links">
-          <a class="review-banner-btn" id="banner-btn" href="https://2gis.kz/almaty/geo/70000001062270998" target="_blank" rel="noopener noreferrer">2GIS</a>
-          <a class="review-banner-btn" id="google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Al%27Ponte%20Almaty" target="_blank" rel="noopener noreferrer">Google Maps</a>
-          <a class="review-banner-btn" id="yandex-review-btn" href="https://yandex.ru/maps/?text=Al%27Ponte%20Алматы" target="_blank" rel="noopener noreferrer">Яндекс Карты</a>
-          <a class="review-banner-btn whatsapp-help-btn" id="whatsapp-help-btn" href="https://wa.me/77018929830?text=Здравствуйте%2C%20мне%20нужна%20помощь%20по%20меню%20Al%27Ponte" target="_blank" rel="noopener noreferrer">Помощь в WhatsApp</a>
-        </div>
+      <div class="review-links">
+        <a class="review-banner-btn" id="banner-btn" href="https://2gis.kz/almaty/geo/70000001062270998" target="_blank" rel="noopener noreferrer">2GIS</a>
+        <a class="review-banner-btn" id="google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Al%27Ponte%20Almaty" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        <a class="review-banner-btn" id="yandex-review-btn" href="https://yandex.ru/maps/?text=Al%27Ponte%20Алматы" target="_blank" rel="noopener noreferrer">Яндекс Карты</a>
+        <a class="review-banner-btn whatsapp-help-btn" id="whatsapp-help-btn" href="https://wa.me/77018929830?text=Здравствуйте%2C%20мне%20нужна%20помощь%20по%20меню%20Al%27Ponte" target="_blank" rel="noopener noreferrer">Помощь в WhatsApp</a>
+      </div>
     </div>
 
     <div class="top-controls">
-        <div class="tabs" role="tablist" aria-label="Menu sections">
-          <button class="tab-btn active" id="tab-btn-food" role="tab" aria-selected="true" aria-controls="tab-food" onclick="switchTab(this, 'food')">MENU</button>
-          <button class="tab-btn" id="tab-btn-bar" role="tab" aria-selected="false" aria-controls="tab-bar" onclick="switchTab(this, 'bar')">BAR</button>
+      <div class="tabs" role="tablist" aria-label="Menu sections">
+        <button class="tab-btn active" id="tab-btn-food" role="tab" type="button" aria-selected="true" aria-controls="tab-food" onclick="switchTab(this, 'food')">MENU</button>
+        <button class="tab-btn" id="tab-btn-bar" role="tab" type="button" aria-selected="false" aria-controls="tab-bar" onclick="switchTab(this, 'bar')">BAR</button>
       </div>
 
-      <button class="change-lang-trigger" onclick="openBranchPicker()">📍 Сменить филиал</button>
-      <button class="change-lang-trigger" onclick="openLangModal()">🌐 Language / Currency</button>
+      <button class="chip-btn" type="button" onclick="pickRandomDish()"><span id="random-btn">🎲 Что заказать?</span></button>
 
-      <div class="search-box">
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
         <input type="text" id="menu-search" placeholder="Поиск..." aria-label="Поиск по меню" oninput="filterMenu()">
+        <button class="search-clear" id="search-clear" type="button" aria-label="Очистить поиск" onclick="clearSearch()">×</button>
       </div>
     </div>
     <p class="currency-note" id="currency-note" hidden></p>
@@ -406,11 +1268,30 @@
     <div id="tab-food" class="tab-content"><div class="menu-grid" id="food-grid"></div></div>
     <div id="tab-bar" class="tab-content" style="display: none;"><div class="menu-grid" id="bar-grid"></div></div>
 
+    <div class="no-results" id="no-results" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8.5 11h5"/>
+      </svg>
+      <div id="no-results-text">Ничего не найдено</div>
+    </div>
+
+    <footer class="menu-footer">
+      <div class="foot-brand">AL'PONTE · ALMATY</div>
+      <div class="foot-contacts">
+        <a href="tel:+77018929830">+7 701 892 98 30</a>
+        <a href="https://wa.me/77018929830" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <span id="foot-hours">Кухня весь день · Бар и lounge</span>
+      </div>
+      <div class="foot-note" id="foot-note">Цены указаны в тенге. В других валютах — ориентировочный пересчёт, итоговую сумму подтвердит ресторан.</div>
+    </footer>
   </div>
 
   <button class="cart-bar" id="cart-bar" type="button" onclick="toggleCartModal(true)" aria-haspopup="dialog">
-    <span id="lbl-cart-bar-title">Заказ</span>: <span id="cart-btn-qty">0</span> | <span id="cart-btn-total">0</span>
-  </div>
+    <span id="lbl-cart-bar-title">Заказ</span>: <span id="cart-btn-qty">0</span> · <span id="cart-btn-total">0</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -435,11 +1316,13 @@
 
     var currentLang = 'ru';
     var BRANCHES = {
-      ozen: { name: 'Ozen Palace', brand: "Al'Ponte", address: 'Кожамкулова, 213' },
-      golden: { name: 'Golden Palace', brand: 'Olivka Coffee', address: 'Байтурсынова, 54' },
-      east: { name: 'East Palace', brand: "Al'Ponte", address: 'Сагадат Нурмагамбетова, 78' }
+      ozen: { name: 'Ozen Palace', brand: "Al'Ponte", address: 'Кожамкулова, 213', mapQuery: 'Кожамкулова 213 Алматы' },
+      golden: { name: 'Golden Palace', brand: 'Olivka Coffee', address: 'Байтурсынова, 54', mapQuery: 'Байтурсынова 54 Алматы' },
+      east: { name: 'East Palace', brand: "Al'Ponte", address: 'Сагадат Нурмагамбетова, 78', mapQuery: 'Сагадат Нурмагамбетова 78 Алматы' }
     };
     var currentBranchId = '';
+    var langConfirmed = false;
+    var currentTab = 'food';
     var menuLoadVersion = 0;
     var BRANCH_PICKER_TEXT = {
       ru: 'Выберите филиал', kk: 'Филиалды таңдаңыз', en: 'Choose a branch', tr: 'Şube seçin', uz: 'Filialni tanlang',
@@ -478,7 +1361,7 @@
         cartTitle: "Ваш заказ", branchPlaceholder: "Выберите филиал...", namePlaceholder: "Ваше имя", tablePlaceholder: "Номер столика или адрес", tipsLbl: "Чаевые официанту:",
         sumDishes: "Блюда:", sumService: "Обслуживание (10%):", sumTips: "Чаевые:", toPay: "К оплате:", btnWa: "Отправить в WhatsApp", btnClose: "Закрыть", cartBar: "Заказ",
         progGoal: "Закажите еще на {diff} — уберем 10% за обслуживание!", progFree: "🎁 Бесплатное обслуживание у вас за крупный заказ!",
-        serviceFreeLabel: "0 (Скидка 100%)", emptyCart: "Корзина пуста!", selectBranch: "Пожалуйста, выберите филиал!", waHeader: "Здравствуйте! Новый заказ (Al'Ponte):", waBranch: "Филиал", waName: "Имя", waTable: "Столик/адрес", waOrder: "Заказ"
+        serviceFreeLabel: "0 (Скидка 100%)", emptyCart: "Корзина пуста!", selectBranch: "Пожалуйста, выберите филиал!", waHeader: "Здравствуйте! Новый заказ (Al'Ponte):", waBranch: "Филиал", waName: "Имя", waTable: "Столик/адрес", waOrder: "Заказ", noResults: "Ничего не найдено", lblGuests: "Сколько вас?", reorderBtn: "Повторить", reorderText: "Ваш заказ от {date} · {count} поз.", reorderDone: "Заказ восстановлен ✓", shareLabel: "Поделиться меню", linkCopied: "Ссылка скопирована", waGuests: "Гости"
       },
       kk: {
         search: "Издеу...", bannerTitle: "Біздің орын ұнады ма?", bannerText: "Пікіріңізге қуанышты боламыз!", bannerBtn: "2GIS",
@@ -494,7 +1377,7 @@
         cartTitle: "Your Order", branchPlaceholder: "Select a branch...", namePlaceholder: "Your name", tablePlaceholder: "Table number or address", tipsLbl: "Tip for waiter:",
         sumDishes: "Dishes:", sumService: "Service fee (10%):", sumTips: "Tip:", toPay: "Total:", btnWa: "Send via WhatsApp", btnClose: "Close", cartBar: "Cart",
         progGoal: "Add {diff} more to get FREE 10% service charge!", progFree: "🎁 FREE service charge unlocked for large order!",
-        serviceFreeLabel: "0 (100% OFF)", emptyCart: "Cart is empty!", selectBranch: "Please select a branch!", waHeader: "Hello! New order (Al'Ponte):", waBranch: "Branch", waName: "Name", waTable: "Table/Address", waOrder: "Order"
+        serviceFreeLabel: "0 (100% OFF)", emptyCart: "Cart is empty!", selectBranch: "Please select a branch!", waHeader: "Hello! New order (Al'Ponte):", waBranch: "Branch", waName: "Name", waTable: "Table/Address", waOrder: "Order", noResults: "Nothing found", lblGuests: "How many of you?", reorderBtn: "Repeat order", reorderText: "Your order from {date} · {count} items", reorderDone: "Order restored ✓", shareLabel: "Share menu", linkCopied: "Link copied", waGuests: "Guests"
       },
       tr: {
         search: "Ara...", bannerTitle: "Bizi beğendiniz mi?", bannerText: "Yorumunuz bizi mutlu eder!", bannerBtn: "2GIS",
@@ -552,6 +1435,19 @@
         progGoal: "{diff} 추가 주문 시 10% 봉사료 무료!", progFree: "🎁 대형 주문 무료 봉사료 혜택 적용!",
         serviceFreeLabel: "0 (100% 할인)", emptyCart: "장바구니가 비어 있습니다!", selectBranch: "지점을 선택해 주세요!", waHeader: "안녕하세요! 새로운 주문입니다 (Al'Ponte):", waBranch: "지점", waName: "이름", waTable: "테이블/주소", waOrder: "주문"
       }
+    };
+
+    var STATIC_UI = {
+      ru: { heading: "Вечер начинается с хорошего вкуса", intro: "Кухня весь день, бар и lounge — выберите свою локацию в Алматы.", hintLang: "Язык и валюту всегда можно поменять кнопкой 🌐 в меню.", changeBranch: "Сменить филиал", meta1: "Кухня весь день", meta2: "Бар и lounge", footNote: "Цены указаны в тенге. В других валютах — ориентировочный пересчёт, итоговую сумму подтвердит ресторан.", backLang: "← Язык", langLabel: "Выберите язык / Select Language", randomBtn: "Что заказать?", ratesNote: "курс от {date}" },
+      kk: { heading: "Кешер жақсы дәммен басталады", intro: "Тамақ күні бойы, бар және lounge — Алматыдағы өз орныңызды таңдаңыз.", hintLang: "Тіл мен валютаны 🌐 түймесі арқылы кез келген уақытта ауыстыруға болады.", changeBranch: "Филиалды ауыстыру", meta1: "Тамақ күні бойы", meta2: "Бар және lounge", footNote: "Бағалар тенгемен көрсетілген. Басқа валюталарда — шамамен есеп, соңғы соманы мейрамхана растайды.", backLang: "← Тіл", langLabel: "Тілді таңдаңыз", randomBtn: "Не тапсырыс беру керек?", ratesNote: "курс {date}" },
+      en: { heading: "The evening starts with a good taste", intro: "Kitchen all day, bar & lounge — choose your spot in Almaty.", hintLang: "You can change language & currency anytime with the 🌐 button.", changeBranch: "Change branch", meta1: "Kitchen all day", meta2: "Bar & lounge", footNote: "Prices are shown in tenge. Other currencies are approximate estimates — the restaurant confirms the final amount.", backLang: "← Language", langLabel: "Select language", randomBtn: "What should I order?", ratesNote: "rates as of {date}" },
+      tr: { heading: "Akşam iyi bir lezzetle başlar", intro: "Gün boyu mutfak, bar & lounge — Almaty'deki yerinizi seçin.", hintLang: "Dil ve para birimini 🌐 düğmesinden istediğiniz zaman değiştirebilirsiniz.", changeBranch: "Şube değiştir", meta1: "Gün boyu mutfak", meta2: "Bar & lounge", footNote: "Fiyatlar tengede gösterilmiştir. Diğer para birimleri yaklaşık tahmindir; kesin tutarı restoran onaylar.", backLang: "← Dil", langLabel: "Dil seçin", randomBtn: "Ne sipariş etmeli?", ratesNote: "kur {date}" },
+      uz: { heading: "Kechasi yaxshi taomdan boshlanadi", intro: "Butun kun oshxona, bar va lounge — Almatyda o'z joyingizni tanlang.", hintLang: "Til va valyutani 🌐 tugmasi orqali istalgan vaqtda o'zgartirishingiz mumkin.", changeBranch: "Filialni almashtirish", meta1: "Butun kun oshxona", meta2: "Bar va lounge", footNote: "Narxlar tengeda ko'rsatilgan. Boshqa valyutalarda — taxminiy hisob, yakuniy summani restoran tasdiqlaydi.", backLang: "← Til", langLabel: "Tilni tanlang", randomBtn: "Nima buyurtma beray?", ratesNote: "kurs {date}" },
+      de: { heading: "Der Abend beginnt mit gutem Geschmack", intro: "Küche den ganzen Tag, Bar & Lounge — wählen Sie Ihren Ort in Almaty.", hintLang: "Sprache & Währung jederzeit über die 🌐-Taste ändern.", changeBranch: "Filiale wechseln", meta1: "Küche den ganzen Tag", meta2: "Bar & Lounge", footNote: "Preise in Tenge. Andere Währungen sind Richtwerte — der endgültige Betrag wird vom Restaurant bestätigt.", backLang: "← Sprache", langLabel: "Sprache wählen", randomBtn: "Was soll ich bestellen?", ratesNote: "Kurs vom {date}" },
+      fr: { heading: "La soirée commence par un bon goût", intro: "Cuisine toute la journée, bar & lounge — choisissez votre adresse à Almaty.", hintLang: "Changez la langue et la devise à tout moment avec le bouton 🌐.", changeBranch: "Changer de succursale", meta1: "Cuisine toute la journée", meta2: "Bar & lounge", footNote: "Prix en tenges. Les autres devises sont des estimations — le restaurant confirme le montant final.", backLang: "← Langue", langLabel: "Choisir la langue", randomBtn: "Quoi commander ?", ratesNote: "taux du {date}" },
+      es: { heading: "La tarde comienza con un buen sabor", intro: "Cocina todo el día, bar y lounge — elige tu lugar en Almaty.", hintLang: "Puedes cambiar el idioma y la moneda en cualquier momento con el botón 🌐.", changeBranch: "Cambiar sucursal", meta1: "Cocina todo el día", meta2: "Bar y lounge", footNote: "Precios en tenges. Otras monedas son estimaciones; el restaurante confirma el importe final.", backLang: "← Idioma", langLabel: "Elegir idioma", randomBtn: "¿Qué pido?", ratesNote: "tipo del {date}" },
+      zh: { heading: "夜晚从美好的味道开始", intro: "全天厨房、酒吧与 Lounge — 请选择你在阿拉木图的地点。", hintLang: "随时可通过 🌐 按钮更改语言和货币。", changeBranch: "切换分店", meta1: "全天厨房", meta2: "酒吧与 Lounge", footNote: "价格以坚戈计价。其他货币为估算值，最终金额由餐厅确认。", backLang: "← 语言", langLabel: "请选择语言", randomBtn: "点什么好？", ratesNote: "{date} 汇率" },
+      ko: { heading: "저녁은 좋은 맛에서 시작됩니다", intro: "하루 종일 주방, 바 & 라운지 — 알마티에서 당신의 공간을 선택하세요.", hintLang: "🌐 버튼으로 언제든 언어와 화폐를 변경할 수 있습니다.", changeBranch: "지점 변경", meta1: "하루 종일 주방", meta2: "바 & 라운지", footNote: "가격은 텡게 기준입니다. 다른 통화는 참고용이며 최종 금액은 레스토랑이 확인합니다.", backLang: "← 언어", langLabel: "언어 선택", randomBtn: "뭘 시킬까요?", ratesNote: "{date} 환율" }
     };
 
     var FULL_MENU_DATA = {
@@ -665,8 +1561,8 @@
     };
 
     var cart = {};
-    var FREE_SERVICE_THRESHOLD = 15000;
     var currentTipPercent = 0;
+    var currentGuests = 0;
     var activeUpsell = null;
     var upsellShownForCart = false;
     var pendingUpsellRecommendation = null;
@@ -813,53 +1709,292 @@
       }
     };
 
-    function openLangModal() {
-      document.getElementById('branch-picker-label').style.display = 'none';
-      document.getElementById('branch-picker-list').style.display = 'none';
-      document.getElementById('language-picker-label').style.display = 'block';
-      document.getElementById('language-grid').style.display = 'grid';
+    function setStartStage(stage) {
+      var modal = document.getElementById('lang-modal');
+      modal.setAttribute('data-stage', stage);
+      document.getElementById('stage-lang').hidden = stage !== 'lang';
+      document.getElementById('stage-branch').hidden = stage !== 'branch';
+      if (stage === 'branch') document.getElementById('branch-picker-label').innerText = getBranchPickerText();
+    }
+
+    function showStartModal(stage) {
+      markLangChip();
+      markBranchChip();
+      var target = stage || 'lang';
+      setStartStage(target);
       var modal = document.getElementById('lang-modal');
       modal.style.display = 'flex';
       modal.setAttribute('aria-hidden', 'false');
-      modal.setAttribute('aria-labelledby', 'language-picker-label');
+      modal.setAttribute('aria-labelledby', target === 'branch' ? 'branch-picker-label' : 'language-picker-label');
       focusModal(modal);
     }
 
-    function openBranchPicker() {
-      document.getElementById('branch-picker-label').innerText = getBranchPickerText();
-      document.getElementById('branch-picker-label').style.display = 'block';
-      document.getElementById('branch-picker-list').style.display = 'grid';
-      document.getElementById('lang-modal').setAttribute('aria-labelledby', 'branch-picker-label');
-      document.getElementById('language-picker-label').style.display = 'none';
-      document.getElementById('language-grid').style.display = 'none';
-      document.getElementById('selected-branch-notice').style.display = 'none';
-      var modal = document.getElementById('lang-modal');
-      modal.style.display = 'flex';
-      modal.setAttribute('aria-hidden', 'false');
-      modal.setAttribute('aria-labelledby', 'branch-picker-label');
-      focusModal(modal);
+    function openLangModal() { showStartModal('lang'); }
+
+    function openBranchPicker() { showStartModal('branch'); }
+
+    function showLangStage() {
+      setStartStage('lang');
+      var first = document.querySelector('#language-grid .lang-btn');
+      if (first) first.focus();
     }
 
-    async function chooseBranch(branchId) {
-      var isChangingBranch = Boolean(currentBranchId) && branchId !== currentBranchId;
-      if (branchId === currentBranchId) {
-        document.getElementById('lang-modal').style.display = 'none';
+    function markLangChip() {
+      var chips = document.querySelectorAll('#language-grid .lang-btn');
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].classList.toggle('active', chips[i].getAttribute('data-lang') === currentLang);
+      }
+    }
+
+    function markBranchChip() {
+      var buttons = document.querySelectorAll('#branch-picker-list .start-branch-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.toggle('selected', buttons[i].getAttribute('data-branch-id') === currentBranchId);
+      }
+    }
+
+    function emphasizeLanguageStep() {
+      setStartStage('lang');
+      var label = document.getElementById('language-picker-label');
+      var grid = document.getElementById('language-grid');
+      if (label) label.classList.add('prompt');
+      if (grid) {
+        grid.classList.add('prompt');
+        var first = grid.querySelector('.lang-btn');
+        if (first) first.focus();
+      }
+    }
+
+    var BRANCH_THEME_COLORS = { ozen: '#2dd4bf', golden: '#f6a72c', east: '#e01e84' };
+
+    function applyBranchTheme(branchId) {
+      document.documentElement.setAttribute('data-branch', branchId || '');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && branchId && BRANCH_THEME_COLORS[branchId]) meta.setAttribute('content', BRANCH_THEME_COLORS[branchId]);
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem('ap_lang', currentLang);
+        localStorage.setItem('ap_lang_confirmed', langConfirmed ? '1' : '0');
+        if (currentBranchId) localStorage.setItem('ap_branch', currentBranchId);
+      } catch (e) {}
+    }
+
+    function persistCart() {
+      try {
+        if (!currentBranchId) return;
+        localStorage.setItem('ap_cart_' + currentBranchId, JSON.stringify({ ts: Date.now(), cart: cart, tip: currentTipPercent, guests: currentGuests }));
+      } catch (e) {}
+    }
+
+    function restoreCartForBranch() {
+      try {
+        var raw = localStorage.getItem('ap_cart_' + currentBranchId);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        if (!saved || !saved.ts || (Date.now() - saved.ts) > 6 * 60 * 60 * 1000) {
+          localStorage.removeItem('ap_cart_' + currentBranchId);
+          return;
+        }
+        cart = (saved.cart && typeof saved.cart === 'object') ? saved.cart : {};
+        currentTipPercent = Number(saved.tip) || 0;
+        currentGuests = Number(saved.guests) || 0;
+        var tipButtons = document.querySelectorAll('.tip-btn');
+        for (var i = 0; i < tipButtons.length; i++) {
+          tipButtons[i].classList.toggle('active', Number(tipButtons[i].getAttribute('data-percent')) === currentTipPercent);
+        }
+        markGuestButtons();
+      } catch (e) { cart = {}; }
+    }
+
+    function updateUrl() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (currentBranchId) params.set('branch', currentBranchId); else params.delete('branch');
+        if (langConfirmed) params.set('lang', currentLang); else params.delete('lang');
+        var qs = params.toString();
+        history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      } catch (e) {}
+    }
+
+    function showToast(message, duration) {
+      var el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = String(message || '');
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(function() { el.classList.remove('show'); }, duration || 2800);
+    }
+
+    function clearSearch() {
+      var input = document.getElementById('menu-search');
+      if (!input) return;
+      input.value = '';
+      filterMenu();
+      input.focus();
+    }
+
+    function getStaticTexts() {
+      return STATIC_UI[currentLang] || STATIC_UI.en;
+    }
+
+    function applyStaticTexts() {
+      var s = getStaticTexts();
+      function txt(key) { return s[key] || STATIC_UI.en[key]; }
+      function set(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
+      set('start-title', txt('heading'));
+      set('start-intro', txt('intro'));
+      set('hint-lang', txt('hintLang'));
+      set('stage-back', txt('backLang'));
+      set('chip-branch', txt('changeBranch'));
+      set('language-picker-label', txt('langLabel'));
+      set('random-btn', txt('randomBtn'));
+      set('foot-note', txt('footNote'));
+      var metas = document.querySelectorAll('.start-meta span');
+      if (metas.length >= 2) {
+        metas[0].textContent = txt('meta1');
+        metas[1].textContent = txt('meta2');
+      }
+      var hours = document.getElementById('foot-hours');
+      if (hours) hours.textContent = txt('meta1') + ' · ' + txt('meta2');
+      var note = document.getElementById('currency-note');
+      if (note && !note.hidden) {
+        var ratesTs = null;
+        try {
+          var stored = JSON.parse(localStorage.getItem('ap_rates') || 'null');
+          if (stored && stored.ts) ratesTs = stored.ts;
+        } catch (e) {}
+        var base = CURRENCY_NOTES[currentLang] || CURRENCY_NOTES.en;
+        note.textContent = ratesTs
+          ? base + ' · ' + txt('ratesNote').replace('{date}', formatOrderDate(ratesTs))
+          : base;
+      }
+    }
+
+    var RATE_MAP = { en: 'usd', tr: 'try', uz: 'uzs', de: 'eur', fr: 'eur', es: 'eur', zh: 'cny', ko: 'krw' };
+    var RATES_URL = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/kzt.json';
+
+    function applyRates(rates) {
+      var changed = false;
+      for (var lang in RATE_MAP) {
+        var value = rates[RATE_MAP[lang]];
+        if (CURRENCIES[lang] && typeof value === 'number' && value > 0 && Math.abs(CURRENCIES[lang].rate - value) > 1e-9) {
+          CURRENCIES[lang].rate = value;
+          changed = true;
+        }
+      }
+      return changed;
+    }
+
+    async function refreshCurrencyRates() {
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem('ap_rates') || 'null'); } catch (e) {}
+      if (cached && cached.rates && (Date.now() - cached.ts) < 24 * 60 * 60 * 1000) {
+        applyRates(cached.rates);
         return;
       }
+      try {
+        var resp = await fetch(RATES_URL);
+        var data = await resp.json();
+        var rates = data && data.kzt;
+        if (rates && rates.usd) {
+          var changed = applyRates(rates);
+          try { localStorage.setItem('ap_rates', JSON.stringify({ ts: Date.now(), rates: rates })); } catch (e) {}
+          if (changed && document.getElementById('menu-page').style.display === 'block') renderMenuForCurrentLanguage();
+          return;
+        }
+      } catch (e) {}
+      if (cached && cached.rates) applyRates(cached.rates);
+    }
+
+    var CATEGORY_ICONS = {
+      sunrise: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3v2.5M5.3 7.8l1.7 1.7M18.7 7.8l-1.7 1.7M3 14.5h18M6.5 18.5h11"/><path d="M6.5 14.5a5.5 5.5 0 0 1 11 0"/></svg>',
+      salad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5h16a8 8 0 0 1-16 0z"/><path d="M3 18.5h18"/><path d="M12 11.5c0-3 1.8-5.2 4.8-5.5C16.8 8.9 15 11.5 12 11.5z"/><path d="M12 11.5c-.3-2.2-1.8-3.8-4.2-4.2.2 2.4 1.9 4 4.2 4.2z"/></svg>',
+      soup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 12.5h16a8 8 0 0 1-16 0z"/><path d="M3 18.5h18"/><path d="M9.5 8c0-1.2 1.2-1.6 1.2-2.8S9.5 3.6 9.5 3.6M14 8c0-1.2 1.2-1.6 1.2-2.8S14 3.6 14 3.6"/></svg>',
+      main: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.5"/></svg>',
+      fast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5C4 7 7.6 5 12 5s8 2 8 4.5H4z"/><path d="M4 12.5h16"/><path d="M4.5 15.5h15c0 2.5-3.4 4-7.5 4s-7.5-1.5-7.5-4z"/></svg>',
+      dessert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5l7 4v7L12 20l-7-4.5v-7l7-4z"/><path d="M5 8.5l7 4 7-4M12 12.5V20"/></svg>',
+      coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 9h11v5.5a5 5 0 0 1-10 0V9z"/><path d="M16 10h1.7a2.3 2.3 0 0 1 0 4.6H16"/><path d="M4 20.5h13"/><path d="M8.5 6c0-1 1-1.3 1-2.4M12 6c0-1 1-1.3 1-2.4"/></svg>',
+      tea: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10.5h10V15a5 5 0 0 1-10 0v-4.5z"/><path d="M16 11.5h1.5a2 2 0 0 1 0 4H16"/><path d="M4 20.5h13"/><path d="M11 7.5c-.8-1.4.2-3 2.6-3.9.3 2.7-1 4.2-2.6 3.9z"/></svg>',
+      drink: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5h10l-1.4 12.5a1 1 0 0 1-1 .9H9.4a1 1 0 0 1-1-.9L7 6.5z"/><path d="M7.7 11.5h8.6"/><path d="M14.5 6.5L18 3"/><circle cx="17.5" cy="6" r="1.6"/></svg>',
+      cocktail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14L12 13.5z"/><path d="M12 13.5V19.5"/><path d="M9 19.5h6"/><circle cx="16.3" cy="8.2" r="1.1"/></svg>',
+      wine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 4h8v3.5a4 4 0 0 1-8 0V4z"/><path d="M12 11.5v6"/><path d="M9 19.5h6"/></svg>',
+      beer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h9v10.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9z"/><path d="M15 11h2.2a2 2 0 0 1 0 4H15"/><path d="M6 9c0-2 2-3.5 4.5-3.5S15 7 15 9"/><path d="M9 5.8c.6-.9 1.9-1.2 2.6-2.1"/></svg>',
+      bottle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v3.2l1.8 2.9V19a1.5 1.5 0 0 1-1.5 1.5h-4.6A1.5 1.5 0 0 1 8.2 19V9.1L10 6.2V3z"/><path d="M8.2 13h7.6"/></svg>',
+      'default': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7M5 3v3.5A2 2 0 0 0 7 8.5V10M7 10v11"/><path d="M17 3c-1.6 1.3-2.4 3.2-2.4 5.4 0 1.6.9 2.6 2.4 3.1V21"/></svg>'
+    };
+
+    var CATEGORY_ICON_RULES = [
+      [/сет|комбо/, 'main'],
+      [/завтрак/, 'sunrise'],
+      [/салат/, 'salad'],
+      [/суп|окрошк|борщ|рамен|том ям|солянк/, 'soup'],
+      [/фаст/, 'fast'],
+      [/десерт/, 'dessert'],
+      [/кофе/, 'coffee'],
+      [/чай/, 'tea'],
+      [/лимонад|безалкоголь|напиток/, 'drink'],
+      [/коктейл|аперитив|текила|джин|ром/, 'cocktail'],
+      [/вино|шампан/, 'wine'],
+      [/пив/, 'beer'],
+      [/водка|виски|коньяк|сигарет/, 'bottle'],
+      [/горяч|стейк|кебаб|бешбармак|паста|бургер|пицц|сэндвич|гарнир|закуск/, 'main']
+    ];
+
+    function getCategoryIcon(ruTitle) {
+      var title = String(ruTitle || '').toLowerCase();
+      for (var i = 0; i < CATEGORY_ICON_RULES.length; i++) {
+        if (CATEGORY_ICON_RULES[i][0].test(title)) return CATEGORY_ICONS[CATEGORY_ICON_RULES[i][1]];
+      }
+      return CATEGORY_ICONS['default'];
+    }
+
+    async function chooseBranch(branchId, options) {
+      var opts = options || {};
+      var menuShown = document.getElementById('menu-page').style.display === 'block';
+      var isChangingBranch = Boolean(currentBranchId) && branchId !== currentBranchId;
+
+      if (branchId === currentBranchId) {
+        if (langConfirmed && menuShown) {
+          hideLanguageModal();
+          restoreModalFocus(document.getElementById('menu-page'));
+          return;
+        }
+        markBranchChip();
+        if (!langConfirmed) emphasizeLanguageStep();
+        return;
+      }
+
       if (isChangingBranch && Object.keys(cart).length && !confirm('Смена филиала очистит текущую корзину. Продолжить?')) return;
 
       currentBranchId = branchId;
+      applyBranchTheme(branchId);
+      markBranchChip();
+
       if (isChangingBranch) {
         cart = {};
         currentTipPercent = 0;
         pendingUpsellRecommendation = null;
         upsellShownForCart = false;
+      } else if (opts.restore) {
+        restoreCartForBranch();
       }
+
       FULL_MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
       if (window.BRANCH_MENU_DATA[branchId]) applyFirebaseMenu(window.BRANCH_MENU_DATA[branchId]);
       setMenuStatus('loading');
       loadMenuFromFirebase(branchId);
       updateActiveBranch();
+      persistState();
+      persistCart();
+      updateUrl();
+
+      if (!langConfirmed) {
+        emphasizeLanguageStep();
+        return;
+      }
+
       hideLanguageModal();
       renderMenuForCurrentLanguage();
       document.getElementById('menu-page').focus();
@@ -874,26 +2009,47 @@
       return branch ? branch.name + ' — ' + branch.brand + ' (' + branch.address + ')' : '';
     }
 
+    var ROUTE_LABELS = { ru: 'Маршрут', kk: 'Маршрут', en: 'Route' };
+
     function updateActiveBranch() {
       var branch = BRANCHES[currentBranchId];
       if (!branch) return;
       var location = document.getElementById('active-location');
-      location.innerHTML = '<strong></strong><span></span><em></em>';
-      location.querySelector('strong').textContent = branch.name;
-      location.querySelector('span').textContent = branch.brand;
-      location.querySelector('em').textContent = branch.address;
+      location.innerHTML = '';
+      var nameEl = document.createElement('strong');
+      nameEl.textContent = branch.name;
+      var brandEl = document.createElement('span');
+      brandEl.textContent = branch.brand;
+      var addressEl = document.createElement('em');
+      addressEl.textContent = branch.address;
+      var route = document.createElement('a');
+      route.className = 'route-btn';
+      route.target = '_blank';
+      route.rel = 'noopener noreferrer';
+      route.href = 'https://2gis.kz/almaty/search/' + encodeURIComponent(branch.mapQuery || branch.address);
+      route.textContent = ROUTE_LABELS[currentLang] || ROUTE_LABELS.en;
+      location.appendChild(nameEl);
+      location.appendChild(brandEl);
+      location.appendChild(addressEl);
+      location.appendChild(route);
       document.getElementById('cart-branch-name').textContent = getBranchLabel();
     }
 
     async function setLanguage(lang) {
       currentLang = lang;
+      langConfirmed = true;
+      persistState();
+      markLangChip();
+      applyStaticTexts();
+      updateUrl();
+      var promptLabel = document.getElementById('language-picker-label');
+      var promptGrid = document.getElementById('language-grid');
+      if (promptLabel) promptLabel.classList.remove('prompt');
+      if (promptGrid) promptGrid.classList.remove('prompt');
       if (!currentBranchId) {
-        document.getElementById('language-picker-label').style.display = 'none';
-        document.getElementById('language-grid').style.display = 'none';
-        document.getElementById('branch-picker-label').innerText = getBranchPickerText();
-        document.getElementById('branch-picker-label').style.display = 'block';
-        document.getElementById('branch-picker-list').style.display = 'grid';
-        focusModal(document.getElementById('lang-modal'));
+        setStartStage('branch');
+        var firstBranch = document.querySelector('#branch-picker-list .start-branch-btn');
+        if (firstBranch) firstBranch.focus();
         return;
       }
       await renderMenuForCurrentLanguage();
@@ -903,11 +2059,13 @@
       hideLanguageModal();
       restoreModalFocus();
       document.getElementById('menu-page').style.display = 'block';
+      applyBranchTheme(currentBranchId);
 
       applyTranslations();
       buildMenuGrid('food-grid', FULL_MENU_DATA.food, true);
       buildMenuGrid('bar-grid', FULL_MENU_DATA.bar, false);
       renderCategoryNav(FULL_MENU_DATA.food, true);
+      filterMenu();
       renderCart();
     }
 
@@ -1079,28 +2237,57 @@
       document.getElementById('btn-send-wa').innerText = t.btnWa;
       document.getElementById('btn-close-cart').innerText = t.btnClose;
       document.getElementById('lbl-cart-bar-title').innerText = t.cartBar;
+      document.getElementById('lbl-guests').innerText = t.lblGuests || UI_TRANSLATIONS.en.lblGuests;
+      document.getElementById('reorder-btn').innerText = t.reorderBtn || UI_TRANSLATIONS.en.reorderBtn;
+      var shareBtn = document.getElementById('share-btn');
+      if (shareBtn) shareBtn.setAttribute('aria-label', t.shareLabel || UI_TRANSLATIONS.en.shareLabel);
+      updateReorderBanner();
+      applyStaticTexts();
     }
 
     function buildMenuGrid(containerId, categories, isFoodTab) {
       var container = document.getElementById(containerId);
       container.innerHTML = '';
-      
+
       categories.forEach(function(cat, categoryIndex) {
-        var catDiv = document.createElement('div');
+        var catDiv = document.createElement('section');
         var categoryName = (cat.titles.ru || '').toLowerCase();
         var categoryType = categoryName.indexOf('сет') !== -1 ? ' featured-category' : (isFoodTab ? ' food-category' : ' bar-category');
         catDiv.className = 'category' + categoryType;
         catDiv.id = (isFoodTab ? 'food' : 'bar') + '-category-' + categoryIndex;
-        
+        catDiv.style.setProperty('--i', Math.min(categoryIndex, 8));
+
+        var head = document.createElement('div');
+        head.className = 'category-head';
+
+        var iconBox = document.createElement('span');
+        iconBox.className = 'cat-icon';
+        iconBox.setAttribute('aria-hidden', 'true');
+        iconBox.innerHTML = getCategoryIcon(cat.titles.ru || '');
+
         var catTitle = document.createElement('h3');
         catTitle.className = 'category-title';
         catTitle.appendChild(document.createTextNode(cat.titles[currentLang] || cat.titles.ru || cat.titles.en));
-        catDiv.appendChild(catTitle);
+
+        var count = document.createElement('span');
+        count.className = 'category-count';
+        count.textContent = String(cat.items.length);
+        count.setAttribute('aria-hidden', 'true');
+
+        head.appendChild(iconBox);
+        head.appendChild(catTitle);
+        head.appendChild(count);
+        catDiv.appendChild(head);
+
+        var list = document.createElement('div');
+        list.className = 'category-list';
 
         cat.items.forEach(function(item) {
           var displayName = getLocalizedName(item);
           var itemDiv = document.createElement('div');
           itemDiv.className = 'menu-item';
+          itemDiv.dataset.search = [displayName, item.ru, item.kk, item.en].filter(Boolean).join(' ').toLowerCase();
+
           if (item.image) {
             var thumb = document.createElement('img');
             thumb.className = 'item-thumb';
@@ -1109,28 +2296,39 @@
             thumb.onerror = function() { thumb.style.display = 'none'; };
             itemDiv.appendChild(thumb);
           }
+
           var names = document.createElement('div');
           names.className = 'item-names';
           var name = document.createElement('span');
           name.className = 'name-main';
           name.textContent = displayName;
           names.appendChild(name);
+
+          var dots = document.createElement('span');
+          dots.className = 'item-dots';
+          dots.setAttribute('aria-hidden', 'true');
+
           var price = document.createElement('span');
           price.className = 'item-price';
           price.textContent = formatCurrency(item.price);
+
           var addButton = document.createElement('button');
           addButton.className = 'add-cart-btn';
+          addButton.type = 'button';
           addButton.textContent = '+';
           addButton.setAttribute('aria-label', (currentLang === 'ru' ? 'Добавить ' : currentLang === 'kk' ? 'Қосу: ' : 'Add ') + displayName);
           addButton.addEventListener('click', function() {
             addToCart(displayName, item.price, isFoodTab, getSmartRecommendation(item, isFoodTab), item.ru || item.en, item);
           });
+
           itemDiv.appendChild(names);
+          itemDiv.appendChild(dots);
           itemDiv.appendChild(price);
           itemDiv.appendChild(addButton);
-          catDiv.appendChild(itemDiv);
+          list.appendChild(itemDiv);
         });
 
+        catDiv.appendChild(list);
         container.appendChild(catDiv);
       });
     }
@@ -1142,12 +2340,24 @@
         var button = document.createElement('button');
         button.className = 'category-nav-btn' + (categoryIndex === 0 ? ' active' : '');
         button.type = 'button';
-          button.appendChild(document.createTextNode(cat.titles[currentLang] || cat.titles.ru || cat.titles.en));
+
+        var label = document.createElement('span');
+        label.className = 'nav-label';
+        label.appendChild(document.createTextNode(cat.titles[currentLang] || cat.titles.ru || cat.titles.en));
+
+        var count = document.createElement('span');
+        count.className = 'nav-count';
+        count.textContent = String(cat.items.length);
+        count.setAttribute('aria-hidden', 'true');
+
+        button.appendChild(label);
+        button.appendChild(count);
         button.addEventListener('click', function() {
           var buttons = nav.querySelectorAll('.category-nav-btn');
           for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
           button.classList.add('active');
-          document.getElementById((isFoodTab ? 'food' : 'bar') + '-category-' + categoryIndex).scrollIntoView({ behavior: 'smooth', block: 'start' });
+          var target = document.getElementById((isFoodTab ? 'food' : 'bar') + '-category-' + categoryIndex);
+          if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         nav.appendChild(button);
       });
@@ -1224,7 +2434,7 @@
       var modal = document.getElementById('upsell-modal');
       modal.style.display = 'flex';
       modal.setAttribute('aria-hidden', 'false');
-      focusModal(modal, document.getElementById('btn-close-cart'));
+      focusModal(modal, document.getElementById('menu-page'));
     }
 
     function changeQty(cartKey, delta) {
@@ -1287,26 +2497,12 @@
         container.appendChild(row);
       }
 
-      var isServiceFree = rawTotal >= FREE_SERVICE_THRESHOLD;
-      var serviceAmount = isServiceFree ? 0 : rawTotal * 0.10;
+      var serviceAmount = rawTotal * 0.10;
       var tipAmount = rawTotal * (currentTipPercent / 100);
       var finalTotal = rawTotal + serviceAmount + tipAmount;
 
-      var percent = Math.min((rawTotal / FREE_SERVICE_THRESHOLD) * 100, 100);
-      document.getElementById('progress-bar').style.width = percent + '%';
-      
-      var pText = document.getElementById('progress-text');
-      if (isServiceFree) {
-        pText.innerText = t.progFree;
-        pText.style.color = "var(--success-green)";
-      } else {
-        var diff = FREE_SERVICE_THRESHOLD - rawTotal;
-        pText.innerText = t.progGoal.replace('{diff}', formatCurrency(diff));
-        pText.style.color = "var(--text-muted)";
-      }
-
       document.getElementById('sum-items').innerText = formatCurrency(rawTotal);
-      document.getElementById('sum-service').innerText = isServiceFree ? t.serviceFreeLabel : formatCurrency(serviceAmount);
+      document.getElementById('sum-service').innerText = formatCurrency(serviceAmount);
       
       var tipsRow = document.getElementById('row-tips');
       if (currentTipPercent > 0) {
@@ -1318,7 +2514,7 @@
 
       var cartBar = document.getElementById('cart-bar');
       if (totalQty > 0) {
-        cartBar.style.display = 'block';
+        cartBar.style.display = 'flex';
         document.getElementById('cart-btn-qty').innerText = totalQty;
         document.getElementById('cart-btn-total').innerText = formatCurrency(finalTotal);
         document.getElementById('cart-total-text').innerText = t.toPay + ' ' + formatCurrency(finalTotal);
@@ -1326,6 +2522,8 @@
         cartBar.style.display = 'none';
         toggleCartModal(false);
       }
+      persistCart();
+      updateReorderBanner();
     }
 
     function toggleCartModal(show) {
@@ -1335,9 +2533,9 @@
       modal.setAttribute('aria-hidden', show ? 'false' : 'true');
       if (show) {
         focusModal(modal, returnTarget);
-        showPendingUpsell();
       } else {
         restoreModalFocus(document.getElementById('menu-page'));
+        showPendingUpsell();
       }
     }
 
@@ -1347,19 +2545,19 @@
       var name = document.getElementById('cust-name').value.trim() || 'Guest';
       
       if (Object.keys(cart).length === 0) {
-        alert(t.emptyCart);
+        showToast(t.emptyCart);
         return;
       }
 
       if (!branch) {
-        alert(t.selectBranch);
+        showToast(t.selectBranch);
         return;
       }
 
       var tableInput = document.getElementById('cust-table');
       var table = tableInput.value.trim();
       if (!table) {
-        alert(TABLE_REQUIRED_MESSAGES[currentLang] || TABLE_REQUIRED_MESSAGES.en);
+        showToast(TABLE_REQUIRED_MESSAGES[currentLang] || TABLE_REQUIRED_MESSAGES.en);
         tableInput.focus();
         return;
       }
@@ -1368,8 +2566,9 @@
       var text = t.waHeader + "\n";
       text += t.waBranch + ": " + branch + "\n";
       text += t.waName + ": " + name + "\n";
-      text += t.waTable + ": " + table + "\n\n";
-      text += t.waOrder + ":\n";
+      text += t.waTable + ": " + table + "\n";
+      if (currentGuests) text += t.waGuests + ": " + currentGuests + "\n";
+      text += "\n" + t.waOrder + ":\n";
       if (currentLang !== 'ru' && currentLang !== 'kk') text += (CURRENCY_NOTES[currentLang] || CURRENCY_NOTES.en) + "\n";
 
       for (var cartKey in cart) {
@@ -1380,13 +2579,12 @@
         text += "- " + itemName + " x" + cartItem.qty + " — " + formatCurrency(sum) + "\n";
       }
 
-      var isServiceFree = rawTotal >= FREE_SERVICE_THRESHOLD;
-      var serviceAmount = isServiceFree ? 0 : rawTotal * 0.10;
+      var serviceAmount = rawTotal * 0.10;
       var tipAmount = rawTotal * (currentTipPercent / 100);
       var finalTotal = rawTotal + serviceAmount + tipAmount;
 
       text += "\n" + t.sumDishes + " " + formatCurrency(rawTotal);
-      text += "\n" + t.sumService + " " + (isServiceFree ? t.serviceFreeLabel : formatCurrency(serviceAmount));
+      text += "\n" + t.sumService + " " + formatCurrency(serviceAmount);
       if (currentTipPercent > 0) {
         text += "\n" + t.sumTips + " (" + currentTipPercent + "%): " + formatCurrency(tipAmount);
       }
@@ -1396,8 +2594,9 @@
       text += UI_TRANSLATIONS.ru.waHeader + "\n";
       text += UI_TRANSLATIONS.ru.waBranch + ": " + branch + "\n";
       text += UI_TRANSLATIONS.ru.waName + ": " + name + "\n";
-      text += UI_TRANSLATIONS.ru.waTable + ": " + table + "\n\n";
-      text += UI_TRANSLATIONS.ru.waOrder + ":\n";
+      text += UI_TRANSLATIONS.ru.waTable + ": " + table + "\n";
+      if (currentGuests) text += UI_TRANSLATIONS.ru.waGuests + ": " + currentGuests + "\n";
+      text += "\n" + UI_TRANSLATIONS.ru.waOrder + ":\n";
 
       for (var russianCartKey in cart) {
         var russianCartItem = cart[russianCartKey];
@@ -1407,18 +2606,136 @@
       }
 
       text += "\n" + UI_TRANSLATIONS.ru.sumDishes + " " + formatCurrencyForLanguage(rawTotal, 'ru');
-      text += "\n" + UI_TRANSLATIONS.ru.sumService + " " + (isServiceFree ? UI_TRANSLATIONS.ru.serviceFreeLabel : formatCurrencyForLanguage(serviceAmount, 'ru'));
+      text += "\n" + UI_TRANSLATIONS.ru.sumService + " " + formatCurrencyForLanguage(serviceAmount, 'ru');
       if (currentTipPercent > 0) {
         text += "\n" + UI_TRANSLATIONS.ru.sumTips + " (" + currentTipPercent + "%): " + formatCurrencyForLanguage(tipAmount, 'ru');
       }
       text += "\n\n" + UI_TRANSLATIONS.ru.toPay + " " + formatCurrencyForLanguage(finalTotal, 'ru');
+
+      try {
+        localStorage.setItem('ap_lastorder_' + currentBranchId, JSON.stringify({ ts: Date.now(), cart: JSON.parse(JSON.stringify(cart)), tip: currentTipPercent, guests: currentGuests }));
+        localStorage.setItem('ap_table', table);
+      } catch (e) {}
 
       var phone = "77018929830";
       var waUrl = "https://api.whatsapp.com/send?phone=" + phone + "&text=" + encodeURIComponent(text);
       window.location.href = waUrl;
     }
 
+    function setGuests(count, btn) {
+      currentGuests = count;
+      markGuestButtons();
+      persistCart();
+    }
+
+    function markGuestButtons() {
+      var buttons = document.querySelectorAll('.guest-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.toggle('active', Number(buttons[i].getAttribute('data-guests')) === currentGuests);
+      }
+    }
+
+    function getLastOrder() {
+      try {
+        var raw = localStorage.getItem('ap_lastorder_' + currentBranchId);
+        if (!raw) return null;
+        var saved = JSON.parse(raw);
+        if (!saved || !saved.ts || (Date.now() - saved.ts) > 30 * 24 * 60 * 60 * 1000) {
+          localStorage.removeItem('ap_lastorder_' + currentBranchId);
+          return null;
+        }
+        if (!saved.cart || !Object.keys(saved.cart).length) return null;
+        return saved;
+      } catch (e) { return null; }
+    }
+
+    function formatOrderDate(ts) {
+      var d = new Date(ts);
+      var day = ('0' + d.getDate()).slice(-2);
+      var month = ('0' + (d.getMonth() + 1)).slice(-2);
+      return day + '.' + month;
+    }
+
+    function updateReorderBanner() {
+      var banner = document.getElementById('reorder-banner');
+      if (!banner) return;
+      var last = currentBranchId ? getLastOrder() : null;
+      var totalQty = 0;
+      for (var k in cart) totalQty += cart[k].qty;
+      if (!last || totalQty > 0) { banner.hidden = true; return; }
+      var count = 0;
+      for (var k2 in last.cart) count += last.cart[k2].qty;
+      var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
+      var template = t.reorderText || UI_TRANSLATIONS.en.reorderText;
+      document.getElementById('reorder-text').textContent = template.replace('{date}', formatOrderDate(last.ts)).replace('{count}', count);
+      banner.hidden = false;
+    }
+
+    function repeatLastOrder() {
+      var last = getLastOrder();
+      if (!last) return;
+      cart = JSON.parse(JSON.stringify(last.cart));
+      currentTipPercent = Number(last.tip) || 0;
+      currentGuests = Number(last.guests) || 0;
+      markGuestButtons();
+      var tipButtons = document.querySelectorAll('.tip-btn');
+      for (var i = 0; i < tipButtons.length; i++) {
+        tipButtons[i].classList.toggle('active', Number(tipButtons[i].getAttribute('data-percent')) === currentTipPercent);
+      }
+      renderCart();
+      var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
+      showToast(t.reorderDone || UI_TRANSLATIONS.en.reorderDone);
+    }
+
+    function shareMenu() {
+      var shareData = { title: "Al'Ponte — Menu & Lounge", text: "Меню Al'Ponte, Алматы", url: window.location.href };
+      if (navigator.share) {
+        navigator.share(shareData).catch(function() {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
+          showToast(t.linkCopied || UI_TRANSLATIONS.en.linkCopied);
+        }).catch(function() {});
+        return;
+      }
+      showToast(window.location.href, 4000);
+    }
+
+    function pickRandomDish() {
+      var searchInput = document.getElementById('menu-search');
+      if (searchInput && searchInput.value) {
+        searchInput.value = '';
+        filterMenu();
+      }
+      var scope = currentTab === 'bar' ? document.getElementById('bar-grid') : document.getElementById('food-grid');
+      var candidates = [];
+      if (scope) {
+        candidates = Array.prototype.filter.call(scope.querySelectorAll('.menu-item'), function(el) {
+          var tab = el.closest ? el.closest('.tab-content') : null;
+          return el.style.display !== 'none' && (!tab || tab.style.display !== 'none');
+        });
+      }
+      if (!candidates.length) {
+        showToast((UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru).noResults);
+        return;
+      }
+      var pick = candidates[Math.floor(Math.random() * candidates.length)];
+      pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      pick.classList.remove('item-highlight');
+      void pick.offsetWidth;
+      pick.classList.add('item-highlight');
+      setTimeout(function() { pick.classList.remove('item-highlight'); }, 2300);
+      var name = pick.querySelector('.name-main');
+      var price = pick.querySelector('.item-price');
+      if (name) {
+        showToast('🎲 ' + name.textContent.trim() + (price ? ' — ' + price.textContent.trim() : ''));
+      }
+    }
+
     function switchTab(btn, tabName) {
+      currentTab = tabName;
       var tabBtns = document.querySelectorAll('.tab-btn');
       for (var i = 0; i < tabBtns.length; i++) tabBtns[i].classList.remove('active');
       btn.classList.add('active');
@@ -1427,14 +2744,48 @@
       document.getElementById('tab-food').style.display = tabName === 'food' ? 'block' : 'none';
       document.getElementById('tab-bar').style.display = tabName === 'bar' ? 'block' : 'none';
       renderCategoryNav(tabName === 'food' ? FULL_MENU_DATA.food : FULL_MENU_DATA.bar, tabName === 'food');
+      filterMenu();
     }
 
     function filterMenu() {
-      var query = document.getElementById('menu-search').value.toLowerCase();
-      var menuItems = document.querySelectorAll('.menu-item');
-      for (var i = 0; i < menuItems.length; i++) {
-        var text = menuItems[i].innerText.toLowerCase();
-        menuItems[i].style.display = text.indexOf(query) !== -1 ? 'flex' : 'none';
+      var input = document.getElementById('menu-search');
+      var query = input.value.trim().toLowerCase();
+      var wrap = input.closest('.search-wrap');
+      if (wrap) wrap.classList.toggle('has-text', Boolean(query));
+
+      var activeGridId = currentTab === 'food' ? 'food-grid' : 'bar-grid';
+      var activeVisible = 0;
+
+      ['food-grid', 'bar-grid'].forEach(function(gridId) {
+        var grid = document.getElementById(gridId);
+        if (!grid) return;
+        var categories = grid.querySelectorAll('.category');
+        for (var c = 0; c < categories.length; c++) {
+          var catDiv = categories[c];
+          var items = catDiv.querySelectorAll('.menu-item');
+          var shown = 0;
+          for (var i = 0; i < items.length; i++) {
+            var haystack = items[i].dataset.search || items[i].textContent.toLowerCase();
+            var match = !query || haystack.indexOf(query) !== -1;
+            items[i].style.display = match ? '' : 'none';
+            if (match) shown++;
+          }
+          catDiv.style.display = shown ? '' : 'none';
+          if (gridId === activeGridId) activeVisible += shown;
+        }
+      });
+
+      var nav = document.getElementById('category-nav');
+      if (nav) nav.style.display = query ? 'none' : '';
+
+      var noResults = document.getElementById('no-results');
+      if (noResults) {
+        var show = Boolean(query) && activeVisible === 0;
+        noResults.hidden = !show;
+        if (show) {
+          var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
+          document.getElementById('no-results-text').textContent = t.noResults || UI_TRANSLATIONS.en.noResults;
+        }
       }
     }
 
@@ -1450,7 +2801,7 @@
       if (event.key === 'Escape') {
         if (activeModal === upsell) closeUpsell();
         else if (activeModal === cartModal) toggleCartModal(false);
-        else if (currentBranchId) {
+        else if (currentBranchId && document.getElementById('menu-page').style.display === 'block') {
           hideLanguageModal();
           restoreModalFocus(document.getElementById('menu-page'));
         }
@@ -1472,7 +2823,65 @@
       }
     });
 
-    document.querySelector('#lang-modal .lang-btn').focus();
+    (async function initSite() {
+      var params = new URLSearchParams(window.location.search);
+      var savedLang = null;
+      var savedBranch = null;
+      try {
+        savedLang = localStorage.getItem('ap_lang');
+        savedBranch = localStorage.getItem('ap_branch');
+        langConfirmed = localStorage.getItem('ap_lang_confirmed') !== '0' && Boolean(savedLang);
+      } catch (e) {}
+
+      var urlLang = params.get('lang');
+      var urlBranch = params.get('branch');
+      if (urlLang && CURRENCIES[urlLang]) {
+        currentLang = urlLang;
+        langConfirmed = true;
+      } else if (savedLang && CURRENCIES[savedLang]) {
+        currentLang = savedLang;
+      }
+
+      try {
+        await Promise.race([
+          refreshCurrencyRates(),
+          new Promise(function(resolve) { setTimeout(resolve, 2500); })
+        ]);
+      } catch (e) {}
+
+      applyStaticTexts();
+      markLangChip();
+
+      try {
+        var savedTable = localStorage.getItem('ap_table');
+        if (savedTable) document.getElementById('cust-table').value = savedTable;
+      } catch (e) {}
+
+      var branchId = '';
+      if (urlBranch && BRANCHES[urlBranch]) branchId = urlBranch;
+      else if (savedBranch && BRANCHES[savedBranch]) branchId = savedBranch;
+
+      if (branchId) {
+        chooseBranch(branchId, { restore: true });
+        return;
+      }
+
+      if (langConfirmed) {
+        setStartStage('branch');
+        var modal = document.getElementById('lang-modal');
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+        var firstBranch = document.querySelector('#branch-picker-list .start-branch-btn');
+        if (firstBranch) firstBranch.focus();
+      } else {
+        setStartStage('lang');
+        var modalLang = document.getElementById('lang-modal');
+        modalLang.style.display = 'flex';
+        modalLang.setAttribute('aria-hidden', 'false');
+        var firstLang = document.querySelector('#language-grid .lang-btn');
+        if (firstLang) firstLang.focus();
+      }
+    })();
 
   </script>
 </body>

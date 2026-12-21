@@ -1,0 +1,16 @@
+{
+  "name": "Al'Ponte — Menu & Lounge",
+  "short_name": "Al'Ponte",
+  "description": "Меню ресторана Al'Ponte: кухня весь день, бар и lounge. Алматы.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0a10",
+  "theme_color": "#e01e84",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
