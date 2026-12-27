@@ -1292,8 +1292,118 @@
   </button>
 
   <!-- Decorative SVG order story: no photos, no pointer interception. -->
-  <div class="order-story" id="order-story" aria-hidden="true">
-    <div class="order-story-card">
+  <div class="kitchen-world order-story" id="order-story" aria-hidden="true">
+    <div class="kitchen-world-card">
+      <svg class="kitchen-ambient" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <g class="ambient-back-wall" stroke="rgba(255,255,255,0.10)" stroke-width="2">
+          <path d="M0 610H1200"/>
+          <path d="M70 180H590M70 300H590"/>
+          <path d="M80 610V760M580 610V760M800 610V760M1140 610V760" opacity=".45"/>
+          <path d="M80 680H580M800 680H1140" opacity=".35"/>
+        </g>
+
+        <g class="ambient-lamps">
+          <path d="M190 0v110M540 0v90" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+          <path d="M150 110h80l-18 35h-44Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M500 90h80l-18 35h-44Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <circle class="ambient-lamp-glow" cx="190" cy="155" r="62" fill="var(--glow1)"/>
+          <circle class="ambient-lamp-glow" cx="540" cy="135" r="62" fill="var(--glow2)"/>
+        </g>
+
+        <g class="ambient-shelves">
+          <path d="M90 220h420M90 340h420" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-linecap="round"/>
+          <g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" opacity=".7">
+            <path d="M125 185h34v35h-34zM185 178h28v42h-28zM245 190h40v30h-40z"/>
+            <path d="M330 180h30v40h-30zM390 188h46v32h-46zM465 178h28v42h-28z"/>
+            <circle cx="145" cy="305" r="25"/><circle cx="225" cy="305" r="25"/><circle cx="305" cy="305" r="25"/>
+            <path d="M385 280h38v50h-38zM455 290h55v40h-55z"/>
+          </g>
+        </g>
+
+        <g transform="translate(300 350)">
+          <g class="ambient-chef-motion">
+            <g class="ambient-chef">
+              <circle cx="0" cy="0" r="30" fill="#f6f1e8"/>
+              <path d="M-40 -5c5-30 45-30 50 0-15-8-35-8-50 0Z" fill="#f6f1e8" stroke="var(--accent)" stroke-width="2"/>
+              <rect x="-30" y="28" width="60" height="100" rx="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+              <path d="M-25 48h50l8 70h-66Z" fill="var(--accent)" opacity=".65"/>
+              <path class="ambient-chef-arm" d="M-28 48l-55 45M28 48l55 35" stroke="#f6f1e8" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-10" cy="2" r="2" fill="#26202b"/><circle cx="10" cy="2" r="2" fill="#26202b"/>
+            </g>
+          </g>
+        </g>
+
+        <g class="ambient-pots">
+          <g transform="translate(130 500)">
+            <path d="M0 20h80l-10 55H10Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/>
+            <path d="M-8 20h96M15 5h50" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+            <path class="ambient-steam" d="M25 0c-12-18 12-25 0-45M50 0c-12-18 12-25 0-45" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+          </g>
+          <g transform="translate(480 500)">
+            <path d="M0 20h80l-10 55H10Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/>
+            <path d="M-8 20h96M15 5h50" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+            <path class="ambient-steam" d="M25 0c-12-18 12-25 0-45M50 0c-12-18 12-25 0-45" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+          </g>
+        </g>
+
+        <g class="ambient-kitchen-counter">
+          <rect x="50" y="565" width="600" height="34" rx="8" fill="#24202b" stroke="var(--accent)" stroke-width="2"/>
+          <rect x="70" y="599" width="560" height="150" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          <path d="M150 600v150M250 600v150M350 600v150M450 600v150M550 600v150" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+        </g>
+
+        <g transform="translate(520 450)">
+          <g class="ambient-kitchen-order">
+            <rect width="62" height="42" rx="7" fill="#f6f1e8" stroke="var(--accent)" stroke-width="2"/>
+            <path d="M11 13h40M11 25h28" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <g class="ambient-admin" transform="translate(900 350)">
+          <circle cx="0" cy="0" r="30" fill="#f6f1e8"/>
+          <path d="M-40 -5c5-30 45-30 50 0-15-8-35-8-50 0Z" fill="#302936"/>
+          <rect x="-30" y="28" width="60" height="105" rx="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <path class="ambient-admin-arm" d="M-28 48l-55 45M28 48l55 35" stroke="#f6f1e8" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="-10" cy="2" r="2" fill="#26202b"/><circle cx="10" cy="2" r="2" fill="#26202b"/>
+        </g>
+
+        <g class="ambient-reception" transform="translate(800 540)">
+          <rect width="340" height="42" rx="9" fill="#24202b" stroke="var(--accent)" stroke-width="2"/>
+          <rect x="80" y="-78" width="100" height="66" rx="7" fill="#17151e" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M95-60h70M95-45h45" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+          <path d="M70 0h200" stroke="rgba(255,255,255,0.16)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <g class="ambient-clock" transform="translate(1060 150)">
+          <circle r="48" fill="rgba(255,255,255,0.035)" stroke="var(--accent)" stroke-width="3"/>
+          <path class="ambient-clock-hand" d="M0 0V-30" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M0 0H22" stroke="#f6f1e8" stroke-width="3" stroke-linecap="round"/>
+          <circle r="4" fill="var(--accent)"/>
+        </g>
+
+        <g transform="translate(680 420)">
+          <g class="ambient-courier-motion">
+            <g class="ambient-courier">
+              <circle cx="0" cy="0" r="22" fill="#f6f1e8"/>
+              <path d="M-22-5c4-25 38-25 44 0-13-7-31-7-44 0Z" fill="#302936"/>
+              <rect x="-22" y="25" width="44" height="65" rx="15" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+              <path d="M-15 88l-8 42M15 88l8 42" stroke="#f6f1e8" stroke-width="8" stroke-linecap="round"/>
+              <path d="M-20 40l-35 30M20 40l35 25" stroke="#f6f1e8" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="-7" cy="2" r="2" fill="#26202b"/><circle cx="7" cy="2" r="2" fill="#26202b"/>
+            </g>
+          </g>
+        </g>
+
+        <g class="ambient-plants" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".55">
+          <path d="M1130 560v-80M1130 510c-35-5-40-35-40-35 30 0 40 35 40 35ZM1130 490c35-5 40-35 40-35-30 0-40 35-40 35Z"/>
+          <path d="M1090 560h80l-12 70h-56Z" fill="var(--accent-soft)"/>
+        </g>
+
+        <circle class="ambient-star" cx="710" cy="150" r="4" fill="var(--accent)"/>
+        <circle class="ambient-star" cx="770" cy="240" r="3" fill="var(--accent)"/>
+        <circle class="ambient-star" cx="90" cy="420" r="3" fill="var(--accent)"/>
+      </svg>
+
       <svg class="order-story-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <ellipse class="story-floor-shadow" cx="180" cy="134" rx="142" ry="7" fill="rgba(255,255,255,0.06)"/>
         <path class="story-floor-line" d="M18 132H342" stroke="rgba(255,255,255,0.12)" stroke-linecap="round"/>
@@ -1919,18 +2029,16 @@
       var story = document.getElementById('order-story');
       if (!story) return 0;
       if (orderStoryReducedMotion()) {
-        story.classList.remove('is-visible');
+        story.removeAttribute('data-mode');
         return 0;
       }
-      var duration = mode === 'send' ? 3600 : 1900;
+      var duration = mode === 'send' || mode === 'add' ? 4200 : 2200;
       if (orderStoryTimer !== null) window.clearTimeout(orderStoryTimer);
-      story.classList.remove('is-visible');
       story.removeAttribute('data-mode');
       void story.offsetWidth;
       story.setAttribute('data-mode', mode);
-      story.classList.add('is-visible');
       orderStoryTimer = window.setTimeout(function() {
-        story.classList.remove('is-visible');
+        story.removeAttribute('data-mode');
         orderStoryTimer = null;
       }, duration);
       return duration;
@@ -2957,6 +3065,12 @@
     });
 
     (async function initSite() {
+      var kitchenWorld = document.getElementById('order-story');
+      var menuPage = document.getElementById('menu-page');
+      if (kitchenWorld && menuPage && kitchenWorld.parentNode !== menuPage) {
+        menuPage.insertBefore(kitchenWorld, menuPage.firstChild);
+      }
+
       var params = new URLSearchParams(window.location.search);
       var savedLang = null;
       var savedBranch = null;

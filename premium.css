@@ -1574,7 +1574,7 @@ button {
 
 @keyframes storyDeliverWalk {
   0% { transform: translateX(0); }
-  60%, 100% { transform: translateX(145px); }
+  60%, 100% { transform: translateX(190px); }
 }
 
 @keyframes storyDishCollect {
@@ -1648,6 +1648,239 @@ button {
     right: 10px;
     bottom: calc(78px + env(safe-area-inset-bottom, 0px));
     width: min(300px, calc(100vw - 20px));
+  }
+}
+
+/* ---------- Persistent kitchen world behind the menu ---------- */
+#menu-page {
+  isolation: isolate;
+}
+
+#menu-page > :not(.kitchen-world) {
+  position: relative;
+  z-index: 1;
+}
+
+#menu-page > .category-nav {
+  position: sticky;
+  z-index: 60;
+}
+
+#menu-page > .kitchen-world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: auto;
+  height: 100vh;
+  opacity: 1;
+  pointer-events: none;
+  transform: none;
+  overflow: hidden;
+}
+
+.kitchen-world-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.kitchen-ambient {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
+}
+
+#menu-page > .kitchen-world .order-story-svg {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: block;
+  width: min(900px, 100%);
+  height: auto;
+  max-height: 45vh;
+  opacity: 0.78;
+  transform: translateX(-50%);
+}
+
+.ambient-lamp-glow,
+.ambient-steam,
+.ambient-chef-arm,
+.ambient-admin-arm,
+.ambient-clock-hand,
+.ambient-courier-motion,
+.ambient-star,
+.ambient-chef-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ambient-kitchen-order {
+  opacity: 0;
+}
+
+.ambient-chef-motion {
+  opacity: 1;
+}
+
+.ambient-lamp-glow {
+  animation: ambientLamp 4s ease-in-out infinite;
+}
+
+.ambient-steam {
+  animation: ambientSteam 3.2s ease-in-out infinite;
+}
+
+.ambient-pots > g:nth-child(2) .ambient-steam {
+  animation-delay: 1.4s;
+}
+
+.ambient-chef-arm {
+  animation: ambientChefStir 2.8s ease-in-out infinite;
+}
+
+.ambient-admin-arm {
+  animation: ambientAdminType 1.1s ease-in-out infinite;
+}
+
+.ambient-clock-hand {
+  transform-origin: bottom center;
+  animation: ambientClock 24s linear infinite;
+}
+
+.ambient-courier-motion {
+  animation: ambientCourierWalk 14s ease-in-out infinite;
+}
+
+.ambient-star {
+  animation: ambientStar 3.4s ease-in-out infinite;
+}
+
+.ambient-star:nth-of-type(2) {
+  animation-delay: 1.1s;
+}
+
+/* The ambient world stays alive; these are only event overlays. */
+#order-story[data-mode="add"] .story-person-motion {
+  animation: storyCollectDeliver 3.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#order-story[data-mode="add"] .story-admin-props {
+  animation: storyAdminIn 0.45s 1.45s ease both;
+}
+
+#order-story[data-mode="add"] .story-package-motion {
+  animation: storyPackageToAdmin 2.1s 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#order-story[data-mode="add"] .story-admin-arm {
+  animation: storyType 0.38s 1.6s ease-in-out infinite;
+}
+
+#order-story[data-mode="add"] .story-message-dots {
+  animation: storyDotsHide 0.25s 3.15s ease both;
+}
+
+#order-story[data-mode="add"] .story-message-dots circle {
+  animation: storyDotBounce 0.6s 1.6s ease-in-out infinite;
+}
+
+#order-story[data-mode="add"] .story-message-check {
+  animation: storyCheckIn 0.35s 3.25s ease both;
+}
+
+#order-story[data-mode="add"] .ambient-chef-motion,
+#order-story[data-mode="send"] .ambient-chef-motion {
+  animation: ambientChefReact 0.7s 3.1s ease both;
+}
+
+#order-story[data-mode="add"] .ambient-kitchen-order,
+#order-story[data-mode="send"] .ambient-kitchen-order {
+  animation: ambientOrderArrive 0.6s 3.25s ease both;
+}
+
+#order-story[data-mode="remove"] .ambient-kitchen-order {
+  animation: ambientOrderRemove 0.6s ease both;
+}
+
+@keyframes ambientLamp {
+  0%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+
+@keyframes ambientSteam {
+  0% { opacity: 0; transform: translateY(8px) scale(0.9); }
+  35% { opacity: 0.55; }
+  100% { opacity: 0; transform: translateY(-24px) scale(1.15); }
+}
+
+@keyframes ambientChefStir {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
+}
+
+@keyframes ambientAdminType {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes ambientClock {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ambientCourierWalk {
+  0%, 100% { transform: translateX(0); }
+  42%, 58% { transform: translateX(180px); }
+}
+
+@keyframes ambientStar {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.8; transform: scale(1.4); }
+}
+
+@keyframes storyCollectDeliver {
+  0% { transform: translateX(0); }
+  28%, 48% { transform: translateX(145px); }
+  100% { transform: translateX(190px); }
+}
+
+@keyframes storyPackageToAdmin {
+  0% { opacity: 0; transform: translate(80px, -20px) scale(0.7); }
+  15% { opacity: 1; }
+  70% { opacity: 1; transform: translate(115px, -28px) scale(0.75); }
+  100% { opacity: 0; transform: translate(125px, -32px) scale(0.5); }
+}
+
+@keyframes ambientChefReact {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  45% { opacity: 1; transform: translateY(-9px); }
+}
+
+@keyframes ambientOrderArrive {
+  from { opacity: 0; transform: translateY(12px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ambientOrderRemove {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-12px) scale(0.8); }
+}
+
+@media (max-width: 420px) {
+  .kitchen-ambient {
+    opacity: 0.34;
+  }
+
+  #menu-page > .kitchen-world .order-story-svg {
+    width: 100%;
+    max-height: 34vh;
   }
 }
 
