@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Al'Ponte — Menu & Lounge</title>
   <meta name="description" content="Меню ресторана Al'Ponte в Алматы: кухня весь день, бар и lounge. Выберите филиал и язык, оформите заказ через WhatsApp.">
-  <meta name="theme-color" content="#e01e84">
+  <meta name="theme-color" content="#d9b77c">
   <meta property="og:title" content="Al'Ponte — Menu & Lounge">
   <meta property="og:description" content="Меню, бар и настроение Al'Ponte. Алматы: Ozen Palace, Golden Palace, East Palace.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0a10'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='bold' fill='%23e01e84' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1064,6 +1064,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="premium.css">
 </head>
 <body>
 
@@ -1251,7 +1252,7 @@
         <button class="tab-btn" id="tab-btn-bar" role="tab" type="button" aria-selected="false" aria-controls="tab-bar" onclick="switchTab(this, 'bar')">BAR</button>
       </div>
 
-      <button class="chip-btn" type="button" onclick="pickRandomDish()"><span id="random-btn">🎲 Что заказать?</span></button>
+      <button class="chip-btn random-chip" type="button" onclick="pickRandomDish()"><span class="random-spark" aria-hidden="true">✦</span><span id="random-btn">🎲 Что заказать?</span></button>
 
       <div class="search-wrap">
         <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -1765,7 +1766,7 @@
       }
     }
 
-    var BRANCH_THEME_COLORS = { ozen: '#2dd4bf', golden: '#f6a72c', east: '#e01e84' };
+    var BRANCH_THEME_COLORS = { ozen: '#91d4c3', golden: '#efc574', east: '#e2b1bd' };
 
     function applyBranchTheme(branchId) {
       document.documentElement.setAttribute('data-branch', branchId || '');
@@ -2282,10 +2283,11 @@
         var list = document.createElement('div');
         list.className = 'category-list';
 
-        cat.items.forEach(function(item) {
+        cat.items.forEach(function(item, itemIndex) {
           var displayName = getLocalizedName(item);
           var itemDiv = document.createElement('div');
           itemDiv.className = 'menu-item';
+          itemDiv.style.setProperty('--item-i', Math.min(itemIndex, 10));
           itemDiv.dataset.search = [displayName, item.ru, item.kk, item.en].filter(Boolean).join(' ').toLowerCase();
 
           if (item.image) {
@@ -2318,6 +2320,9 @@
           addButton.textContent = '+';
           addButton.setAttribute('aria-label', (currentLang === 'ru' ? 'Добавить ' : currentLang === 'kk' ? 'Қосу: ' : 'Add ') + displayName);
           addButton.addEventListener('click', function() {
+            addButton.classList.remove('is-added');
+            void addButton.offsetWidth;
+            addButton.classList.add('is-added');
             addToCart(displayName, item.price, isFoodTab, getSmartRecommendation(item, isFoodTab), item.ru || item.en, item);
           });
 
