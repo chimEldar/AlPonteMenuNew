@@ -447,6 +447,12 @@ button {
   transform: translateY(-2px);
 }
 
+.chip-svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
 .random-chip .random-spark {
   color: var(--accent);
   font-size: 15px;
