@@ -1291,29 +1291,6 @@
     <span id="lbl-cart-bar-title">Заказ</span>: <span id="cart-btn-qty">0</span> · <span id="cart-btn-total">0</span>
   </button>
 
-  <!-- Decorative SVG order story: no photos, no pointer interception. -->
-  <!-- A tiny courier appears only for an add/remove action. -->
-  <div class="courier-layer" id="courier-layer" aria-hidden="true">
-    <svg class="courier-character" viewBox="0 0 64 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <ellipse cx="32" cy="69" rx="18" ry="3" fill="rgba(0,0,0,0.28)"/>
-      <g class="courier-body">
-        <path class="courier-leg courier-leg-left" d="M27 51l-5 15" stroke="#f6f1e8" stroke-width="5" stroke-linecap="round"/>
-        <path class="courier-leg courier-leg-right" d="M37 51l5 15" stroke="#f6f1e8" stroke-width="5" stroke-linecap="round"/>
-        <rect x="21" y="24" width="22" height="30" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-        <path d="M22 31L10 41M42 31l12 8" stroke="#f6f1e8" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="32" cy="14" r="10" fill="#f6f1e8"/>
-        <path d="M22 12c2-12 20-14 22 0-7-4-15-4-22 0Z" fill="#302936"/>
-        <circle cx="29" cy="15" r="1.3" fill="#26202b"/>
-        <circle cx="35" cy="15" r="1.3" fill="#26202b"/>
-      </g>
-      <g class="courier-cargo" transform="translate(43 32)">
-        <circle cx="9" cy="9" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-        <path class="courier-plus" d="M9 4v10M4 9h10" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-        <path class="courier-minus" d="M4 9h10" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
@@ -1851,72 +1828,6 @@
       showToast._timer = setTimeout(function() { el.classList.remove('show'); }, duration || 2800);
     }
 
-    var courierTimer = null;
-    var courierAnimation = null;
-
-    function courierReducedMotion() {
-      return typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-
-    function playCourier(source, mode) {
-      var layer = document.getElementById('courier-layer');
-      var cart = document.getElementById('cart-bar');
-      if (!layer || !source || !cart || courierReducedMotion()) return;
-
-      var sourceRect = source.getBoundingClientRect();
-      var cartRect = cart.getBoundingClientRect();
-      var startX = sourceRect.left + sourceRect.width / 2 - 32;
-      var startY = sourceRect.top + sourceRect.height / 2 - 37;
-      var endX = cartRect.left + cartRect.width / 2 - 32;
-      var endY = cartRect.top + cartRect.height / 2 - 37;
-      if (!cartRect.width && !cartRect.height) {
-        endX = 16;
-        endY = Math.max(0, window.innerHeight - 74);
-      }
-
-      if (courierAnimation && courierAnimation.cancel) courierAnimation.cancel();
-      if (courierTimer !== null) window.clearTimeout(courierTimer);
-      layer.classList.remove('is-active', 'is-remove');
-      layer.style.transition = 'none';
-      layer.style.opacity = '';
-      layer.style.left = startX + 'px';
-      layer.style.top = startY + 'px';
-      layer.style.transform = 'translate(0, 0) scale(0.75)';
-      layer.setAttribute('data-mode', mode);
-      layer.classList.toggle('is-remove', mode === 'remove');
-      void layer.offsetWidth;
-      layer.classList.add('is-active');
-
-      var duration = mode === 'remove' ? 700 : 850;
-      var deltaX = endX - startX;
-      var deltaY = endY - startY;
-      var midX = deltaX * 0.48;
-      var midY = deltaY * 0.48 - 42;
-      if (typeof layer.animate === 'function') {
-        courierAnimation = layer.animate([
-          { transform: 'translate(0, 0) scale(0.75)', opacity: 0 },
-          { transform: 'translate(' + midX + 'px, ' + midY + 'px) scale(1)', opacity: 1, offset: 0.42 },
-          { transform: 'translate(' + deltaX + 'px, ' + deltaY + 'px) scale(0.6)', opacity: 0 }
-        ], { duration: duration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-      } else {
-        void layer.offsetWidth;
-        layer.style.transition = 'transform ' + duration + 'ms cubic-bezier(0.16, 1, 0.3, 1), opacity ' + duration + 'ms ease';
-        layer.style.transform = 'translate(' + deltaX + 'px, ' + deltaY + 'px) scale(0.6)';
-        layer.style.opacity = '0';
-      }
-
-      courierTimer = window.setTimeout(function() {
-        layer.classList.remove('is-active');
-        layer.removeAttribute('data-mode');
-        layer.style.opacity = '';
-        layer.style.transform = 'translate(0, 0) scale(0.75)';
-        layer.style.transition = 'none';
-        courierTimer = null;
-        courierAnimation = null;
-      }, duration + 50);
-    }
-
     function clearSearch() {
       var input = document.getElementById('menu-search');
       if (!input) return;
@@ -2413,7 +2324,6 @@
             void addButton.offsetWidth;
             addButton.classList.add('is-added');
             addToCart(displayName, item.price, isFoodTab, getSmartRecommendation(item, isFoodTab), item.ru || item.en, item);
-            playCourier(addButton, 'add');
           });
 
           itemDiv.appendChild(names);
@@ -2504,7 +2414,6 @@
       if (!activeUpsell) return;
       var recommendationName = activeUpsell[currentLang] || activeUpsell.ru || activeUpsell.en;
       addToCart(recommendationName, activeUpsell.price, false, null, activeUpsell.ru || activeUpsell.en, activeUpsell);
-      playCourier(document.getElementById('upsell-add-btn'), 'add');
       closeUpsell();
     }
 
@@ -2533,9 +2442,7 @@
       focusModal(modal, document.getElementById('menu-page'));
     }
 
-    function changeQty(cartKey, delta, source) {
-      var shouldAnimateAdd = delta > 0 && Boolean(cart[cartKey]);
-      var shouldAnimateRemove = delta < 0 && Boolean(cart[cartKey]);
+    function changeQty(cartKey, delta) {
       if (cart[cartKey]) {
         cart[cartKey].qty += delta;
         if (cart[cartKey].qty <= 0) delete cart[cartKey];
@@ -2545,8 +2452,6 @@
         pendingUpsellRecommendation = null;
       }
       renderCart();
-      if (source && shouldAnimateRemove) playCourier(source, 'remove');
-      else if (source && shouldAnimateAdd) playCourier(source, 'add');
     }
 
     function setTip(percent, btn) {
@@ -2581,14 +2486,14 @@
         decreaseButton.className = 'qty-btn';
         decreaseButton.textContent = '-';
         decreaseButton.setAttribute('aria-label', 'Уменьшить количество ' + name);
-        decreaseButton.addEventListener('click', function() { changeQty(cartKey, -1, decreaseButton); });
+        decreaseButton.addEventListener('click', function() { changeQty(cartKey, -1); });
         var quantityLabel = document.createElement('span');
         quantityLabel.textContent = item.qty;
         var increaseButton = document.createElement('button');
         increaseButton.className = 'qty-btn';
         increaseButton.textContent = '+';
         increaseButton.setAttribute('aria-label', 'Увеличить количество ' + name);
-        increaseButton.addEventListener('click', function() { changeQty(cartKey, 1, increaseButton); });
+        increaseButton.addEventListener('click', function() { changeQty(cartKey, 1); });
         quantity.appendChild(decreaseButton);
         quantity.appendChild(quantityLabel);
         quantity.appendChild(increaseButton);
