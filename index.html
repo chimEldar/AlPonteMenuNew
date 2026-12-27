@@ -1291,6 +1291,85 @@
     <span id="lbl-cart-bar-title">Заказ</span>: <span id="cart-btn-qty">0</span> · <span id="cart-btn-total">0</span>
   </button>
 
+  <!-- Decorative SVG order story: no photos, no pointer interception. -->
+  <div class="order-story" id="order-story" aria-hidden="true">
+    <div class="order-story-card">
+      <svg class="order-story-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <ellipse class="story-floor-shadow" cx="180" cy="134" rx="142" ry="7" fill="rgba(255,255,255,0.06)"/>
+        <path class="story-floor-line" d="M18 132H342" stroke="rgba(255,255,255,0.12)" stroke-linecap="round"/>
+
+        <g class="story-admin-props">
+          <g transform="translate(246 30)">
+            <circle cx="24" cy="14" r="12" fill="#f6f1e8"/>
+            <path d="M12 12c2-12 22-14 27 0-7-5-19-5-27 0Z" fill="#302936"/>
+            <rect x="8" y="28" width="32" height="42" rx="11" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <path class="story-admin-arm" d="M10 38l-18 22M38 38l18 18" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="20" cy="15" r="1.5" fill="#26202b"/>
+            <circle cx="29" cy="15" r="1.5" fill="#26202b"/>
+          </g>
+          <g transform="translate(190 88)">
+            <rect width="150" height="36" rx="9" fill="#17151e" stroke="rgba(255,255,255,0.16)"/>
+            <path d="M58-27h38l8 27H50Z" fill="#24202b" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M62-21h30" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+          </g>
+          <g transform="translate(258 7)">
+            <rect width="76" height="31" rx="11" fill="#24202b" stroke="var(--accent)" stroke-width="1.2"/>
+            <g class="story-message-dots" fill="var(--accent)">
+              <circle cx="25" cy="15" r="3"/>
+              <circle cx="38" cy="15" r="3"/>
+              <circle cx="51" cy="15" r="3"/>
+            </g>
+            <path class="story-message-check" d="M27 15l7 7 16-16" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <g class="story-collector-props">
+          <g transform="translate(258 76)">
+            <g class="story-basket-motion">
+              <path d="M2 16h54l-7 42H9Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M10 16c0-24 38-24 38 0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 29h34M14 40h30" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+            </g>
+          </g>
+          <g transform="translate(218 48)">
+            <g class="story-dish-motion">
+              <ellipse cx="20" cy="29" rx="23" ry="6" fill="rgba(255,255,255,0.08)" stroke="var(--accent)" stroke-width="1.5"/>
+              <path d="M2 27a18 18 0 0 1 36 0" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <path d="M20 5v4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="20" cy="4" r="2" fill="var(--accent)"/>
+            </g>
+          </g>
+        </g>
+
+        <g transform="translate(38 28)">
+          <g class="story-person-motion">
+            <path d="M17 67l-3 25M31 67l4 25" stroke="#f6f1e8" stroke-width="6" stroke-linecap="round"/>
+            <path d="M10 92h10M31 92h10" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <rect x="10" y="29" width="28" height="40" rx="11" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M15 43h18l3 23H12Z" fill="var(--accent)" opacity=".8"/>
+            <path d="M12 38L0 56M36 38l14 14" stroke="#f6f1e8" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="24" cy="15" r="13" fill="#f6f1e8"/>
+            <path d="M11 13C13 0 35-2 38 13c-8-5-19-5-27 0Z" fill="#302936"/>
+            <circle cx="20" cy="16" r="1.5" fill="#26202b"/>
+            <circle cx="29" cy="16" r="1.5" fill="#26202b"/>
+            <path d="M20 22c3 2 6 2 9 0" stroke="#c9896d" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <g transform="translate(120 82)">
+          <g class="story-package-motion">
+            <rect width="44" height="29" rx="5" fill="#f6f1e8" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M2 3l20 15L42 3" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M15 14h14" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <circle class="story-spark story-spark-one" cx="74" cy="22" r="2" fill="var(--accent)"/>
+        <circle class="story-spark story-spark-two" cx="334" cy="62" r="2" fill="var(--accent)"/>
+      </svg>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
@@ -1826,6 +1905,35 @@
       el.classList.add('show');
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(function() { el.classList.remove('show'); }, duration || 2800);
+    }
+
+    var orderStoryTimer = null;
+    var orderStoryBusy = false;
+
+    function orderStoryReducedMotion() {
+      return typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function playOrderStory(mode) {
+      var story = document.getElementById('order-story');
+      if (!story) return 0;
+      if (orderStoryReducedMotion()) {
+        story.classList.remove('is-visible');
+        return 0;
+      }
+      var duration = mode === 'send' ? 3600 : 1900;
+      if (orderStoryTimer !== null) window.clearTimeout(orderStoryTimer);
+      story.classList.remove('is-visible');
+      story.removeAttribute('data-mode');
+      void story.offsetWidth;
+      story.setAttribute('data-mode', mode);
+      story.classList.add('is-visible');
+      orderStoryTimer = window.setTimeout(function() {
+        story.classList.remove('is-visible');
+        orderStoryTimer = null;
+      }, duration);
+      return duration;
     }
 
     function clearSearch() {
@@ -2408,6 +2516,7 @@
       if (recommendation && !pendingUpsellRecommendation && !upsellShownForCart) {
         pendingUpsellRecommendation = recommendation;
       }
+      playOrderStory('add');
     }
 
     function addUpsellItem() {
@@ -2443,6 +2552,8 @@
     }
 
     function changeQty(cartKey, delta) {
+      var shouldAnimateAdd = delta > 0 && Boolean(cart[cartKey]);
+      var shouldAnimateRemove = delta < 0 && Boolean(cart[cartKey]);
       if (cart[cartKey]) {
         cart[cartKey].qty += delta;
         if (cart[cartKey].qty <= 0) delete cart[cartKey];
@@ -2452,6 +2563,8 @@
         pendingUpsellRecommendation = null;
       }
       renderCart();
+      if (shouldAnimateRemove) playOrderStory('remove');
+      else if (shouldAnimateAdd) playOrderStory('add');
     }
 
     function setTip(percent, btn) {
@@ -2545,6 +2658,7 @@
     }
 
     function sendOrderToWA() {
+      if (orderStoryBusy) return;
       var t = UI_TRANSLATIONS[currentLang] || UI_TRANSLATIONS.ru;
       var branch = getBranchLabel();
       var name = document.getElementById('cust-name').value.trim() || 'Guest';
@@ -2624,7 +2738,21 @@
 
       var phone = "77018929830";
       var waUrl = "https://api.whatsapp.com/send?phone=" + phone + "&text=" + encodeURIComponent(text);
-      window.location.href = waUrl;
+      orderStoryBusy = true;
+      var sendButton = document.getElementById('btn-send-wa');
+      if (sendButton) sendButton.disabled = true;
+      var storyDuration = playOrderStory('send');
+      if (!storyDuration) {
+        orderStoryBusy = false;
+        if (sendButton) sendButton.disabled = false;
+        window.location.href = waUrl;
+        return;
+      }
+      window.setTimeout(function() {
+        orderStoryBusy = false;
+        if (sendButton) sendButton.disabled = false;
+        window.location.href = waUrl;
+      }, storyDuration);
     }
 
     function setGuests(count, btn) {
