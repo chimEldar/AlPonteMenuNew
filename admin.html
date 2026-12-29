@@ -179,6 +179,52 @@
     .nutrition-review-values { grid-column: 2; text-align: left; white-space: normal; }
   }
   @media (max-width: 360px) { .nutrition-grid { grid-template-columns: 1fr; } }
+  .section-tabs { flex-wrap: wrap; }
+  .section-tab { min-width: 120px; }
+  #reservations-admin { margin-top: 8px; }
+  .reservation-admin-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .reservation-admin-head h2 { font-size: 18px; margin-bottom: 4px; }
+  .reservation-admin-head p, .reservation-admin-hint { color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .admin-subtabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .admin-subtabs .btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .reservations-list { display: grid; gap: 10px; }
+  .reservation-list-item { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+  .reservation-list-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .reservation-list-name { font-size: 15px; font-weight: 700; }
+  .reservation-list-contact { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .reservation-status-badge { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+  .reservation-status-badge.pending { color: #ffd58a; background: rgba(255, 193, 94, .12); }
+  .reservation-status-badge.confirmed { color: #8ce6bd; background: rgba(46, 204, 143, .12); }
+  .reservation-status-badge.cancelled { color: #ff9cab; background: rgba(224, 69, 95, .12); }
+  .reservation-list-meta { display: grid; gap: 5px; margin: 12px 0; color: var(--text); font-size: 12px; line-height: 1.4; }
+  .reservation-list-comment { color: var(--muted); }
+  .reservation-list-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .reservation-list-actions .btn { min-height: 36px; }
+  .reservation-empty-admin { padding: 24px 12px; color: var(--muted); text-align: center; font-size: 13px; }
+  .floor-settings { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 14px; }
+  .floor-settings label { display: grid; gap: 5px; color: var(--muted); font-size: 11px; }
+  .floor-settings input { width: 82px; padding: 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); color: var(--text); }
+  .floor-plan-grid { display: grid; gap: 8px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.025); }
+  .floor-cell { min-height: 76px; padding: 5px; border: 1px dashed rgba(224,30,132,.22); border-radius: 10px; }
+  .floor-table { width: 100%; height: 100%; min-height: 64px; padding: 8px; border: 1px solid var(--purple); border-radius: 9px; background: var(--panel-2); color: var(--text); cursor: pointer; font-size: 11px; line-height: 1.35; }
+  .floor-table strong { display: block; color: var(--purple-light); font-size: 12px; }
+  .floor-plan-tables { display: grid; gap: 8px; margin-bottom: 14px; }
+  .floor-table-editor { display: grid; grid-template-columns: minmax(120px, 1.4fr) 80px 62px 62px auto; gap: 7px; align-items: end; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+  .floor-table-editor label { display: grid; gap: 4px; color: var(--muted); font-size: 10px; }
+  .floor-table-editor input { min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--panel-2); color: var(--text); font-size: 12px; }
+  .floor-table-editor .icon-btn { width: 36px; height: 36px; }
+  .floor-save-btn { width: 100%; padding: 12px; }
+  .floor-plan-status { min-height: 18px; margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .floor-plan-status.error { color: var(--danger); }
+  .floor-plan-status.success { color: var(--success); }
+  @media (max-width: 560px) {
+    .section-tab { min-width: 0; padding: 9px 6px; font-size: 11px; }
+    .reservation-admin-head { display: block; }
+    .reservation-admin-head .btn { margin-top: 10px; }
+    .floor-table-editor { grid-template-columns: 1fr 1fr; }
+    .floor-table-editor label:first-child { grid-column: 1 / -1; }
+    .floor-table-editor .icon-btn { justify-self: start; }
+  }
 </style>
 </head>
 <body>
@@ -217,6 +263,7 @@
   <div class="section-tabs" role="tablist" aria-label="Разделы меню">
     <button class="section-tab active" id="tab-food" role="tab" aria-selected="true" onclick="switchSection('food')">МЕНЮ</button>
     <button class="section-tab" id="tab-bar" role="tab" aria-selected="false" onclick="switchSection('bar')">БАР</button>
+    <button class="section-tab" id="tab-reservations" role="tab" aria-selected="false" onclick="switchSection('reservations')">БРОНИРОВАНИЯ</button>
   </div>
 
   <div class="add-cat-row admin-secondary-actions">
@@ -235,6 +282,35 @@
   </div>
 
   <div id="categories-container"></div>
+
+  <section id="reservations-admin" hidden aria-label="Бронирования и расположение столов">
+    <div class="reservation-admin-head">
+      <div>
+        <h2>Бронирования</h2>
+        <p>Заявки гостей и схема зала для выбранного филиала.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" onclick="loadAdminReservationData(currentBranchId, true)">Обновить</button>
+    </div>
+    <div class="admin-subtabs" role="tablist" aria-label="Разделы бронирования">
+      <button class="btn btn-ghost" id="reservations-list-tab" type="button" role="tab" aria-selected="true" onclick="showReservationAdminTab('list')">Заявки</button>
+      <button class="btn btn-ghost" id="floor-plan-tab" type="button" role="tab" aria-selected="false" onclick="showReservationAdminTab('layout')">Схема столов</button>
+    </div>
+    <div id="reservations-list-panel">
+      <div id="reservations-list" class="reservations-list"></div>
+    </div>
+    <div id="floor-plan-panel" hidden>
+      <p class="reservation-admin-hint">Расставьте столы по клеткам сетки. Изменения видны гостям только после отдельного сохранения схемы.</p>
+      <div class="floor-settings">
+        <label>Рядов <input type="number" id="floor-rows" min="1" max="8" step="1" value="3" onchange="floorDimensionsChanged()"></label>
+        <label>Колонок <input type="number" id="floor-columns" min="1" max="8" step="1" value="2" onchange="floorDimensionsChanged()"></label>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="addFloorTable()">+ Добавить стол</button>
+      </div>
+      <div id="floor-plan-grid" class="floor-plan-grid" aria-label="Схема расположения столов"></div>
+      <div id="floor-plan-tables" class="floor-plan-tables"></div>
+      <button class="btn btn-primary floor-save-btn" type="button" id="floor-save-btn" onclick="saveFloorPlan()">Сохранить схему</button>
+      <div id="floor-plan-status" class="floor-plan-status" role="status" aria-live="polite"></div>
+    </div>
+  </section>
 </div>
 
 <div id="save-bar" style="display:none;">
@@ -332,6 +408,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="nutrition.js"></script>
+<script src="reservations.js"></script>
 <script src="branch-menus.js"></script>
 <script src="menu-translations.js"></script>
 <script>
@@ -450,6 +527,14 @@
   let pendingNutritionImport = [];
   let nutritionImportRunning = false;
   const TRANSLATION_LANGS = ['kk', 'en', 'tr', 'uz', 'de', 'fr', 'es', 'zh', 'ko'];
+  let adminReservationBranchId = '';
+  let adminReservations = {};
+  let floorPlan = null;
+  let hasFloorPlanUnsavedChanges = false;
+  let reservationAdminTab = 'list';
+  let adminReservationRequestId = 0;
+  let floorPlanLoading = false;
+  let floorPlanSaving = false;
 
   // Keep the source metadata, but make manual edits visible in the saved record.
   ['item-calories', 'item-protein', 'item-fat', 'item-carbs', 'item-nutrition-source'].forEach(function(id) {
@@ -506,21 +591,23 @@
   });
 
   document.getElementById('admin-branch-select').addEventListener('change', function() {
-    if (hasUnsavedChanges && !confirm('Есть несохраненные изменения. Переключить филиал без сохранения?')) {
+    if ((hasUnsavedChanges || (currentSection === 'reservations' && hasFloorPlanUnsavedChanges)) && !confirm('Есть несохраненные изменения. Переключить филиал без сохранения?')) {
       this.value = currentBranchId;
       return;
     }
     currentBranchId = this.value;
     loadData();
+    if (currentSection === 'reservations') loadAdminReservationData(currentBranchId, true);
   });
 
   auth.onAuthStateChanged(function(user) {
     if (user) {
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('admin-panel').style.display = 'block';
-      document.getElementById('save-bar').style.display = 'flex';
+      updateAdminSaveBar();
       document.getElementById('user-email').textContent = user.email;
       loadData();
+      if (currentSection === 'reservations') loadAdminReservationData(currentBranchId, true);
     } else {
       document.getElementById('login-screen').style.display = 'flex';
       document.getElementById('admin-panel').style.display = 'none';
@@ -577,13 +664,31 @@
     });
   }
 
+  function updateAdminSaveBar() {
+    var adminVisible = document.getElementById('admin-panel').style.display === 'block';
+    document.getElementById('save-bar').style.display = adminVisible && currentSection !== 'reservations' ? 'flex' : 'none';
+  }
+
   function switchSection(section) {
+    if (currentSection === 'reservations' && section !== 'reservations' && hasFloorPlanUnsavedChanges &&
+        !confirm('Схема столов имеет несохраненные изменения. Перейти без сохранения?')) return;
     currentSection = section;
-    document.getElementById('tab-food').classList.toggle('active', section === 'food');
-    document.getElementById('tab-bar').classList.toggle('active', section === 'bar');
-    document.getElementById('tab-food').setAttribute('aria-selected', section === 'food' ? 'true' : 'false');
-    document.getElementById('tab-bar').setAttribute('aria-selected', section === 'bar' ? 'true' : 'false');
-    render();
+    ['food', 'bar', 'reservations'].forEach(function (name) {
+      var tab = document.getElementById('tab-' + name);
+      tab.classList.toggle('active', section === name);
+      tab.setAttribute('aria-selected', section === name ? 'true' : 'false');
+    });
+    var reservationsView = section === 'reservations';
+    document.querySelector('.add-cat-row').style.display = reservationsView ? 'none' : 'grid';
+    document.getElementById('categories-container').style.display = reservationsView ? 'none' : 'block';
+    document.getElementById('reservations-admin').hidden = !reservationsView;
+    updateAdminSaveBar();
+    if (reservationsView) {
+      showReservationAdminTab(reservationAdminTab);
+      loadAdminReservationData(currentBranchId, adminReservationBranchId !== currentBranchId);
+    } else {
+      render();
+    }
   }
 
   function hasCurrentNutrition(item) {
@@ -598,7 +703,9 @@
   // --- Render ---
   function render() {
     const container = document.getElementById('categories-container');
+    if (currentSection === 'reservations') { renderReservationsAdmin(); return; }
     container.innerHTML = '';
+    if (!state) { container.textContent = 'Загрузка меню…'; return; }
     const categories = state[currentSection] || [];
 
     if (categories.length === 0) {
@@ -688,6 +795,322 @@
       card.appendChild(addItemBtn);
 
       container.appendChild(card);
+    });
+  }
+
+  // --- Reservations and floor plan ---
+  function reservationStatusLabel(status) {
+    return status === 'confirmed' ? 'Подтверждена' : status === 'cancelled' ? 'Отменена' : 'Ожидает';
+  }
+
+  function renderReservationsAdmin() {
+    document.getElementById('reservations-admin').hidden = currentSection !== 'reservations';
+    if (currentSection === 'reservations') showReservationAdminTab(reservationAdminTab);
+  }
+
+  function showReservationAdminTab(tab) {
+    reservationAdminTab = tab === 'layout' ? 'layout' : 'list';
+    var isList = reservationAdminTab === 'list';
+    document.getElementById('reservations-list-panel').hidden = !isList;
+    document.getElementById('floor-plan-panel').hidden = isList;
+    ['reservations-list-tab', 'floor-plan-tab'].forEach(function (id) {
+      var button = document.getElementById(id);
+      var active = (id === 'reservations-list-tab') === isList;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (isList) renderReservationList();
+    else renderFloorPlanEditor();
+  }
+
+  function setFloorPlanStatus(message, type) {
+    var status = document.getElementById('floor-plan-status');
+    status.textContent = message || '';
+    status.className = 'floor-plan-status' + (type ? ' ' + type : '');
+  }
+
+  function loadAdminReservationData(branchId, force) {
+    if (hasFloorPlanUnsavedChanges && force && !confirm('Обновить данные? Несохраненные изменения схемы будут потеряны.')) return Promise.resolve();
+    if (!force && adminReservationBranchId === branchId && floorPlan) {
+      renderReservationList();
+      renderFloorPlanEditor();
+      return Promise.resolve();
+    }
+    if (!window.Reservations) {
+      document.getElementById('reservations-list').textContent = 'Модуль бронирования не загружен.';
+      return Promise.resolve();
+    }
+    var requestId = ++adminReservationRequestId;
+    adminReservationBranchId = branchId;
+    adminReservations = {};
+    floorPlan = null;
+    floorPlanLoading = true;
+    hasFloorPlanUnsavedChanges = false;
+    document.getElementById('reservations-list').innerHTML = '<div class="reservation-empty-admin">Загрузка заявок…</div>';
+    setFloorPlanStatus('Загрузка схемы столов…', '');
+    renderFloorPlanEditor();
+    return Promise.all([
+      db.ref('reservationSettings/' + branchId).once('value'),
+      db.ref('reservations/' + branchId).once('value')
+    ]).then(function (results) {
+      if (requestId !== adminReservationRequestId || branchId !== currentBranchId) return;
+      var settings = results[0].exists() ? results[0].val() : null;
+      floorPlan = Reservations.normalizeLayout(settings || Reservations.defaultLayout(branchId));
+      adminReservations = results[1].exists() ? results[1].val() : {};
+      floorPlanLoading = false;
+      hasFloorPlanUnsavedChanges = false;
+      renderReservationList();
+      renderFloorPlanEditor();
+      setFloorPlanStatus(settings ? '' : 'Загружена примерная схема. Настройте её под зал и сохраните.', '');
+    }).catch(function (error) {
+      if (requestId !== adminReservationRequestId || branchId !== currentBranchId) return;
+      floorPlan = null;
+      floorPlanLoading = false;
+      adminReservations = {};
+      renderReservationList();
+      document.getElementById('reservations-list').textContent = 'Не удалось загрузить заявки. Обновите данные.';
+      renderFloorPlanEditor();
+      setFloorPlanStatus('Ошибка загрузки бронирований: ' + error.message, 'error');
+    });
+  }
+
+  function renderReservationList() {
+    var container = document.getElementById('reservations-list');
+    container.innerHTML = '';
+    if (!window.Reservations) return;
+    var reservations = Reservations.reservationArray(adminReservations).sort(function (a, b) {
+      return String((a.date || '') + ' ' + (a.time || '')).localeCompare(String((b.date || '') + ' ' + (b.time || '')));
+    });
+    if (!reservations.length) {
+      var empty = document.createElement('div');
+      empty.className = 'reservation-empty-admin';
+      empty.textContent = 'Пока нет заявок на бронирование.';
+      container.appendChild(empty);
+      return;
+    }
+    reservations.forEach(function (reservation) {
+      var card = document.createElement('article');
+      card.className = 'reservation-list-item';
+      var top = document.createElement('div');
+      top.className = 'reservation-list-top';
+      var identity = document.createElement('div');
+      var name = document.createElement('span');
+      name.className = 'reservation-list-name';
+      name.textContent = reservation.name || 'Гость';
+      var contact = document.createElement('span');
+      contact.className = 'reservation-list-contact';
+      contact.textContent = reservation.phone || '';
+      identity.appendChild(name);
+      identity.appendChild(contact);
+      var badge = document.createElement('span');
+      var status = reservation.status || 'pending';
+      badge.className = 'reservation-status-badge ' + status;
+      badge.textContent = reservationStatusLabel(status);
+      top.appendChild(identity);
+      top.appendChild(badge);
+      card.appendChild(top);
+      var meta = document.createElement('div');
+      meta.className = 'reservation-list-meta';
+      [reservation.date + ' · ' + reservation.time, 'Гостей: ' + reservation.guests, 'Стол: ' + (reservation.tableName || reservation.tableId)].forEach(function (text) {
+        var line = document.createElement('span');
+        line.textContent = text;
+        meta.appendChild(line);
+      });
+      if (reservation.comment) {
+        var comment = document.createElement('span');
+        comment.className = 'reservation-list-comment';
+        comment.textContent = reservation.comment;
+        meta.appendChild(comment);
+      }
+      card.appendChild(meta);
+      var actions = document.createElement('div');
+      actions.className = 'reservation-list-actions';
+      function action(label, className, handler) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn ' + className + ' btn-sm';
+        button.textContent = label;
+        button.onclick = handler;
+        actions.appendChild(button);
+      }
+      if (status === 'pending') {
+        action('Подтвердить', 'btn-primary', function () { setAdminReservationStatus(reservation.id, 'confirmed'); });
+        action('Отменить', 'btn-danger', function () {
+          if (confirm('Отменить бронь ' + (reservation.name || 'гостя') + '?')) setAdminReservationStatus(reservation.id, 'cancelled');
+        });
+      } else if (status === 'confirmed') {
+        action('Отменить бронь', 'btn-danger', function () {
+          if (confirm('Отменить подтвержденную бронь?')) setAdminReservationStatus(reservation.id, 'cancelled');
+        });
+      } else {
+        action('Вернуть в заявки', 'btn-ghost', function () { setAdminReservationStatus(reservation.id, 'pending'); });
+      }
+      card.appendChild(actions);
+      container.appendChild(card);
+    });
+  }
+
+  function setAdminReservationStatus(reservationId, status) {
+    var branchId = adminReservationBranchId;
+    return db.ref('reservations/' + branchId + '/' + reservationId + '/status').set(status).then(function () {
+      if (branchId !== currentBranchId) return;
+      if (adminReservations[reservationId]) adminReservations[reservationId].status = status;
+      renderReservationList();
+    }).catch(function (error) {
+      alert('Не удалось изменить статус: ' + error.message);
+    });
+  }
+
+  function markFloorPlanDirty() {
+    hasFloorPlanUnsavedChanges = true;
+    setFloorPlanStatus('Есть несохраненные изменения схемы.', '');
+  }
+
+  function floorDimensionsChanged() {
+    if (!floorPlan) return;
+    floorPlan.rows = Number(document.getElementById('floor-rows').value);
+    floorPlan.columns = Number(document.getElementById('floor-columns').value);
+    markFloorPlanDirty();
+    renderFloorPlanGrid();
+  }
+
+  function renderFloorPlanEditor() {
+    var rows = document.getElementById('floor-rows');
+    var columns = document.getElementById('floor-columns');
+    if (!floorPlan) {
+      var message = floorPlanLoading ? 'Загрузка схемы…' : 'Схема недоступна. Обновите данные.';
+      document.getElementById('floor-plan-grid').innerHTML = '<div class="reservation-empty-admin"></div>';
+      document.getElementById('floor-plan-grid').firstChild.textContent = message;
+      document.getElementById('floor-plan-tables').innerHTML = '';
+      document.getElementById('floor-save-btn').disabled = true;
+      return;
+    }
+    rows.value = floorPlan.rows;
+    columns.value = floorPlan.columns;
+    renderFloorPlanGrid();
+    renderFloorTableEditors();
+    document.getElementById('floor-save-btn').disabled = floorPlanSaving;
+  }
+
+  function renderFloorPlanGrid() {
+    var grid = document.getElementById('floor-plan-grid');
+    grid.innerHTML = '';
+    if (!floorPlan) return;
+    var rows = Math.max(0, Math.min(8, Number(floorPlan.rows) || 0));
+    var columns = Math.max(0, Math.min(8, Number(floorPlan.columns) || 0));
+    grid.style.gridTemplateColumns = 'repeat(' + Math.max(1, columns) + ', minmax(70px, 1fr))';
+    for (var row = 1; row <= rows; row++) {
+      for (var column = 1; column <= columns; column++) {
+        var cell = document.createElement('div');
+        cell.className = 'floor-cell';
+        let tableIndex = floorPlan.tables.findIndex(function (table) { return Number(table.row) === row && Number(table.column) === column; });
+        if (tableIndex >= 0) {
+          let table = floorPlan.tables[tableIndex];
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'floor-table';
+          button.innerHTML = '<strong></strong><span></span>';
+          button.querySelector('strong').textContent = table.name;
+          button.querySelector('span').textContent = table.capacity + ' мест';
+          button.onclick = function () {
+            var input = document.querySelector('[data-floor-name="' + tableIndex + '"]');
+            if (input) input.focus();
+          };
+          cell.appendChild(button);
+        }
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  function renderFloorTableEditors() {
+    var container = document.getElementById('floor-plan-tables');
+    container.innerHTML = '';
+    if (!floorPlan) return;
+    floorPlan.tables.forEach(function (table, index) {
+      var row = document.createElement('div');
+      row.className = 'floor-table-editor';
+      function field(labelText, key, type) {
+        var label = document.createElement('label');
+        label.textContent = labelText;
+        var input = document.createElement('input');
+        input.type = type || 'text';
+        input.value = table[key];
+        if (key === 'name') input.setAttribute('data-floor-name', index);
+        if (type === 'number') { input.min = key === 'capacity' ? '1' : '1'; input.max = key === 'capacity' ? '50' : '8'; }
+        input.addEventListener('input', function () {
+          table[key] = key === 'name' ? input.value : Number(input.value);
+          markFloorPlanDirty();
+          renderFloorPlanGrid();
+        });
+        label.appendChild(input);
+        row.appendChild(label);
+      }
+      field('Название', 'name');
+      field('Мест', 'capacity', 'number');
+      field('Ряд', 'row', 'number');
+      field('Колонка', 'column', 'number');
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'icon-btn';
+      remove.textContent = '🗑';
+      remove.setAttribute('aria-label', 'Удалить ' + table.name);
+      remove.onclick = function () {
+        if (!confirm('Удалить ' + table.name + ' из схемы?')) return;
+        floorPlan.tables.splice(index, 1);
+        markFloorPlanDirty();
+        renderFloorPlanEditor();
+      };
+      row.appendChild(remove);
+      container.appendChild(row);
+    });
+  }
+
+  function addFloorTable() {
+    if (!floorPlan) return;
+    var used = {};
+    floorPlan.tables.forEach(function (table) { used[table.row + ':' + table.column] = true; });
+    var position = null;
+    for (var row = 1; row <= Number(floorPlan.rows) && !position; row++) {
+      for (var column = 1; column <= Number(floorPlan.columns); column++) {
+        if (!used[row + ':' + column]) { position = { row: row, column: column }; break; }
+      }
+    }
+    if (!position) { alert('Свободных клеток нет. Увеличьте сетку или удалите стол.'); return; }
+    floorPlan.tables.push({ id: uid(), name: 'Стол ' + (floorPlan.tables.length + 1), capacity: 2, row: position.row, column: position.column });
+    markFloorPlanDirty();
+    renderFloorPlanEditor();
+  }
+
+  function saveFloorPlan() {
+    if (!floorPlan || floorPlanLoading || floorPlanSaving) return;
+    if (!window.Reservations) return;
+    var errors = Reservations.validateLayout(floorPlan);
+    if (errors.length) {
+      setFloorPlanStatus('Проверьте размер сетки, названия, вместимость и положение каждого стола. Два стола не могут занимать одну клетку.', 'error');
+      return;
+    }
+    var branchId = currentBranchId;
+    var payload = {
+      rows: Number(floorPlan.rows), columns: Number(floorPlan.columns),
+      tables: floorPlan.tables.map(function (table) {
+        return { id: String(table.id), name: String(table.name).trim(), capacity: Number(table.capacity), row: Number(table.row), column: Number(table.column) };
+      })
+    };
+    floorPlanSaving = true;
+    document.getElementById('floor-save-btn').disabled = true;
+    setFloorPlanStatus('Сохранение схемы…', '');
+    db.ref('reservationSettings/' + branchId).set(payload).then(function () {
+      if (branchId !== currentBranchId) return;
+      floorPlan = Reservations.normalizeLayout(payload);
+      hasFloorPlanUnsavedChanges = false;
+      renderFloorPlanEditor();
+      setFloorPlanStatus('Схема сохранена ✓', 'success');
+    }).catch(function (error) {
+      if (branchId === currentBranchId) setFloorPlanStatus('Ошибка сохранения: ' + error.message, 'error');
+    }).finally(function () {
+      floorPlanSaving = false;
+      if (branchId === currentBranchId) document.getElementById('floor-save-btn').disabled = false;
     });
   }
 
@@ -1067,7 +1490,7 @@
   });
 
   window.addEventListener('beforeunload', function(event) {
-    if (!hasUnsavedChanges) return;
+    if (!hasUnsavedChanges && !hasFloorPlanUnsavedChanges) return;
     event.preventDefault();
     event.returnValue = '';
   });
