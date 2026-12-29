@@ -660,6 +660,31 @@
     .add-cart-btn:hover { transform: scale(1.07); filter: brightness(1.08); }
     .add-cart-btn:active { transform: scale(0.94); }
 
+    /* ---------- Approximate nutrition ---------- */
+    .menu-item.has-nutrition .item-names { flex: 1 1 auto; }
+    .menu-item.has-nutrition .item-dots { display: none; }
+    .nutrition-details { margin-top: 5px; }
+    .nutrition-details summary {
+      display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+      color: var(--accent); font-size: 10.5px; font-weight: 700; line-height: 1.35;
+      cursor: pointer; list-style: none;
+    }
+    .nutrition-details summary::-webkit-details-marker { display: none; }
+    .nutrition-details summary::after { content: '+'; font-size: 13px; line-height: 1; }
+    .nutrition-details[open] summary::after { content: '−'; }
+    .nutrition-content {
+      display: grid; gap: 5px; margin-top: 7px; padding: 9px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 9px;
+      background: rgba(0, 0, 0, 0.16); color: var(--muted); font-size: 10.5px; line-height: 1.4;
+    }
+    .nutrition-row { display: flex; justify-content: space-between; gap: 12px; }
+    .nutrition-row strong { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .nutrition-basis { color: var(--text); }
+    .nutrition-source-link { color: var(--accent); text-decoration: none; width: fit-content; }
+    .nutrition-source-link:hover { text-decoration: underline; }
+    .nutrition-disclaimer { opacity: 0.85; }
+    .nutrition-footnote { max-width: 620px; }
+
     /* ---------- No results ---------- */
     .no-results { text-align: center; padding: 46px 16px; color: var(--muted); font-size: 14px; }
     .no-results svg { width: 46px; height: 46px; color: var(--accent); opacity: 0.75; margin-bottom: 10px; }
@@ -1284,6 +1309,7 @@
         <span id="foot-hours">Кухня весь день · Бар и lounge</span>
       </div>
       <div class="foot-note" id="foot-note">Цены указаны в тенге. В других валютах — ориентировочный пересчёт, итоговую сумму подтвердит ресторан.</div>
+      <div class="foot-note nutrition-footnote" id="nutrition-footnote"></div>
     </footer>
   </div>
 
@@ -1296,6 +1322,7 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="nutrition.js"></script>
   <script src="branch-menus.js"></script>
   <script src="menu-translations.js"></script>
   <script>
@@ -1664,6 +1691,23 @@
       zh: '外币价格仅供参考。餐厅将以哈萨克斯坦坚戈（₸）确认最终金额。',
       ko: '외화 가격은 참고용입니다. 최종 금액은 레스토랑에서 카자흐스탄 텡게(₸)로 확인해 드립니다.'
     };
+    var NUTRITION_TEXT = {
+      ru: { label: '≈ БЖУ', calories: 'Калории', protein: 'Белки', fat: 'Жиры', carbs: 'Углеводы', kcal: 'ккал', grams: 'г', per100: 'на 100 г', source: 'Источник', disclaimer: 'Приблизительные значения; зависят от рецепта и веса порции.' },
+      kk: { label: '≈ БЖУ', calories: 'Калория', protein: 'Белок', fat: 'Май', carbs: 'Көмірсу', kcal: 'ккал', grams: 'г', per100: '100 г үшін', source: 'Дереккөз', disclaimer: 'Мәліметтер шамамен алынған; рецепт пен порция салмағына байланысты өзгеруі мүмкін.' },
+      en: { label: '≈ Macros', calories: 'Calories', protein: 'Protein', fat: 'Fat', carbs: 'Carbohydrates', kcal: 'kcal', grams: 'g', per100: 'per 100 g', source: 'Source', disclaimer: 'Approximate values; actual nutrition depends on the recipe and portion weight.' },
+      tr: { label: '≈ Makro', calories: 'Kalori', protein: 'Protein', fat: 'Yağ', carbs: 'Karbonhidrat', kcal: 'kcal', grams: 'g', per100: '100 g için', source: 'Kaynak', disclaimer: 'Değerler yaklaşık olup tarife ve porsiyon ağırlığına göre değişebilir.' },
+      uz: { label: '≈ MAKRO', calories: 'Kaloriya', protein: 'Oqsil', fat: 'Yog‘', carbs: 'Uglevod', kcal: 'kkal', grams: 'g', per100: '100 g uchun', source: 'Manba', disclaimer: 'Qiymatlar taxminiy; retsept va porsiya og‘irligiga bog‘liq.' },
+      de: { label: '≈ Makros', calories: 'Kalorien', protein: 'Protein', fat: 'Fett', carbs: 'Kohlenhydrate', kcal: 'kcal', grams: 'g', per100: 'pro 100 g', source: 'Quelle', disclaimer: 'Ungefähre Werte; je nach Rezeptur und Portionsgewicht.' },
+      fr: { label: '≈ Macro', calories: 'Calories', protein: 'Protéines', fat: 'Lipides', carbs: 'Glucides', kcal: 'kcal', grams: 'g', per100: 'pour 100 g', source: 'Source', disclaimer: 'Valeurs approximatives ; elles varient selon la recette et le poids de la portion.' },
+      es: { label: '≈ Macros', calories: 'Calorías', protein: 'Proteínas', fat: 'Grasas', carbs: 'Carbohidratos', kcal: 'kcal', grams: 'g', per100: 'por 100 g', source: 'Fuente', disclaimer: 'Valores aproximados; dependen de la receta y del peso de la porción.' },
+      zh: { label: '≈ 宏量营养素', calories: '热量', protein: '蛋白质', fat: '脂肪', carbs: '碳水化合物', kcal: '千卡', grams: '克', per100: '每100克', source: '来源', disclaimer: '数值仅供参考，会因食谱和份量重量而异。' },
+      ko: { label: '≈ 매크로', calories: '열량', protein: '단백질', fat: '지방', carbs: '탄수화물', kcal: 'kcal', grams: 'g', per100: '100g 기준', source: '출처', disclaimer: '근사값이며 레시피와 1인분 무게에 따라 달라질 수 있습니다.' }
+    };
+    var NUTRITION_PER_SERVING = {
+      ru: 'на порцию', kk: 'порция үшін', en: 'per serving', tr: '1 porsiyon için', uz: '1 porsiya uchun',
+      de: 'pro Portion', fr: 'par portion', es: 'por porción', zh: '每份', ko: '1인분 기준'
+    };
+
     var ORDER_HANDOFF_NOTES = {
       ru: 'После нажатия откроется WhatsApp. Проверьте и отправьте сообщение; заказ принят только после подтверждения ресторана.',
       kk: 'Басқаннан кейін WhatsApp ашылады. Хабарламаны тексеріп, жіберіңіз; тапсырыс мейрамхана растағаннан кейін ғана қабылданады.',
@@ -2184,7 +2228,14 @@
             var names = defaultItem ? Object.assign({}, defaultItem, { price: it.price }) : { price: it.price };
             if (it.translations) Object.assign(names, it.translations);
             names.ru = it.name;
+            if (it.id) names.id = it.id;
             if (it.image) names.image = it.image;
+            if (Object.prototype.hasOwnProperty.call(it, 'nutrition')) {
+              names.nutrition = it.nutrition;
+            } else if (window.Nutrition && Nutrition.getBundledNutrition) {
+              var bundledNutrition = Nutrition.getBundledNutrition(it);
+              if (bundledNutrition) names.nutrition = bundledNutrition;
+            }
             return names;
           });
           return { titles: titles, items: items };
@@ -2227,6 +2278,8 @@
       document.getElementById('lbl-cust-name').textContent = t.namePlaceholder;
       document.getElementById('cust-name').setAttribute('aria-label', t.namePlaceholder);
       setMenuStatus(menuLoadStatus);
+      var nutritionText = NUTRITION_TEXT[currentLang] || NUTRITION_TEXT.en;
+      document.getElementById('nutrition-footnote').textContent = nutritionText.disclaimer;
 
       document.getElementById('cart-title').innerText = t.cartTitle;
       document.getElementById('cust-name').placeholder = t.namePlaceholder;
@@ -2244,6 +2297,85 @@
       if (shareBtn) shareBtn.setAttribute('aria-label', t.shareLabel || UI_TRANSLATIONS.en.shareLabel);
       updateReorderBanner();
       applyStaticTexts();
+    }
+
+    function getNutritionForItem(item, cat, isFoodTab) {
+      if (!window.Nutrition) return null;
+      var categoryName = cat && ((cat.titles && cat.titles.ru) || cat.name) || '';
+      if (Nutrition.isDrinkItem(item, categoryName, isFoodTab)) return null;
+      if (item.nutrition && item.nutrition.matchedFor) {
+        var sourceName = item.ru || item.name || item.en || '';
+        if (Nutrition.normalizeName(item.nutrition.matchedFor) !== Nutrition.normalizeName(sourceName)) return null;
+      }
+      if (item.nutrition && Nutrition.validNutrition(item.nutrition)) return item.nutrition;
+      if (!Object.prototype.hasOwnProperty.call(item, 'nutrition') && Nutrition.getBundledNutrition) {
+        return Nutrition.getBundledNutrition(item);
+      }
+      return null;
+    }
+
+    function formatNutritionNumber(value, isCalories) {
+      var number = Number(value) || 0;
+      var rounded = isCalories ? Math.round(number) : Math.round(number * 10) / 10;
+      return String(rounded);
+    }
+
+    function createNutritionDetails(item, cat, isFoodTab) {
+      var nutrition = getNutritionForItem(item, cat, isFoodTab);
+      if (!nutrition) return null;
+      var t = NUTRITION_TEXT[currentLang] || NUTRITION_TEXT.en;
+      var details = document.createElement('details');
+      details.className = 'nutrition-details';
+      var summary = document.createElement('summary');
+      summary.textContent = t.label + ' · ' + formatNutritionNumber(nutrition.calories, true) + ' ' + t.kcal;
+      summary.setAttribute('aria-label', t.label + ': ' + t.calories + ' ' + formatNutritionNumber(nutrition.calories, true) + ' ' + t.kcal);
+
+      var content = document.createElement('div');
+      content.className = 'nutrition-content';
+      ['calories', 'protein', 'fat', 'carbs'].forEach(function(field) {
+        var row = document.createElement('div');
+        row.className = 'nutrition-row';
+        var label = document.createElement('span');
+        label.textContent = t[field];
+        var value = document.createElement('strong');
+        value.textContent = formatNutritionNumber(nutrition[field], field === 'calories') + ' ' + (field === 'calories' ? t.kcal : t.grams);
+        row.appendChild(label);
+        row.appendChild(value);
+        content.appendChild(row);
+      });
+
+      var basis = document.createElement('div');
+      basis.className = 'nutrition-basis';
+      basis.textContent = nutrition.basis === 'serving' ? (NUTRITION_PER_SERVING[currentLang] || NUTRITION_PER_SERVING.en) : t.per100;
+      content.appendChild(basis);
+
+      var sourceLine = document.createElement('div');
+      sourceLine.className = 'nutrition-source';
+      sourceLine.appendChild(document.createTextNode(t.source + ': '));
+      var sourceUrl = String(nutrition.sourceUrl || '');
+      if (!/^https?:\/\//i.test(sourceUrl) && nutrition.source === (window.Nutrition && Nutrition.SOURCE_NAME)) {
+        sourceUrl = (window.Nutrition && Nutrition.SOURCE_HOME) || 'https://fdc.nal.usda.gov/';
+      }
+      if (/^https?:\/\//i.test(sourceUrl)) {
+        var sourceLink = document.createElement('a');
+        sourceLink.className = 'nutrition-source-link';
+        sourceLink.href = sourceUrl;
+        sourceLink.target = '_blank';
+        sourceLink.rel = 'noopener noreferrer';
+        sourceLink.textContent = nutrition.source || (window.Nutrition && Nutrition.SOURCE_NAME) || 'USDA FoodData Central';
+        sourceLine.appendChild(sourceLink);
+      } else {
+        sourceLine.appendChild(document.createTextNode(nutrition.source || (window.Nutrition && Nutrition.SOURCE_NAME) || 'USDA FoodData Central'));
+      }
+      content.appendChild(sourceLine);
+
+      var disclaimer = document.createElement('div');
+      disclaimer.className = 'nutrition-disclaimer';
+      disclaimer.textContent = t.disclaimer;
+      content.appendChild(disclaimer);
+      details.appendChild(summary);
+      details.appendChild(content);
+      return details;
     }
 
     function buildMenuGrid(containerId, categories, isFoodTab) {
@@ -2287,6 +2419,8 @@
           var displayName = getLocalizedName(item);
           var itemDiv = document.createElement('div');
           itemDiv.className = 'menu-item';
+          var nutritionDetails = createNutritionDetails(item, cat, isFoodTab);
+          if (nutritionDetails) itemDiv.className += ' has-nutrition';
           itemDiv.style.setProperty('--item-i', Math.min(itemIndex, 10));
           itemDiv.dataset.search = [displayName, item.ru, item.kk, item.en].filter(Boolean).join(' ').toLowerCase();
 
@@ -2305,6 +2439,7 @@
           name.className = 'name-main';
           name.textContent = displayName;
           names.appendChild(name);
+          if (nutritionDetails) names.appendChild(nutritionDetails);
 
           var dots = document.createElement('span');
           dots.className = 'item-dots';

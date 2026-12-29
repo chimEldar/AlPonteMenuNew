@@ -78,6 +78,13 @@
   .section-tab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
 
   .add-cat-row { margin-bottom: 16px; }
+  .admin-secondary-actions { display: grid; gap: 8px; }
+  .usda-settings { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); font-size: 12px; }
+  .usda-settings summary { cursor: pointer; color: var(--purple-light); }
+  .usda-settings .field { margin: 10px 0; }
+  .usda-settings input { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); color: var(--text); }
+  .usda-settings .btn { padding: 8px 10px; font-size: 12px; }
+  #usda-api-status { display: inline-block; margin-left: 8px; font-size: 11px; }
 
   .category-card {
     background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
@@ -138,6 +145,40 @@
   .translation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
   .translation-grid .field { margin-bottom: 0; }
   @media (max-width: 440px) { .translation-grid { grid-template-columns: 1fr; } }
+
+  /* --- Approximate nutrition (BJU) --- */
+  .nutrition-section {
+    margin: 16px 0 4px; padding: 14px; border: 1px solid var(--border);
+    border-radius: 12px; background: rgba(255,255,255,0.025);
+  }
+  .nutrition-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .nutrition-section h3 { font-size: 14px; color: var(--purple-light); }
+  .nutrition-hint { margin: 8px 0 12px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .nutrition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nutrition-grid .field { margin-bottom: 0; }
+  .nutrition-grid input { padding: 9px 10px; font-size: 13px; }
+  .nutrition-source-field { margin-top: 12px; }
+  .nutrition-status { min-height: 16px; margin-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .nutrition-status.error { color: var(--danger); }
+  .nutrition-status.success { color: var(--success); }
+  .item-macros { display: block; margin-top: 3px; color: var(--muted); font-size: 10.5px; line-height: 1.35; }
+  .nutrition-section[hidden] { display: none; }
+  .nutrition-review-box { max-width: 680px; }
+  .nutrition-review-intro { margin: -6px 0 14px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .nutrition-review-list { display: grid; gap: 8px; max-height: 48vh; overflow-y: auto; padding-right: 4px; }
+  .nutrition-review-item {
+    display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 9px; align-items: start;
+    padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); cursor: pointer;
+  }
+  .nutrition-review-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--purple); }
+  .nutrition-review-name { display: block; font-size: 13px; }
+  .nutrition-review-match { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+  .nutrition-review-values { color: var(--purple-light); font-size: 11px; white-space: nowrap; text-align: right; }
+  @media (max-width: 520px) {
+    .nutrition-review-item { grid-template-columns: 24px minmax(0, 1fr); }
+    .nutrition-review-values { grid-column: 2; text-align: left; white-space: normal; }
+  }
+  @media (max-width: 360px) { .nutrition-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -178,8 +219,19 @@
     <button class="section-tab" id="tab-bar" role="tab" aria-selected="false" onclick="switchSection('bar')">БАР</button>
   </div>
 
-  <div class="add-cat-row">
+  <div class="add-cat-row admin-secondary-actions">
     <button class="btn btn-ghost btn-block" onclick="openCategoryModal()">+ Добавить категорию</button>
+    <button class="btn btn-ghost btn-block" id="fill-nutrition-btn" onclick="fillAllNutrition()">≈ Найти БЖУ для всех блюд</button>
+    <details class="usda-settings">
+      <summary>USDA API key (необязательно)</summary>
+      <div class="field">
+        <label for="usda-api-key">Свой ключ для массового поиска</label>
+        <input type="password" id="usda-api-key" autocomplete="off" placeholder="DEMO_KEY">
+      </div>
+      <button class="btn btn-ghost" type="button" onclick="saveUsdaApiKey()">Сохранить в этом браузере</button>
+      <span id="usda-api-status" role="status" aria-live="polite"></span>
+      <p class="nutrition-hint">Ключ не попадает в репозиторий. Без него используется ограниченный DEMO_KEY; значения всё равно требуют проверки.</p>
+    </details>
   </div>
 
   <div id="categories-container"></div>
@@ -209,6 +261,24 @@
       <label for="item-image">Ссылка на фото (URL)</label>
       <input type="text" id="item-image" placeholder="https://...">
     </div>
+    <section class="nutrition-section" id="item-nutrition-section" aria-labelledby="nutrition-title">
+      <div class="nutrition-section-head">
+        <h3 id="nutrition-title">Приблизительное БЖУ</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="find-nutrition-btn" onclick="findNutrition()">Найти из интернета</button>
+      </div>
+      <p class="nutrition-hint">USDA FoodData Central: значения на 100 г. Проверьте найденное блюдо и нажмите «Сохранить» — без вашего подтверждения БЖУ не попадут в меню. Напитки не заполняются.</p>
+      <div class="nutrition-grid">
+        <div class="field"><label for="item-calories">Ккал / 100 г</label><input type="number" id="item-calories" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="item-protein">Белки, г / 100 г</label><input type="number" id="item-protein" min="0" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label for="item-fat">Жиры, г / 100 г</label><input type="number" id="item-fat" min="0" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label for="item-carbs">Углеводы, г / 100 г</label><input type="number" id="item-carbs" min="0" step="0.1" inputmode="decimal"></div>
+      </div>
+      <div class="field nutrition-source-field">
+        <label for="item-nutrition-source">Источник</label>
+        <input type="text" id="item-nutrition-source" placeholder="USDA FoodData Central или ручной расчёт">
+      </div>
+      <div class="nutrition-status" id="nutrition-status" role="status" aria-live="polite"></div>
+    </section>
     <details class="translations">
       <summary>Переводы названия</summary>
       <div class="translation-grid">
@@ -245,9 +315,23 @@
   </div>
 </div>
 
+<!-- Review mass nutrition lookup before applying it to the menu -->
+<div class="overlay" id="nutrition-review-modal" role="dialog" aria-modal="true" aria-labelledby="nutrition-review-title" aria-hidden="true">
+  <div class="modal-box nutrition-review-box" tabindex="-1">
+    <h2 id="nutrition-review-title">Проверка приблизительного БЖУ</h2>
+    <p class="nutrition-review-intro" id="nutrition-review-intro">Снимите галочки с неточных совпадений. Выбранные значения будут применены к меню только после нажатия кнопки ниже; сохранение в Firebase — отдельное действие.</p>
+    <div class="nutrition-review-list" id="nutrition-review-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" onclick="closeNutritionReview()">Отмена</button>
+      <button class="btn btn-primary" type="button" onclick="applyNutritionReview()">Применить выбранные</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="nutrition.js"></script>
 <script src="branch-menus.js"></script>
 <script src="menu-translations.js"></script>
 <script>
@@ -361,7 +445,39 @@
   let modalReturnFocus = null;
   let editingItemCtx = null; // { catId, itemId } or { catId } for new
   let editingCategoryId = null; // id or null for new
+  let nutritionMeta = null;
+  let nutritionRequestId = 0;
+  let pendingNutritionImport = [];
+  let nutritionImportRunning = false;
   const TRANSLATION_LANGS = ['kk', 'en', 'tr', 'uz', 'de', 'fr', 'es', 'zh', 'ko'];
+
+  // Keep the source metadata, but make manual edits visible in the saved record.
+  ['item-calories', 'item-protein', 'item-fat', 'item-carbs', 'item-nutrition-source'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function() {
+      if (nutritionMeta) nutritionMeta.manuallyAdjusted = true;
+    });
+  });
+
+  function saveUsdaApiKey() {
+    const input = document.getElementById('usda-api-key');
+    const status = document.getElementById('usda-api-status');
+    const key = input.value.trim();
+    try {
+      if (key) localStorage.setItem('ap_usda_api_key', key);
+      else localStorage.removeItem('ap_usda_api_key');
+      input.value = '';
+      input.placeholder = key ? 'Сохранённый ключ' : 'DEMO_KEY';
+      status.textContent = key ? 'Сохранено локально ✓' : 'Используется DEMO_KEY';
+    } catch (error) {
+      status.textContent = 'Не удалось сохранить ключ в этом браузере';
+    }
+  }
+  try {
+    if (localStorage.getItem('ap_usda_api_key')) {
+      document.getElementById('usda-api-key').placeholder = 'Сохранённый ключ';
+      document.getElementById('usda-api-status').textContent = 'Используется сохранённый ключ';
+    }
+  } catch (error) {}
 
   function uid() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -470,6 +586,15 @@
     render();
   }
 
+  function hasCurrentNutrition(item) {
+    if (!item.nutrition || !window.Nutrition || !Nutrition.validNutrition(item.nutrition)) return false;
+    if (item.nutrition.matchedFor) {
+      const sourceName = item.name || item.ru || item.en || '';
+      if (Nutrition.normalizeName(item.nutrition.matchedFor) !== Nutrition.normalizeName(sourceName)) return false;
+    }
+    return true;
+  }
+
   // --- Render ---
   function render() {
     const container = document.getElementById('categories-container');
@@ -530,6 +655,12 @@
         price.className = 'price'; price.textContent = (item.price || 0).toLocaleString() + ' ₸';
         info.appendChild(name);
         info.appendChild(price);
+        if (hasCurrentNutrition(item) && !Nutrition.isDrinkItem(item, cat.name, currentSection !== 'bar')) {
+          const macros = document.createElement('span');
+          macros.className = 'item-macros';
+          macros.textContent = '≈ ' + (item.nutrition.calories || 0) + ' ккал · Б ' + (item.nutrition.protein || 0) + ' г · Ж ' + (item.nutrition.fat || 0) + ' г · У ' + (item.nutrition.carbs || 0) + ' г / 100 г';
+          info.appendChild(macros);
+        }
 
         const rowActions = document.createElement('div');
         rowActions.className = 'item-row-actions';
@@ -561,7 +692,23 @@
   }
 
   // --- Item modal ---
+  function setNutritionStatus(message, type) {
+    const status = document.getElementById('nutrition-status');
+    status.textContent = message || '';
+    status.className = 'nutrition-status' + (type ? ' ' + type : '');
+  }
+
+  function fillNutritionFields(nutrition) {
+    nutritionMeta = nutrition ? JSON.parse(JSON.stringify(nutrition)) : null;
+    ['calories', 'protein', 'fat', 'carbs'].forEach(function(field) {
+      document.getElementById('item-' + field).value = nutrition && nutrition[field] != null ? nutrition[field] : '';
+    });
+    document.getElementById('item-nutrition-source').value = nutrition && nutrition.source ? nutrition.source : '';
+    setNutritionStatus(nutrition ? 'Текущие значения БЖУ на 100 г. Их можно исправить вручную.' : '', '');
+  }
+
   function openItemModal(catId, itemId) {
+    nutritionRequestId += 1;
     editingItemCtx = { catId: catId, itemId: itemId };
     const cat = state[currentSection].find(function(c) { return c.id === catId; });
     const item = itemId ? cat.items.find(function(i) { return i.id === itemId; }) : null;
@@ -569,6 +716,10 @@
     document.getElementById('item-name').value = item ? item.name : '';
     document.getElementById('item-price').value = item ? item.price : '';
     document.getElementById('item-image').value = item ? (item.image || '') : '';
+    const isDrink = window.Nutrition && Nutrition.isDrinkItem(item || {}, cat.name, currentSection !== 'bar');
+    document.getElementById('item-nutrition-section').hidden = Boolean(isDrink);
+    document.getElementById('find-nutrition-btn').disabled = false;
+    fillNutritionFields(item && item.nutrition);
     TRANSLATION_LANGS.forEach(function(lang) {
       document.getElementById('item-name-' + lang).value = item && item.translations ? (item.translations[lang] || '') : '';
     });
@@ -579,12 +730,223 @@
     document.getElementById('item-name').focus();
   }
   function closeItemModal() {
+    nutritionRequestId += 1;
     const modal = document.getElementById('item-modal');
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     editingItemCtx = null;
+    nutritionMeta = null;
+    setNutritionStatus('', '');
     restoreModalFocus();
   }
+
+  function readNutritionFields() {
+    if (document.getElementById('item-nutrition-section').hidden) return null;
+    const values = {};
+    let hasValue = false;
+    let hasError = false;
+    ['calories', 'protein', 'fat', 'carbs'].forEach(function(field) {
+      const raw = document.getElementById('item-' + field).value.trim();
+      values[field] = raw;
+      if (raw) hasValue = true;
+      const number = Number(raw.replace(',', '.'));
+      if (raw && (!isFinite(number) || number < 0)) hasError = true;
+    });
+    if (!hasValue) return null;
+    if (hasError || Object.keys(values).some(function(field) { return !values[field]; })) {
+      alert('Заполните все четыре показателя БЖУ неотрицательными числами, либо очистите их все');
+      return false;
+    }
+    const nutrition = nutritionMeta ? JSON.parse(JSON.stringify(nutritionMeta)) : {};
+    ['calories', 'protein', 'fat', 'carbs'].forEach(function(field) {
+      nutrition[field] = Number(values[field].replace(',', '.'));
+    });
+    nutrition.basis = '100g';
+    nutrition.servingGrams = 100;
+    nutrition.source = document.getElementById('item-nutrition-source').value.trim() || nutrition.source || 'Ручной ввод';
+    nutrition.updatedAt = new Date().toISOString();
+    return nutrition;
+  }
+
+  async function findNutrition() {
+    if (!window.Nutrition) { setNutritionStatus('Модуль БЖУ не загружен.', 'error'); return; }
+    const name = document.getElementById('item-name').value.trim();
+    if (!name) { setNutritionStatus('Сначала укажите название блюда.', 'error'); document.getElementById('item-name').focus(); return; }
+    if (document.getElementById('item-nutrition-section').hidden) return;
+    const englishName = document.getElementById('item-name-en').value.trim();
+    const requestId = ++nutritionRequestId;
+    const button = document.getElementById('find-nutrition-btn');
+    button.disabled = true;
+    setNutritionStatus('Ищем приблизительные значения в USDA FoodData Central…', '');
+    try {
+      const result = await Nutrition.lookup(name, englishName, {
+        fetch: window.fetch ? window.fetch.bind(window) : undefined
+      });
+      if (requestId !== nutritionRequestId) return;
+      if (!result || !result.nutrition) {
+        setNutritionStatus('Не найдено подходящего продукта. Попробуйте уточнить название или введите БЖУ вручную.', 'error');
+        return;
+      }
+      fillNutritionFields(result.nutrition);
+      nutritionMeta.matchedFor = name;
+      setNutritionStatus('Найдено: ' + (result.nutrition.matchedDescription || (result.food && result.food.description) || 'продукт USDA') + '. Проверьте совпадение и значения, затем нажмите «Сохранить».', 'success');
+    } catch (error) {
+      if (requestId !== nutritionRequestId) return;
+      let message = 'Не удалось получить БЖУ: ' + (error && error.message ? error.message : 'ошибка сети');
+      if (error && error.status === 429) message = 'Лимит демо-ключа USDA исчерпан. Попробуйте позже или введите БЖУ вручную.';
+      if (error && error.status === 403) message = 'USDA отклонил ключ API. Проверьте ключ или введите БЖУ вручную.';
+      setNutritionStatus(message, 'error');
+    } finally {
+      if (requestId === nutritionRequestId) button.disabled = false;
+    }
+  }
+
+  function nutritionImportTargets() {
+    const targets = [];
+    if (!state) return targets;
+    ['food', 'bar'].forEach(function(section) {
+      (state[section] || []).forEach(function(cat) {
+        (cat.items || []).forEach(function(item) {
+          if (Nutrition.isDrinkItem(item, cat.name, section !== 'bar')) return;
+          if (hasCurrentNutrition(item)) return;
+          targets.push({ section: section, catId: cat.id, itemId: item.id, item: item });
+        });
+      });
+    });
+    return targets;
+  }
+
+  async function fillAllNutrition() {
+    if (nutritionImportRunning) return;
+    if (!state || !window.Nutrition) { document.getElementById('save-status').textContent = 'Сначала загрузите меню и модуль БЖУ.'; return; }
+    const targets = nutritionImportTargets();
+    if (!targets.length) { document.getElementById('save-status').textContent = 'У всех блюд уже есть БЖУ; напитки не изменяются.'; return; }
+    if (!confirm('Найти приблизительные БЖУ для ' + targets.length + ' блюд через USDA FoodData Central?\n\nЗначения будут показаны для проверки. Ничто не сохранится в Firebase, пока вы не примените выбранные результаты и не нажмёте «Сохранить изменения».')) return;
+
+    const importBranchId = currentBranchId;
+    nutritionImportRunning = true;
+    pendingNutritionImport = [];
+    const button = document.getElementById('fill-nutrition-btn');
+    const branchSelect = document.getElementById('admin-branch-select');
+    const status = document.getElementById('save-status');
+    button.disabled = true;
+    branchSelect.disabled = true;
+    let failed = 0;
+    let stoppedForLimit = false;
+    try {
+      for (let index = 0; index < targets.length; index++) {
+        const target = targets[index];
+        status.textContent = 'Поиск БЖУ ' + (index + 1) + ' из ' + targets.length + ': ' + target.item.name + '…';
+        try {
+          const result = await Nutrition.lookup(target.item.name, target.item.translations && target.item.translations.en, { cache: true, maxQueries: 2, pageSize: 3 });
+          if (result && result.nutrition) {
+            pendingNutritionImport.push({
+              branchId: importBranchId,
+              section: target.section,
+              catId: target.catId,
+              itemId: target.itemId,
+              name: target.item.name,
+              nutrition: result.nutrition
+            });
+          } else failed++;
+        } catch (error) {
+          failed++;
+          if (error && (error.status === 429 || error.status === 403)) {
+            stoppedForLimit = true;
+            break;
+          }
+        }
+        // Yield to the browser so the progress message remains visible.
+        await new Promise(function(resolve) { setTimeout(resolve, 0); });
+      }
+    } finally {
+      nutritionImportRunning = false;
+      button.disabled = false;
+      branchSelect.disabled = false;
+    }
+
+    if (currentBranchId !== importBranchId) {
+      pendingNutritionImport = [];
+      status.textContent = 'Филиал изменён во время поиска. Повторите массовый поиск для текущего филиала.';
+      return;
+    }
+
+    if (pendingNutritionImport.length) {
+      document.getElementById('nutrition-review-intro').textContent = 'Найдено ' + pendingNutritionImport.length + ' совпадений' + (failed ? '; не найдено или ошибка: ' + failed : '') + (stoppedForLimit ? '. Лимит API остановил поиск; проверьте полученные значения и попробуйте позже.' : '') + '. Снимите галочки с неточных совпадений. Firebase не изменится до отдельного сохранения.';
+      openNutritionReview();
+    } else {
+      status.textContent = stoppedForLimit
+        ? 'Не удалось получить БЖУ из-за лимита или ключа USDA. Попробуйте позже или заполните значения вручную.'
+        : 'Не найдено подходящих продуктов. Уточните названия или введите БЖУ вручную.';
+    }
+  }
+
+  function openNutritionReview() {
+    const list = document.getElementById('nutrition-review-list');
+    list.innerHTML = '';
+    pendingNutritionImport.forEach(function(result, index) {
+      const label = document.createElement('label');
+      label.className = 'nutrition-review-item';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = true;
+      checkbox.setAttribute('data-nutrition-index', String(index));
+      checkbox.setAttribute('aria-label', 'Применить БЖУ для ' + result.name);
+      const info = document.createElement('span');
+      const name = document.createElement('strong');
+      name.className = 'nutrition-review-name'; name.textContent = result.name;
+      const match = document.createElement('span');
+      match.className = 'nutrition-review-match'; match.textContent = result.nutrition.matchedDescription || 'Продукт USDA';
+      info.appendChild(name); info.appendChild(match);
+      const values = document.createElement('span');
+      values.className = 'nutrition-review-values';
+      values.textContent = '≈ ' + result.nutrition.calories + ' ккал · Б ' + result.nutrition.protein + ' · Ж ' + result.nutrition.fat + ' · У ' + result.nutrition.carbs;
+      label.appendChild(checkbox); label.appendChild(info); label.appendChild(values);
+      list.appendChild(label);
+    });
+    const modal = document.getElementById('nutrition-review-modal');
+    modalReturnFocus = document.activeElement;
+    modal.setAttribute('aria-hidden', 'false');
+    modal.classList.add('open');
+    const first = list.querySelector('input[type="checkbox"]');
+    if (first) first.focus();
+  }
+
+  function closeNutritionReview() {
+    const modal = document.getElementById('nutrition-review-modal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    pendingNutritionImport = [];
+    restoreModalFocus();
+  }
+
+  function applyNutritionReview() {
+    const selected = Array.prototype.slice.call(document.querySelectorAll('#nutrition-review-list input[type="checkbox"]:checked')).map(function(input) {
+      return Number(input.getAttribute('data-nutrition-index'));
+    });
+    if (!selected.length) {
+      document.getElementById('nutrition-review-intro').textContent = 'Выберите хотя бы одно совпадение или нажмите «Отмена».';
+      return;
+    }
+    const results = pendingNutritionImport;
+    let applied = 0;
+    selected.forEach(function(index) {
+      const result = results[index];
+      if (!result || result.branchId !== currentBranchId || !state || !state[result.section]) return;
+      const cat = state[result.section].find(function(c) { return c.id === result.catId; });
+      const item = cat && (cat.items || []).find(function(i) { return i.id === result.itemId; });
+      if (!item) return;
+      item.nutrition = JSON.parse(JSON.stringify(result.nutrition));
+      item.nutrition.matchedFor = result.name;
+      applied++;
+    });
+    if (!applied) { document.getElementById('nutrition-review-intro').textContent = 'Эти блюда уже недоступны. Обновите список меню.'; return; }
+    hasUnsavedChanges = true;
+    closeNutritionReview();
+    render();
+    document.getElementById('save-status').textContent = 'Применено БЖУ: ' + applied + '. Проверьте меню и нажмите «Сохранить изменения».';
+  }
+
   function submitItemModal() {
     const name = document.getElementById('item-name').value.trim();
     const priceValue = document.getElementById('item-price').value.trim();
@@ -596,14 +958,24 @@
       if (translation) translations[lang] = translation;
     });
     if (!name || !priceValue || !Number.isInteger(price) || price < 0) { alert('Укажите название и целую цену не меньше нуля'); return; }
+    let nutrition = readNutritionFields();
+    if (nutrition === false) return;
+    if (nutrition && nutrition.matchedFor && nutrition.matchedFor !== name) {
+      nutrition = null;
+      alert('Название изменено после поиска БЖУ. Старые значения очищены — повторите поиск для нового названия.');
+    }
 
     const cat = state[currentSection].find(function(c) { return c.id === editingItemCtx.catId; });
     if (editingItemCtx.itemId) {
       const item = cat.items.find(function(i) { return i.id === editingItemCtx.itemId; });
       item.name = name; item.price = price; item.image = image; item.translations = translations;
+      if (nutrition) item.nutrition = nutrition;
+      else delete item.nutrition;
     } else {
       cat.items = cat.items || [];
-      cat.items.push({ id: uid(), name: name, price: price, image: image, translations: translations });
+      const newItem = { id: uid(), name: name, price: price, image: image, translations: translations };
+      if (nutrition) newItem.nutrition = nutrition;
+      cat.items.push(newItem);
     }
     hasUnsavedChanges = true;
     closeItemModal();
@@ -677,6 +1049,7 @@
     if (!modal) return;
     if (event.key === 'Escape') {
       if (modal.id === 'item-modal') closeItemModal();
+      else if (modal.id === 'nutrition-review-modal') closeNutritionReview();
       else closeCategoryModal();
     } else if (event.key === 'Tab') {
       const focusable = modal.querySelectorAll('button:not([disabled]), input:not([disabled]), summary, [tabindex]:not([tabindex="-1"])');
