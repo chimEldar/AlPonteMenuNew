@@ -78,6 +78,13 @@
   .section-tab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
 
   .add-cat-row { margin-bottom: 16px; }
+  .admin-secondary-actions { display: grid; gap: 8px; }
+  .usda-settings { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); font-size: 12px; }
+  .usda-settings summary { cursor: pointer; color: var(--purple-light); }
+  .usda-settings .field { margin: 10px 0; }
+  .usda-settings input { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); color: var(--text); }
+  .usda-settings .btn { padding: 8px 10px; font-size: 12px; }
+  #usda-api-status { display: inline-block; margin-left: 8px; font-size: 11px; }
 
   .category-card {
     background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
@@ -138,6 +145,86 @@
   .translation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
   .translation-grid .field { margin-bottom: 0; }
   @media (max-width: 440px) { .translation-grid { grid-template-columns: 1fr; } }
+
+  /* --- Approximate nutrition (BJU) --- */
+  .nutrition-section {
+    margin: 16px 0 4px; padding: 14px; border: 1px solid var(--border);
+    border-radius: 12px; background: rgba(255,255,255,0.025);
+  }
+  .nutrition-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .nutrition-section h3 { font-size: 14px; color: var(--purple-light); }
+  .nutrition-hint { margin: 8px 0 12px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .nutrition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nutrition-grid .field { margin-bottom: 0; }
+  .nutrition-grid input { padding: 9px 10px; font-size: 13px; }
+  .nutrition-source-field { margin-top: 12px; }
+  .nutrition-status { min-height: 16px; margin-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .nutrition-status.error { color: var(--danger); }
+  .nutrition-status.success { color: var(--success); }
+  .item-macros { display: block; margin-top: 3px; color: var(--muted); font-size: 10.5px; line-height: 1.35; }
+  .nutrition-section[hidden] { display: none; }
+  .nutrition-review-box { max-width: 680px; }
+  .nutrition-review-intro { margin: -6px 0 14px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .nutrition-review-list { display: grid; gap: 8px; max-height: 48vh; overflow-y: auto; padding-right: 4px; }
+  .nutrition-review-item {
+    display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 9px; align-items: start;
+    padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); cursor: pointer;
+  }
+  .nutrition-review-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--purple); }
+  .nutrition-review-name { display: block; font-size: 13px; }
+  .nutrition-review-match { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+  .nutrition-review-values { color: var(--purple-light); font-size: 11px; white-space: nowrap; text-align: right; }
+  @media (max-width: 520px) {
+    .nutrition-review-item { grid-template-columns: 24px minmax(0, 1fr); }
+    .nutrition-review-values { grid-column: 2; text-align: left; white-space: normal; }
+  }
+  @media (max-width: 360px) { .nutrition-grid { grid-template-columns: 1fr; } }
+  .section-tabs { flex-wrap: wrap; }
+  .section-tab { min-width: 120px; }
+  #reservations-admin { margin-top: 8px; }
+  .reservation-admin-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .reservation-admin-head h2 { font-size: 18px; margin-bottom: 4px; }
+  .reservation-admin-head p, .reservation-admin-hint { color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .admin-subtabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .admin-subtabs .btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .reservations-list { display: grid; gap: 10px; }
+  .reservation-list-item { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+  .reservation-list-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .reservation-list-name { font-size: 15px; font-weight: 700; }
+  .reservation-list-contact { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .reservation-status-badge { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+  .reservation-status-badge.pending { color: #ffd58a; background: rgba(255, 193, 94, .12); }
+  .reservation-status-badge.confirmed { color: #8ce6bd; background: rgba(46, 204, 143, .12); }
+  .reservation-status-badge.cancelled { color: #ff9cab; background: rgba(224, 69, 95, .12); }
+  .reservation-list-meta { display: grid; gap: 5px; margin: 12px 0; color: var(--text); font-size: 12px; line-height: 1.4; }
+  .reservation-list-comment { color: var(--muted); }
+  .reservation-list-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .reservation-list-actions .btn { min-height: 36px; }
+  .reservation-empty-admin { padding: 24px 12px; color: var(--muted); text-align: center; font-size: 13px; }
+  .floor-settings { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 14px; }
+  .floor-settings label { display: grid; gap: 5px; color: var(--muted); font-size: 11px; }
+  .floor-settings input { width: 82px; padding: 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); color: var(--text); }
+  .floor-plan-grid { display: grid; gap: 8px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.025); }
+  .floor-cell { min-height: 76px; padding: 5px; border: 1px dashed rgba(224,30,132,.22); border-radius: 10px; }
+  .floor-table { width: 100%; height: 100%; min-height: 64px; padding: 8px; border: 1px solid var(--purple); border-radius: 9px; background: var(--panel-2); color: var(--text); cursor: pointer; font-size: 11px; line-height: 1.35; }
+  .floor-table strong { display: block; color: var(--purple-light); font-size: 12px; }
+  .floor-plan-tables { display: grid; gap: 8px; margin-bottom: 14px; }
+  .floor-table-editor { display: grid; grid-template-columns: minmax(120px, 1.4fr) 80px 62px 62px auto; gap: 7px; align-items: end; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+  .floor-table-editor label { display: grid; gap: 4px; color: var(--muted); font-size: 10px; }
+  .floor-table-editor input { min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--panel-2); color: var(--text); font-size: 12px; }
+  .floor-table-editor .icon-btn { width: 36px; height: 36px; }
+  .floor-save-btn { width: 100%; padding: 12px; }
+  .floor-plan-status { min-height: 18px; margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .floor-plan-status.error { color: var(--danger); }
+  .floor-plan-status.success { color: var(--success); }
+  @media (max-width: 560px) {
+    .section-tab { min-width: 0; padding: 9px 6px; font-size: 11px; }
+    .reservation-admin-head { display: block; }
+    .reservation-admin-head .btn { margin-top: 10px; }
+    .floor-table-editor { grid-template-columns: 1fr 1fr; }
+    .floor-table-editor label:first-child { grid-column: 1 / -1; }
+    .floor-table-editor .icon-btn { justify-self: start; }
+  }
 </style>
 </head>
 <body>
@@ -176,13 +263,54 @@
   <div class="section-tabs" role="tablist" aria-label="Разделы меню">
     <button class="section-tab active" id="tab-food" role="tab" aria-selected="true" onclick="switchSection('food')">МЕНЮ</button>
     <button class="section-tab" id="tab-bar" role="tab" aria-selected="false" onclick="switchSection('bar')">БАР</button>
+    <button class="section-tab" id="tab-reservations" role="tab" aria-selected="false" onclick="switchSection('reservations')">БРОНИРОВАНИЯ</button>
   </div>
 
-  <div class="add-cat-row">
+  <div class="add-cat-row admin-secondary-actions">
     <button class="btn btn-ghost btn-block" onclick="openCategoryModal()">+ Добавить категорию</button>
+    <button class="btn btn-ghost btn-block" id="fill-nutrition-btn" onclick="fillAllNutrition()">≈ Найти БЖУ для всех блюд</button>
+    <details class="usda-settings">
+      <summary>USDA API key (необязательно)</summary>
+      <div class="field">
+        <label for="usda-api-key">Свой ключ для массового поиска</label>
+        <input type="password" id="usda-api-key" autocomplete="off" placeholder="DEMO_KEY">
+      </div>
+      <button class="btn btn-ghost" type="button" onclick="saveUsdaApiKey()">Сохранить в этом браузере</button>
+      <span id="usda-api-status" role="status" aria-live="polite"></span>
+      <p class="nutrition-hint">Ключ не попадает в репозиторий. Без него используется ограниченный DEMO_KEY; значения всё равно требуют проверки.</p>
+    </details>
   </div>
 
   <div id="categories-container"></div>
+
+  <section id="reservations-admin" hidden aria-label="Бронирования и расположение столов">
+    <div class="reservation-admin-head">
+      <div>
+        <h2>Бронирования</h2>
+        <p>Заявки гостей и схема зала для выбранного филиала.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" onclick="loadAdminReservationData(currentBranchId, true)">Обновить</button>
+    </div>
+    <div class="admin-subtabs" role="tablist" aria-label="Разделы бронирования">
+      <button class="btn btn-ghost" id="reservations-list-tab" type="button" role="tab" aria-selected="true" onclick="showReservationAdminTab('list')">Заявки</button>
+      <button class="btn btn-ghost" id="floor-plan-tab" type="button" role="tab" aria-selected="false" onclick="showReservationAdminTab('layout')">Схема столов</button>
+    </div>
+    <div id="reservations-list-panel">
+      <div id="reservations-list" class="reservations-list"></div>
+    </div>
+    <div id="floor-plan-panel" hidden>
+      <p class="reservation-admin-hint">Расставьте столы по клеткам сетки. Изменения видны гостям только после отдельного сохранения схемы.</p>
+      <div class="floor-settings">
+        <label>Рядов <input type="number" id="floor-rows" min="1" max="8" step="1" value="3" onchange="floorDimensionsChanged()"></label>
+        <label>Колонок <input type="number" id="floor-columns" min="1" max="8" step="1" value="2" onchange="floorDimensionsChanged()"></label>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="addFloorTable()">+ Добавить стол</button>
+      </div>
+      <div id="floor-plan-grid" class="floor-plan-grid" aria-label="Схема расположения столов"></div>
+      <div id="floor-plan-tables" class="floor-plan-tables"></div>
+      <button class="btn btn-primary floor-save-btn" type="button" id="floor-save-btn" onclick="saveFloorPlan()">Сохранить схему</button>
+      <div id="floor-plan-status" class="floor-plan-status" role="status" aria-live="polite"></div>
+    </div>
+  </section>
 </div>
 
 <div id="save-bar" style="display:none;">
@@ -209,6 +337,24 @@
       <label for="item-image">Ссылка на фото (URL)</label>
       <input type="text" id="item-image" placeholder="https://...">
     </div>
+    <section class="nutrition-section" id="item-nutrition-section" aria-labelledby="nutrition-title">
+      <div class="nutrition-section-head">
+        <h3 id="nutrition-title">Приблизительное БЖУ</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="find-nutrition-btn" onclick="findNutrition()">Найти из интернета</button>
+      </div>
+      <p class="nutrition-hint">USDA FoodData Central: значения на 100 г. Проверьте найденное блюдо и нажмите «Сохранить» — без вашего подтверждения БЖУ не попадут в меню. Напитки не заполняются.</p>
+      <div class="nutrition-grid">
+        <div class="field"><label for="item-calories">Ккал / 100 г</label><input type="number" id="item-calories" min="0" step="1" inputmode="decimal"></div>
+        <div class="field"><label for="item-protein">Белки, г / 100 г</label><input type="number" id="item-protein" min="0" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label for="item-fat">Жиры, г / 100 г</label><input type="number" id="item-fat" min="0" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label for="item-carbs">Углеводы, г / 100 г</label><input type="number" id="item-carbs" min="0" step="0.1" inputmode="decimal"></div>
+      </div>
+      <div class="field nutrition-source-field">
+        <label for="item-nutrition-source">Источник</label>
+        <input type="text" id="item-nutrition-source" placeholder="USDA FoodData Central или ручной расчёт">
+      </div>
+      <div class="nutrition-status" id="nutrition-status" role="status" aria-live="polite"></div>
+    </section>
     <details class="translations">
       <summary>Переводы названия</summary>
       <div class="translation-grid">
@@ -245,9 +391,24 @@
   </div>
 </div>
 
+<!-- Review mass nutrition lookup before applying it to the menu -->
+<div class="overlay" id="nutrition-review-modal" role="dialog" aria-modal="true" aria-labelledby="nutrition-review-title" aria-hidden="true">
+  <div class="modal-box nutrition-review-box" tabindex="-1">
+    <h2 id="nutrition-review-title">Проверка приблизительного БЖУ</h2>
+    <p class="nutrition-review-intro" id="nutrition-review-intro">Снимите галочки с неточных совпадений. Выбранные значения будут применены к меню только после нажатия кнопки ниже; сохранение в Firebase — отдельное действие.</p>
+    <div class="nutrition-review-list" id="nutrition-review-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" onclick="closeNutritionReview()">Отмена</button>
+      <button class="btn btn-primary" type="button" onclick="applyNutritionReview()">Применить выбранные</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="nutrition.js"></script>
+<script src="reservations.js"></script>
 <script src="branch-menus.js"></script>
 <script src="menu-translations.js"></script>
 <script>
@@ -361,7 +522,47 @@
   let modalReturnFocus = null;
   let editingItemCtx = null; // { catId, itemId } or { catId } for new
   let editingCategoryId = null; // id or null for new
+  let nutritionMeta = null;
+  let nutritionRequestId = 0;
+  let pendingNutritionImport = [];
+  let nutritionImportRunning = false;
   const TRANSLATION_LANGS = ['kk', 'en', 'tr', 'uz', 'de', 'fr', 'es', 'zh', 'ko'];
+  let adminReservationBranchId = '';
+  let adminReservations = {};
+  let floorPlan = null;
+  let hasFloorPlanUnsavedChanges = false;
+  let reservationAdminTab = 'list';
+  let adminReservationRequestId = 0;
+  let floorPlanLoading = false;
+  let floorPlanSaving = false;
+
+  // Keep the source metadata, but make manual edits visible in the saved record.
+  ['item-calories', 'item-protein', 'item-fat', 'item-carbs', 'item-nutrition-source'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function() {
+      if (nutritionMeta) nutritionMeta.manuallyAdjusted = true;
+    });
+  });
+
+  function saveUsdaApiKey() {
+    const input = document.getElementById('usda-api-key');
+    const status = document.getElementById('usda-api-status');
+    const key = input.value.trim();
+    try {
+      if (key) localStorage.setItem('ap_usda_api_key', key);
+      else localStorage.removeItem('ap_usda_api_key');
+      input.value = '';
+      input.placeholder = key ? 'Сохранённый ключ' : 'DEMO_KEY';
+      status.textContent = key ? 'Сохранено локально ✓' : 'Используется DEMO_KEY';
+    } catch (error) {
+      status.textContent = 'Не удалось сохранить ключ в этом браузере';
+    }
+  }
+  try {
+    if (localStorage.getItem('ap_usda_api_key')) {
+      document.getElementById('usda-api-key').placeholder = 'Сохранённый ключ';
+      document.getElementById('usda-api-status').textContent = 'Используется сохранённый ключ';
+    }
+  } catch (error) {}
 
   function uid() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -390,21 +591,23 @@
   });
 
   document.getElementById('admin-branch-select').addEventListener('change', function() {
-    if (hasUnsavedChanges && !confirm('Есть несохраненные изменения. Переключить филиал без сохранения?')) {
+    if ((hasUnsavedChanges || (currentSection === 'reservations' && hasFloorPlanUnsavedChanges)) && !confirm('Есть несохраненные изменения. Переключить филиал без сохранения?')) {
       this.value = currentBranchId;
       return;
     }
     currentBranchId = this.value;
     loadData();
+    if (currentSection === 'reservations') loadAdminReservationData(currentBranchId, true);
   });
 
   auth.onAuthStateChanged(function(user) {
     if (user) {
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('admin-panel').style.display = 'block';
-      document.getElementById('save-bar').style.display = 'flex';
+      updateAdminSaveBar();
       document.getElementById('user-email').textContent = user.email;
       loadData();
+      if (currentSection === 'reservations') loadAdminReservationData(currentBranchId, true);
     } else {
       document.getElementById('login-screen').style.display = 'flex';
       document.getElementById('admin-panel').style.display = 'none';
@@ -461,19 +664,48 @@
     });
   }
 
+  function updateAdminSaveBar() {
+    var adminVisible = document.getElementById('admin-panel').style.display === 'block';
+    document.getElementById('save-bar').style.display = adminVisible && currentSection !== 'reservations' ? 'flex' : 'none';
+  }
+
   function switchSection(section) {
+    if (currentSection === 'reservations' && section !== 'reservations' && hasFloorPlanUnsavedChanges &&
+        !confirm('Схема столов имеет несохраненные изменения. Перейти без сохранения?')) return;
     currentSection = section;
-    document.getElementById('tab-food').classList.toggle('active', section === 'food');
-    document.getElementById('tab-bar').classList.toggle('active', section === 'bar');
-    document.getElementById('tab-food').setAttribute('aria-selected', section === 'food' ? 'true' : 'false');
-    document.getElementById('tab-bar').setAttribute('aria-selected', section === 'bar' ? 'true' : 'false');
-    render();
+    ['food', 'bar', 'reservations'].forEach(function (name) {
+      var tab = document.getElementById('tab-' + name);
+      tab.classList.toggle('active', section === name);
+      tab.setAttribute('aria-selected', section === name ? 'true' : 'false');
+    });
+    var reservationsView = section === 'reservations';
+    document.querySelector('.add-cat-row').style.display = reservationsView ? 'none' : 'grid';
+    document.getElementById('categories-container').style.display = reservationsView ? 'none' : 'block';
+    document.getElementById('reservations-admin').hidden = !reservationsView;
+    updateAdminSaveBar();
+    if (reservationsView) {
+      showReservationAdminTab(reservationAdminTab);
+      loadAdminReservationData(currentBranchId, adminReservationBranchId !== currentBranchId);
+    } else {
+      render();
+    }
+  }
+
+  function hasCurrentNutrition(item) {
+    if (!item.nutrition || !window.Nutrition || !Nutrition.validNutrition(item.nutrition)) return false;
+    if (item.nutrition.matchedFor) {
+      const sourceName = item.name || item.ru || item.en || '';
+      if (Nutrition.normalizeName(item.nutrition.matchedFor) !== Nutrition.normalizeName(sourceName)) return false;
+    }
+    return true;
   }
 
   // --- Render ---
   function render() {
     const container = document.getElementById('categories-container');
+    if (currentSection === 'reservations') { renderReservationsAdmin(); return; }
     container.innerHTML = '';
+    if (!state) { container.textContent = 'Загрузка меню…'; return; }
     const categories = state[currentSection] || [];
 
     if (categories.length === 0) {
@@ -530,6 +762,12 @@
         price.className = 'price'; price.textContent = (item.price || 0).toLocaleString() + ' ₸';
         info.appendChild(name);
         info.appendChild(price);
+        if (hasCurrentNutrition(item) && !Nutrition.isDrinkItem(item, cat.name, currentSection !== 'bar')) {
+          const macros = document.createElement('span');
+          macros.className = 'item-macros';
+          macros.textContent = '≈ ' + (item.nutrition.calories || 0) + ' ккал · Б ' + (item.nutrition.protein || 0) + ' г · Ж ' + (item.nutrition.fat || 0) + ' г · У ' + (item.nutrition.carbs || 0) + ' г / 100 г';
+          info.appendChild(macros);
+        }
 
         const rowActions = document.createElement('div');
         rowActions.className = 'item-row-actions';
@@ -560,8 +798,340 @@
     });
   }
 
+  // --- Reservations and floor plan ---
+  function reservationStatusLabel(status) {
+    return status === 'confirmed' ? 'Подтверждена' : status === 'cancelled' ? 'Отменена' : 'Ожидает';
+  }
+
+  function renderReservationsAdmin() {
+    document.getElementById('reservations-admin').hidden = currentSection !== 'reservations';
+    if (currentSection === 'reservations') showReservationAdminTab(reservationAdminTab);
+  }
+
+  function showReservationAdminTab(tab) {
+    reservationAdminTab = tab === 'layout' ? 'layout' : 'list';
+    var isList = reservationAdminTab === 'list';
+    document.getElementById('reservations-list-panel').hidden = !isList;
+    document.getElementById('floor-plan-panel').hidden = isList;
+    ['reservations-list-tab', 'floor-plan-tab'].forEach(function (id) {
+      var button = document.getElementById(id);
+      var active = (id === 'reservations-list-tab') === isList;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (isList) renderReservationList();
+    else renderFloorPlanEditor();
+  }
+
+  function setFloorPlanStatus(message, type) {
+    var status = document.getElementById('floor-plan-status');
+    status.textContent = message || '';
+    status.className = 'floor-plan-status' + (type ? ' ' + type : '');
+  }
+
+  function loadAdminReservationData(branchId, force) {
+    if (hasFloorPlanUnsavedChanges && force && !confirm('Обновить данные? Несохраненные изменения схемы будут потеряны.')) return Promise.resolve();
+    if (!force && adminReservationBranchId === branchId && floorPlan) {
+      renderReservationList();
+      renderFloorPlanEditor();
+      return Promise.resolve();
+    }
+    if (!window.Reservations) {
+      document.getElementById('reservations-list').textContent = 'Модуль бронирования не загружен.';
+      return Promise.resolve();
+    }
+    var requestId = ++adminReservationRequestId;
+    adminReservationBranchId = branchId;
+    adminReservations = {};
+    floorPlan = null;
+    floorPlanLoading = true;
+    hasFloorPlanUnsavedChanges = false;
+    document.getElementById('reservations-list').innerHTML = '<div class="reservation-empty-admin">Загрузка заявок…</div>';
+    setFloorPlanStatus('Загрузка схемы столов…', '');
+    renderFloorPlanEditor();
+    return Promise.all([
+      db.ref('reservationSettings/' + branchId).once('value'),
+      db.ref('reservations/' + branchId).once('value')
+    ]).then(function (results) {
+      if (requestId !== adminReservationRequestId || branchId !== currentBranchId) return;
+      var settings = results[0].exists() ? results[0].val() : null;
+      floorPlan = Reservations.normalizeLayout(settings || Reservations.defaultLayout(branchId));
+      adminReservations = results[1].exists() ? results[1].val() : {};
+      floorPlanLoading = false;
+      hasFloorPlanUnsavedChanges = false;
+      renderReservationList();
+      renderFloorPlanEditor();
+      setFloorPlanStatus(settings ? '' : 'Загружена примерная схема. Настройте её под зал и сохраните.', '');
+    }).catch(function (error) {
+      if (requestId !== adminReservationRequestId || branchId !== currentBranchId) return;
+      floorPlan = null;
+      floorPlanLoading = false;
+      adminReservations = {};
+      renderReservationList();
+      document.getElementById('reservations-list').textContent = 'Не удалось загрузить заявки. Обновите данные.';
+      renderFloorPlanEditor();
+      setFloorPlanStatus('Ошибка загрузки бронирований: ' + error.message, 'error');
+    });
+  }
+
+  function renderReservationList() {
+    var container = document.getElementById('reservations-list');
+    container.innerHTML = '';
+    if (!window.Reservations) return;
+    var reservations = Reservations.reservationArray(adminReservations).sort(function (a, b) {
+      return String((a.date || '') + ' ' + (a.time || '')).localeCompare(String((b.date || '') + ' ' + (b.time || '')));
+    });
+    if (!reservations.length) {
+      var empty = document.createElement('div');
+      empty.className = 'reservation-empty-admin';
+      empty.textContent = 'Пока нет заявок на бронирование.';
+      container.appendChild(empty);
+      return;
+    }
+    reservations.forEach(function (reservation) {
+      var card = document.createElement('article');
+      card.className = 'reservation-list-item';
+      var top = document.createElement('div');
+      top.className = 'reservation-list-top';
+      var identity = document.createElement('div');
+      var name = document.createElement('span');
+      name.className = 'reservation-list-name';
+      name.textContent = reservation.name || 'Гость';
+      var contact = document.createElement('span');
+      contact.className = 'reservation-list-contact';
+      contact.textContent = reservation.phone || '';
+      identity.appendChild(name);
+      identity.appendChild(contact);
+      var badge = document.createElement('span');
+      var status = reservation.status || 'pending';
+      badge.className = 'reservation-status-badge ' + status;
+      badge.textContent = reservationStatusLabel(status);
+      top.appendChild(identity);
+      top.appendChild(badge);
+      card.appendChild(top);
+      var meta = document.createElement('div');
+      meta.className = 'reservation-list-meta';
+      [reservation.date + ' · ' + reservation.time, 'Гостей: ' + reservation.guests, 'Стол: ' + (reservation.tableName || reservation.tableId)].forEach(function (text) {
+        var line = document.createElement('span');
+        line.textContent = text;
+        meta.appendChild(line);
+      });
+      if (reservation.comment) {
+        var comment = document.createElement('span');
+        comment.className = 'reservation-list-comment';
+        comment.textContent = reservation.comment;
+        meta.appendChild(comment);
+      }
+      card.appendChild(meta);
+      var actions = document.createElement('div');
+      actions.className = 'reservation-list-actions';
+      function action(label, className, handler) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn ' + className + ' btn-sm';
+        button.textContent = label;
+        button.onclick = handler;
+        actions.appendChild(button);
+      }
+      if (status === 'pending') {
+        action('Подтвердить', 'btn-primary', function () { setAdminReservationStatus(reservation.id, 'confirmed'); });
+        action('Отменить', 'btn-danger', function () {
+          if (confirm('Отменить бронь ' + (reservation.name || 'гостя') + '?')) setAdminReservationStatus(reservation.id, 'cancelled');
+        });
+      } else if (status === 'confirmed') {
+        action('Отменить бронь', 'btn-danger', function () {
+          if (confirm('Отменить подтвержденную бронь?')) setAdminReservationStatus(reservation.id, 'cancelled');
+        });
+      } else {
+        action('Вернуть в заявки', 'btn-ghost', function () { setAdminReservationStatus(reservation.id, 'pending'); });
+      }
+      card.appendChild(actions);
+      container.appendChild(card);
+    });
+  }
+
+  function setAdminReservationStatus(reservationId, status) {
+    var branchId = adminReservationBranchId;
+    return db.ref('reservations/' + branchId + '/' + reservationId + '/status').set(status).then(function () {
+      if (branchId !== currentBranchId) return;
+      if (adminReservations[reservationId]) adminReservations[reservationId].status = status;
+      renderReservationList();
+    }).catch(function (error) {
+      alert('Не удалось изменить статус: ' + error.message);
+    });
+  }
+
+  function markFloorPlanDirty() {
+    hasFloorPlanUnsavedChanges = true;
+    setFloorPlanStatus('Есть несохраненные изменения схемы.', '');
+  }
+
+  function floorDimensionsChanged() {
+    if (!floorPlan) return;
+    floorPlan.rows = Number(document.getElementById('floor-rows').value);
+    floorPlan.columns = Number(document.getElementById('floor-columns').value);
+    markFloorPlanDirty();
+    renderFloorPlanGrid();
+  }
+
+  function renderFloorPlanEditor() {
+    var rows = document.getElementById('floor-rows');
+    var columns = document.getElementById('floor-columns');
+    if (!floorPlan) {
+      var message = floorPlanLoading ? 'Загрузка схемы…' : 'Схема недоступна. Обновите данные.';
+      document.getElementById('floor-plan-grid').innerHTML = '<div class="reservation-empty-admin"></div>';
+      document.getElementById('floor-plan-grid').firstChild.textContent = message;
+      document.getElementById('floor-plan-tables').innerHTML = '';
+      document.getElementById('floor-save-btn').disabled = true;
+      return;
+    }
+    rows.value = floorPlan.rows;
+    columns.value = floorPlan.columns;
+    renderFloorPlanGrid();
+    renderFloorTableEditors();
+    document.getElementById('floor-save-btn').disabled = floorPlanSaving;
+  }
+
+  function renderFloorPlanGrid() {
+    var grid = document.getElementById('floor-plan-grid');
+    grid.innerHTML = '';
+    if (!floorPlan) return;
+    var rows = Math.max(0, Math.min(8, Number(floorPlan.rows) || 0));
+    var columns = Math.max(0, Math.min(8, Number(floorPlan.columns) || 0));
+    grid.style.gridTemplateColumns = 'repeat(' + Math.max(1, columns) + ', minmax(70px, 1fr))';
+    for (var row = 1; row <= rows; row++) {
+      for (var column = 1; column <= columns; column++) {
+        var cell = document.createElement('div');
+        cell.className = 'floor-cell';
+        let tableIndex = floorPlan.tables.findIndex(function (table) { return Number(table.row) === row && Number(table.column) === column; });
+        if (tableIndex >= 0) {
+          let table = floorPlan.tables[tableIndex];
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'floor-table';
+          button.innerHTML = '<strong></strong><span></span>';
+          button.querySelector('strong').textContent = table.name;
+          button.querySelector('span').textContent = table.capacity + ' мест';
+          button.onclick = function () {
+            var input = document.querySelector('[data-floor-name="' + tableIndex + '"]');
+            if (input) input.focus();
+          };
+          cell.appendChild(button);
+        }
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  function renderFloorTableEditors() {
+    var container = document.getElementById('floor-plan-tables');
+    container.innerHTML = '';
+    if (!floorPlan) return;
+    floorPlan.tables.forEach(function (table, index) {
+      var row = document.createElement('div');
+      row.className = 'floor-table-editor';
+      function field(labelText, key, type) {
+        var label = document.createElement('label');
+        label.textContent = labelText;
+        var input = document.createElement('input');
+        input.type = type || 'text';
+        input.value = table[key];
+        if (key === 'name') input.setAttribute('data-floor-name', index);
+        if (type === 'number') { input.min = key === 'capacity' ? '1' : '1'; input.max = key === 'capacity' ? '50' : '8'; }
+        input.addEventListener('input', function () {
+          table[key] = key === 'name' ? input.value : Number(input.value);
+          markFloorPlanDirty();
+          renderFloorPlanGrid();
+        });
+        label.appendChild(input);
+        row.appendChild(label);
+      }
+      field('Название', 'name');
+      field('Мест', 'capacity', 'number');
+      field('Ряд', 'row', 'number');
+      field('Колонка', 'column', 'number');
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'icon-btn';
+      remove.textContent = '🗑';
+      remove.setAttribute('aria-label', 'Удалить ' + table.name);
+      remove.onclick = function () {
+        if (!confirm('Удалить ' + table.name + ' из схемы?')) return;
+        floorPlan.tables.splice(index, 1);
+        markFloorPlanDirty();
+        renderFloorPlanEditor();
+      };
+      row.appendChild(remove);
+      container.appendChild(row);
+    });
+  }
+
+  function addFloorTable() {
+    if (!floorPlan) return;
+    var used = {};
+    floorPlan.tables.forEach(function (table) { used[table.row + ':' + table.column] = true; });
+    var position = null;
+    for (var row = 1; row <= Number(floorPlan.rows) && !position; row++) {
+      for (var column = 1; column <= Number(floorPlan.columns); column++) {
+        if (!used[row + ':' + column]) { position = { row: row, column: column }; break; }
+      }
+    }
+    if (!position) { alert('Свободных клеток нет. Увеличьте сетку или удалите стол.'); return; }
+    floorPlan.tables.push({ id: uid(), name: 'Стол ' + (floorPlan.tables.length + 1), capacity: 2, row: position.row, column: position.column });
+    markFloorPlanDirty();
+    renderFloorPlanEditor();
+  }
+
+  function saveFloorPlan() {
+    if (!floorPlan || floorPlanLoading || floorPlanSaving) return;
+    if (!window.Reservations) return;
+    var errors = Reservations.validateLayout(floorPlan);
+    if (errors.length) {
+      setFloorPlanStatus('Проверьте размер сетки, названия, вместимость и положение каждого стола. Два стола не могут занимать одну клетку.', 'error');
+      return;
+    }
+    var branchId = currentBranchId;
+    var payload = {
+      rows: Number(floorPlan.rows), columns: Number(floorPlan.columns),
+      tables: floorPlan.tables.map(function (table) {
+        return { id: String(table.id), name: String(table.name).trim(), capacity: Number(table.capacity), row: Number(table.row), column: Number(table.column) };
+      })
+    };
+    floorPlanSaving = true;
+    document.getElementById('floor-save-btn').disabled = true;
+    setFloorPlanStatus('Сохранение схемы…', '');
+    db.ref('reservationSettings/' + branchId).set(payload).then(function () {
+      if (branchId !== currentBranchId) return;
+      floorPlan = Reservations.normalizeLayout(payload);
+      hasFloorPlanUnsavedChanges = false;
+      renderFloorPlanEditor();
+      setFloorPlanStatus('Схема сохранена ✓', 'success');
+    }).catch(function (error) {
+      if (branchId === currentBranchId) setFloorPlanStatus('Ошибка сохранения: ' + error.message, 'error');
+    }).finally(function () {
+      floorPlanSaving = false;
+      if (branchId === currentBranchId) document.getElementById('floor-save-btn').disabled = false;
+    });
+  }
+
   // --- Item modal ---
+  function setNutritionStatus(message, type) {
+    const status = document.getElementById('nutrition-status');
+    status.textContent = message || '';
+    status.className = 'nutrition-status' + (type ? ' ' + type : '');
+  }
+
+  function fillNutritionFields(nutrition) {
+    nutritionMeta = nutrition ? JSON.parse(JSON.stringify(nutrition)) : null;
+    ['calories', 'protein', 'fat', 'carbs'].forEach(function(field) {
+      document.getElementById('item-' + field).value = nutrition && nutrition[field] != null ? nutrition[field] : '';
+    });
+    document.getElementById('item-nutrition-source').value = nutrition && nutrition.source ? nutrition.source : '';
+    setNutritionStatus(nutrition ? 'Текущие значения БЖУ на 100 г. Их можно исправить вручную.' : '', '');
+  }
+
   function openItemModal(catId, itemId) {
+    nutritionRequestId += 1;
     editingItemCtx = { catId: catId, itemId: itemId };
     const cat = state[currentSection].find(function(c) { return c.id === catId; });
     const item = itemId ? cat.items.find(function(i) { return i.id === itemId; }) : null;
@@ -569,6 +1139,10 @@
     document.getElementById('item-name').value = item ? item.name : '';
     document.getElementById('item-price').value = item ? item.price : '';
     document.getElementById('item-image').value = item ? (item.image || '') : '';
+    const isDrink = window.Nutrition && Nutrition.isDrinkItem(item || {}, cat.name, currentSection !== 'bar');
+    document.getElementById('item-nutrition-section').hidden = Boolean(isDrink);
+    document.getElementById('find-nutrition-btn').disabled = false;
+    fillNutritionFields(item && item.nutrition);
     TRANSLATION_LANGS.forEach(function(lang) {
       document.getElementById('item-name-' + lang).value = item && item.translations ? (item.translations[lang] || '') : '';
     });
@@ -579,12 +1153,223 @@
     document.getElementById('item-name').focus();
   }
   function closeItemModal() {
+    nutritionRequestId += 1;
     const modal = document.getElementById('item-modal');
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     editingItemCtx = null;
+    nutritionMeta = null;
+    setNutritionStatus('', '');
     restoreModalFocus();
   }
+
+  function readNutritionFields() {
+    if (document.getElementById('item-nutrition-section').hidden) return null;
+    const values = {};
+    let hasValue = false;
+    let hasError = false;
+    ['calories', 'protein', 'fat', 'carbs'].forEach(function(field) {
+      const raw = document.getElementById('item-' + field).value.trim();
+      values[field] = raw;
+      if (raw) hasValue = true;
+      const number = Number(raw.replace(',', '.'));
+      if (raw && (!isFinite(number) || number < 0)) hasError = true;
+    });
+    if (!hasValue) return null;
+    if (hasError || Object.keys(values).some(function(field) { return !values[field]; })) {
+      alert('Заполните все четыре показателя БЖУ неотрицательными числами, либо очистите их все');
+      return false;
+    }
+    const nutrition = nutritionMeta ? JSON.parse(JSON.stringify(nutritionMeta)) : {};
+    ['calories', 'protein', 'fat', 'carbs'].forEach(function(field) {
+      nutrition[field] = Number(values[field].replace(',', '.'));
+    });
+    nutrition.basis = '100g';
+    nutrition.servingGrams = 100;
+    nutrition.source = document.getElementById('item-nutrition-source').value.trim() || nutrition.source || 'Ручной ввод';
+    nutrition.updatedAt = new Date().toISOString();
+    return nutrition;
+  }
+
+  async function findNutrition() {
+    if (!window.Nutrition) { setNutritionStatus('Модуль БЖУ не загружен.', 'error'); return; }
+    const name = document.getElementById('item-name').value.trim();
+    if (!name) { setNutritionStatus('Сначала укажите название блюда.', 'error'); document.getElementById('item-name').focus(); return; }
+    if (document.getElementById('item-nutrition-section').hidden) return;
+    const englishName = document.getElementById('item-name-en').value.trim();
+    const requestId = ++nutritionRequestId;
+    const button = document.getElementById('find-nutrition-btn');
+    button.disabled = true;
+    setNutritionStatus('Ищем приблизительные значения в USDA FoodData Central…', '');
+    try {
+      const result = await Nutrition.lookup(name, englishName, {
+        fetch: window.fetch ? window.fetch.bind(window) : undefined
+      });
+      if (requestId !== nutritionRequestId) return;
+      if (!result || !result.nutrition) {
+        setNutritionStatus('Не найдено подходящего продукта. Попробуйте уточнить название или введите БЖУ вручную.', 'error');
+        return;
+      }
+      fillNutritionFields(result.nutrition);
+      nutritionMeta.matchedFor = name;
+      setNutritionStatus('Найдено: ' + (result.nutrition.matchedDescription || (result.food && result.food.description) || 'продукт USDA') + '. Проверьте совпадение и значения, затем нажмите «Сохранить».', 'success');
+    } catch (error) {
+      if (requestId !== nutritionRequestId) return;
+      let message = 'Не удалось получить БЖУ: ' + (error && error.message ? error.message : 'ошибка сети');
+      if (error && error.status === 429) message = 'Лимит демо-ключа USDA исчерпан. Попробуйте позже или введите БЖУ вручную.';
+      if (error && error.status === 403) message = 'USDA отклонил ключ API. Проверьте ключ или введите БЖУ вручную.';
+      setNutritionStatus(message, 'error');
+    } finally {
+      if (requestId === nutritionRequestId) button.disabled = false;
+    }
+  }
+
+  function nutritionImportTargets() {
+    const targets = [];
+    if (!state) return targets;
+    ['food', 'bar'].forEach(function(section) {
+      (state[section] || []).forEach(function(cat) {
+        (cat.items || []).forEach(function(item) {
+          if (Nutrition.isDrinkItem(item, cat.name, section !== 'bar')) return;
+          if (hasCurrentNutrition(item)) return;
+          targets.push({ section: section, catId: cat.id, itemId: item.id, item: item });
+        });
+      });
+    });
+    return targets;
+  }
+
+  async function fillAllNutrition() {
+    if (nutritionImportRunning) return;
+    if (!state || !window.Nutrition) { document.getElementById('save-status').textContent = 'Сначала загрузите меню и модуль БЖУ.'; return; }
+    const targets = nutritionImportTargets();
+    if (!targets.length) { document.getElementById('save-status').textContent = 'У всех блюд уже есть БЖУ; напитки не изменяются.'; return; }
+    if (!confirm('Найти приблизительные БЖУ для ' + targets.length + ' блюд через USDA FoodData Central?\n\nЗначения будут показаны для проверки. Ничто не сохранится в Firebase, пока вы не примените выбранные результаты и не нажмёте «Сохранить изменения».')) return;
+
+    const importBranchId = currentBranchId;
+    nutritionImportRunning = true;
+    pendingNutritionImport = [];
+    const button = document.getElementById('fill-nutrition-btn');
+    const branchSelect = document.getElementById('admin-branch-select');
+    const status = document.getElementById('save-status');
+    button.disabled = true;
+    branchSelect.disabled = true;
+    let failed = 0;
+    let stoppedForLimit = false;
+    try {
+      for (let index = 0; index < targets.length; index++) {
+        const target = targets[index];
+        status.textContent = 'Поиск БЖУ ' + (index + 1) + ' из ' + targets.length + ': ' + target.item.name + '…';
+        try {
+          const result = await Nutrition.lookup(target.item.name, target.item.translations && target.item.translations.en, { cache: true, maxQueries: 2, pageSize: 3 });
+          if (result && result.nutrition) {
+            pendingNutritionImport.push({
+              branchId: importBranchId,
+              section: target.section,
+              catId: target.catId,
+              itemId: target.itemId,
+              name: target.item.name,
+              nutrition: result.nutrition
+            });
+          } else failed++;
+        } catch (error) {
+          failed++;
+          if (error && (error.status === 429 || error.status === 403)) {
+            stoppedForLimit = true;
+            break;
+          }
+        }
+        // Yield to the browser so the progress message remains visible.
+        await new Promise(function(resolve) { setTimeout(resolve, 0); });
+      }
+    } finally {
+      nutritionImportRunning = false;
+      button.disabled = false;
+      branchSelect.disabled = false;
+    }
+
+    if (currentBranchId !== importBranchId) {
+      pendingNutritionImport = [];
+      status.textContent = 'Филиал изменён во время поиска. Повторите массовый поиск для текущего филиала.';
+      return;
+    }
+
+    if (pendingNutritionImport.length) {
+      document.getElementById('nutrition-review-intro').textContent = 'Найдено ' + pendingNutritionImport.length + ' совпадений' + (failed ? '; не найдено или ошибка: ' + failed : '') + (stoppedForLimit ? '. Лимит API остановил поиск; проверьте полученные значения и попробуйте позже.' : '') + '. Снимите галочки с неточных совпадений. Firebase не изменится до отдельного сохранения.';
+      openNutritionReview();
+    } else {
+      status.textContent = stoppedForLimit
+        ? 'Не удалось получить БЖУ из-за лимита или ключа USDA. Попробуйте позже или заполните значения вручную.'
+        : 'Не найдено подходящих продуктов. Уточните названия или введите БЖУ вручную.';
+    }
+  }
+
+  function openNutritionReview() {
+    const list = document.getElementById('nutrition-review-list');
+    list.innerHTML = '';
+    pendingNutritionImport.forEach(function(result, index) {
+      const label = document.createElement('label');
+      label.className = 'nutrition-review-item';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = true;
+      checkbox.setAttribute('data-nutrition-index', String(index));
+      checkbox.setAttribute('aria-label', 'Применить БЖУ для ' + result.name);
+      const info = document.createElement('span');
+      const name = document.createElement('strong');
+      name.className = 'nutrition-review-name'; name.textContent = result.name;
+      const match = document.createElement('span');
+      match.className = 'nutrition-review-match'; match.textContent = result.nutrition.matchedDescription || 'Продукт USDA';
+      info.appendChild(name); info.appendChild(match);
+      const values = document.createElement('span');
+      values.className = 'nutrition-review-values';
+      values.textContent = '≈ ' + result.nutrition.calories + ' ккал · Б ' + result.nutrition.protein + ' · Ж ' + result.nutrition.fat + ' · У ' + result.nutrition.carbs;
+      label.appendChild(checkbox); label.appendChild(info); label.appendChild(values);
+      list.appendChild(label);
+    });
+    const modal = document.getElementById('nutrition-review-modal');
+    modalReturnFocus = document.activeElement;
+    modal.setAttribute('aria-hidden', 'false');
+    modal.classList.add('open');
+    const first = list.querySelector('input[type="checkbox"]');
+    if (first) first.focus();
+  }
+
+  function closeNutritionReview() {
+    const modal = document.getElementById('nutrition-review-modal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    pendingNutritionImport = [];
+    restoreModalFocus();
+  }
+
+  function applyNutritionReview() {
+    const selected = Array.prototype.slice.call(document.querySelectorAll('#nutrition-review-list input[type="checkbox"]:checked')).map(function(input) {
+      return Number(input.getAttribute('data-nutrition-index'));
+    });
+    if (!selected.length) {
+      document.getElementById('nutrition-review-intro').textContent = 'Выберите хотя бы одно совпадение или нажмите «Отмена».';
+      return;
+    }
+    const results = pendingNutritionImport;
+    let applied = 0;
+    selected.forEach(function(index) {
+      const result = results[index];
+      if (!result || result.branchId !== currentBranchId || !state || !state[result.section]) return;
+      const cat = state[result.section].find(function(c) { return c.id === result.catId; });
+      const item = cat && (cat.items || []).find(function(i) { return i.id === result.itemId; });
+      if (!item) return;
+      item.nutrition = JSON.parse(JSON.stringify(result.nutrition));
+      item.nutrition.matchedFor = result.name;
+      applied++;
+    });
+    if (!applied) { document.getElementById('nutrition-review-intro').textContent = 'Эти блюда уже недоступны. Обновите список меню.'; return; }
+    hasUnsavedChanges = true;
+    closeNutritionReview();
+    render();
+    document.getElementById('save-status').textContent = 'Применено БЖУ: ' + applied + '. Проверьте меню и нажмите «Сохранить изменения».';
+  }
+
   function submitItemModal() {
     const name = document.getElementById('item-name').value.trim();
     const priceValue = document.getElementById('item-price').value.trim();
@@ -596,14 +1381,24 @@
       if (translation) translations[lang] = translation;
     });
     if (!name || !priceValue || !Number.isInteger(price) || price < 0) { alert('Укажите название и целую цену не меньше нуля'); return; }
+    let nutrition = readNutritionFields();
+    if (nutrition === false) return;
+    if (nutrition && nutrition.matchedFor && nutrition.matchedFor !== name) {
+      nutrition = null;
+      alert('Название изменено после поиска БЖУ. Старые значения очищены — повторите поиск для нового названия.');
+    }
 
     const cat = state[currentSection].find(function(c) { return c.id === editingItemCtx.catId; });
     if (editingItemCtx.itemId) {
       const item = cat.items.find(function(i) { return i.id === editingItemCtx.itemId; });
       item.name = name; item.price = price; item.image = image; item.translations = translations;
+      if (nutrition) item.nutrition = nutrition;
+      else delete item.nutrition;
     } else {
       cat.items = cat.items || [];
-      cat.items.push({ id: uid(), name: name, price: price, image: image, translations: translations });
+      const newItem = { id: uid(), name: name, price: price, image: image, translations: translations };
+      if (nutrition) newItem.nutrition = nutrition;
+      cat.items.push(newItem);
     }
     hasUnsavedChanges = true;
     closeItemModal();
@@ -677,6 +1472,7 @@
     if (!modal) return;
     if (event.key === 'Escape') {
       if (modal.id === 'item-modal') closeItemModal();
+      else if (modal.id === 'nutrition-review-modal') closeNutritionReview();
       else closeCategoryModal();
     } else if (event.key === 'Tab') {
       const focusable = modal.querySelectorAll('button:not([disabled]), input:not([disabled]), summary, [tabindex]:not([tabindex="-1"])');
@@ -694,7 +1490,7 @@
   });
 
   window.addEventListener('beforeunload', function(event) {
-    if (!hasUnsavedChanges) return;
+    if (!hasUnsavedChanges && !hasFloorPlanUnsavedChanges) return;
     event.preventDefault();
     event.returnValue = '';
   });
